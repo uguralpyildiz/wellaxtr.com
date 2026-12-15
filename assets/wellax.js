@@ -72,7 +72,7 @@ const catalogProducts = [
         specs: [['Hacim', '23 L'], ['Seyreltme', '1:3']],
         summary: 'Jant ve motor aksamındaki ağır kir için güçlü konsantre temizleyici.',
         features: ['Jant ve motor aksamı için', 'Ağır kire karşı güçlü konsantre formül', '1:3 oranında seyreltilerek kullanılır'],
-        images: []
+        images: ['wx-wheel-engine.jpg']
     },
     {
         id: 21, group: 'sivi', category: 'sivi', short: 'Iron Remover',
@@ -209,7 +209,7 @@ const catalogProducts = [
         specs: [['Hacim', '500 ml'], ['Kullanım', 'Çok amaçlı']],
         summary: 'Gıcırtıyı keser, nemi uzaklaştırır; paslı parçaları ve sıkışan mekanizmaları çözer.',
         features: ['Gıcırtıları keser', 'Nemi uzaklaştırır', 'Temizler ve korur', 'Paslı parçaları gevşetir', 'Sıkışan mekanizmaları serbest bırakır'],
-        images: []
+        images: ['wx-40.jpg']
     },
 
     // ---------------- Aerosol grubu: klima bombaları ----------------
@@ -330,14 +330,15 @@ const catalogProducts = [
 
 // Dekupe görsellerin piksel ölçüsü (genişlik, yükseklik); SVG maskesinin koordinatları
 const CUT_SIZES = {
-    'wx-black-diamond': [421, 1100], 'wx-casino-royale': [411, 1100], 'wx-cherry-large-area': [330, 1100],
+    'wx-40': [391, 1100], 'wx-black-diamond': [421, 1100], 'wx-casino-royale': [411, 1100], 'wx-cherry-large-area': [330, 1100],
     'wx-ecogreen-2': [868, 1100], 'wx-ecogreen': [833, 1100], 'wx-exclusive-ambient-odour': [863, 1100],
     'wx-extra-pink': [809, 1100], 'wx-force-adhesive-remover': [329, 1100], 'wx-fren-balata': [324, 1100],
     'wx-hizli-cila': [837, 1100], 'wx-iron-remover': [851, 1100], 'wx-islambol': [323, 1100],
     'wx-large-area-odour': [330, 1100], 'wx-lastik-parlatici': [295, 1100], 'wx-ocean-impact': [417, 1100],
     'wx-premium-detailing': [851, 1100], 'wx-radiant-torpido': [279, 1100], 'wx-rapid-wax-sprey': [295, 1100],
     'wx-royal-ventura-150': [439, 1100], 'wx-royal-ventura': [328, 1100], 'wx-strong-desire': [418, 1100],
-    'wx-susuz-motor': [294, 1100], 'wx-tex-cleaning-foam': [297, 1100], 'wx-ultra-shampoo': [836, 1100]
+    'wx-susuz-motor': [294, 1100], 'wx-tex-cleaning-foam': [297, 1100], 'wx-ultra-shampoo': [836, 1100],
+    'wx-wheel-engine': [871, 1100]
 };
 
 // Katalog filtreleri: etiketler ve ürün sayıları buradan üretilir
