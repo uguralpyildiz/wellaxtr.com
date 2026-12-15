@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürünlerimiz | Wellax Profesyonel Araç Bakım Kataloğu</title>
+    <meta name="description" content="Wellax ürün kataloğu: 10 sıvı ve 17 aerosol üründen oluşan profesyonel araç yıkama, detay bakım, klima bombası ve ortam kokusu ürünleri.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/wellax.css?v=10">
+    <script>(function(h){h.classList.add('js');try{var t=+sessionStorage.getItem('wx-shift');sessionStorage.removeItem('wx-shift');if(t&&Date.now()-t<6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('wx-shifting');}catch(e){}})(document.documentElement);</script>
+</head>
+<body data-nav="overlay">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<div id="wx-nav-mount"></div>
+
+<main id="main">
+    <section class="wx-phead">
+        <div class="wrap">
+            <ol class="wx-crumbs" aria-label="Sayfa yolu" data-intro>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li aria-current="page">Ürünlerimiz</li>
+            </ol>
+            <h1 class="wx-phead__title t-poster" data-intro style="--fit:9.6">Ürünlerimiz</h1>
+            <p class="wx-phead__lead" data-intro><span data-wx-count="sivi">10</span> sıvı ve <span data-wx-count="aerosol">17</span> aerosol üründen oluşan profesyonel araç yıkama, detay bakım ve koku kataloğumuz.</p>
+        </div>
+    </section>
+
+    <section class="sec sec--tight" id="urunler" aria-label="Ürün kataloğu">
+        <div class="wrap">
+            <div class="wx-catalog__tools">
+                <div class="wx-filters" id="catalog-filters" role="group" aria-label="Ürün grupları">
+                    <button type="button" class="wx-filter" data-filter="all">Tümü</button>
+                    <button type="button" class="wx-filter" data-filter="sivi">Sıvı grubu</button>
+                    <button type="button" class="wx-filter" data-filter="aerosol">Aerosol grubu</button>
+                    <button type="button" class="wx-filter" data-filter="sprey">Bakım spreyleri</button>
+                    <button type="button" class="wx-filter" data-filter="klima">Klima bombaları</button>
+                    <button type="button" class="wx-filter" data-filter="koku">Ortam kokuları</button>
+                </div>
+                <label class="wx-search">
+                    <span class="sr-only">Ürün ara</span>
+                    <i data-icon="search"></i>
+                    <input id="catalog-search" type="search" placeholder="Ürün, hacim veya özellik ara" autocomplete="off">
+                </label>
+            </div>
+            <p id="catalog-status" class="sr-only" aria-live="polite"></p>
+            <div class="wx-grid" id="catalog-grid"></div>
+            <div class="wx-empty is-hidden" id="catalog-empty">
+                <strong>Aramanızla eşleşen ürün bulunamadı</strong>
+                <p>Filtreleri temizleyerek tüm kataloğu görüntüleyebilirsiniz.</p>
+                <button type="button" class="wx-btn" onclick="resetCatalogFilters()">Tüm ürünleri göster</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="wx-cta sec on-ink" aria-labelledby="cta-title">
+        <div class="wx-cta__bg" aria-hidden="true">
+            <span class="wx-cta__word t-poster">Toptan</span>
+            <span class="wx-cta__stripe"></span>
+            <span class="wx-cta__stripe wx-cta__stripe--thin"></span>
+        </div>
+        <div class="wrap wx-cta__inner">
+            <div class="wx-cta__text">
+                <h2 class="wx-cta__title t-poster" id="cta-title" style="--fit:10.2">Toplu sipariş ve bayilik</h2>
+                <p class="t-lead">Servis, yıkama merkezi ve bayiler için toplu sipariş, bayilik ve fason aerosol dolum taleplerinizi ekibimize iletin.</p>
+                <ul class="wx-perks">
+                    <li><b>Toptan sipariş</b><span>23 L konsantrelerden 150 ml klima bombalarına</span></li>
+                    <li><b>Bayilik avantajları</b><span>Servis, yıkama merkezi ve satış noktaları için</span></li>
+                    <li><b>Fason aerosol dolum</b><span>Markanıza özel aerosol üretim çözümleri</span></li>
+                </ul>
+                <div class="wx-cta__actions">
+                    <button type="button" class="wx-btn wx-btn--white wx-btn--lg" data-contact="Toplu sipariş ve teklif talebi">Teklif al</button>
+                    <a class="wx-btn wx-btn--ghost-w" href="tel:+905324536023"><i data-icon="phone"></i> 0532 453 60 23</a>
+                </div>
+            </div>
+            <div class="wx-cta__stage" aria-hidden="true">
+                <span class="wx-cta__floor"></span>
+                <div class="wx-cta__prod wx-cta__prod--1"><div class="wx-cutbox" data-cut="1" data-cut-decorative></div></div>
+                <div class="wx-cta__prod wx-cta__prod--2"><div class="wx-cutbox" data-cut="15" data-cut-decorative></div></div>
+                <div class="wx-cta__prod wx-cta__prod--3"><div class="wx-cutbox" data-cut="13" data-cut-decorative></div></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="wx-footer-mount"></div>
+<script src="assets/wellax.js?v=10"></script>
+<script src="assets/wellax-motion.js?v=10"></script>
+<script>initWellaxShell('urunler'); initCatalogPage(true); loadWellaxMotion();</script>
+</body>
+</html>

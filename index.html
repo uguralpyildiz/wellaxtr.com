@@ -1,1 +1,468 @@
-placeholder
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellax | Profesyonel Araç Bakım ve Oto Yıkama Ürünleri</title>
+    <meta name="description" content="Wellax - %100 yerli üretim profesyonel araç yıkama köpükleri, jant ve motor temizleyiciler, lastik parlatıcılar, cilalar, klima bombaları ve araç bakım spreyleri.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/wellax.css?v=10">
+    <script>(function(h){h.classList.add('js');try{var t=+sessionStorage.getItem('wx-shift');sessionStorage.removeItem('wx-shift');if(t&&Date.now()-t<6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('wx-shifting');}catch(e){}})(document.documentElement);</script>
+</head>
+<body data-nav="overlay">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<div id="wx-nav-mount"></div>
+
+<main id="main">
+
+    <!-- HERO: the poster photo in layers: its flat red, the WELLAX mark, then the car and rocks cut out on top -->
+    <section class="wx-hero on-ink" aria-labelledby="hero-title">
+        <div class="wx-hero__stage">
+            <div class="wx-hero__view" aria-hidden="true">
+                <div class="wx-hero__frame">
+                    <span class="wx-hero__mark" data-intro></span>
+                    <span class="wx-hero__streaks"><i></i><i></i><i></i><i></i><i></i></span>
+                    <img class="wx-hero__car" src="assets/hero-car.webp" srcset="assets/hero-car-1200.webp 1200w, assets/hero-car.webp 2000w" sizes="(max-aspect-ratio: 5/4) 158vw, (max-width: 640px) 158vw, (max-aspect-ratio: 3/2) 122vw, 104vw" width="2000" height="1126" alt="" fetchpriority="high" decoding="async" data-intro>
+                    <span class="wx-hero__lights"><i></i><i></i><i></i><i></i><b></b></span>
+                </div>
+            </div>
+            <!-- 20th year: a gold seal in the top right corner of the photo (top left on portrait screens) -->
+            <div class="wx-hero__badge" data-intro>
+                <svg class="wx-badge" viewBox="0 0 240 252" role="img" aria-label="Gururla 20. yıl dönümü" focusable="false">
+                <defs>
+                <linearGradient id="wxb-g1" gradientUnits="userSpaceOnUse" x1="58" y1="36" x2="182" y2="218"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".22" stop-color="#F2CF73"/><stop offset=".5" stop-color="#B9822B"/><stop offset=".72" stop-color="#E9C46A"/><stop offset="1" stop-color="#7C5212"/></linearGradient>
+                <linearGradient id="wxb-g2" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="200" y2="220"><stop offset="0" stop-color="#E7C063"/><stop offset=".2" stop-color="#FCE7A6"/><stop offset=".36" stop-color="#D3A043"/><stop offset=".55" stop-color="#9E6C1F"/><stop offset=".74" stop-color="#EFCF7E"/><stop offset=".9" stop-color="#C08A31"/><stop offset="1" stop-color="#8B5E18"/></linearGradient>
+                <linearGradient id="wxb-g3" gradientUnits="userSpaceOnUse" x1="182" y1="218" x2="58" y2="36"><stop offset="0" stop-color="#FFF0BD"/><stop offset=".35" stop-color="#D9A84A"/><stop offset=".7" stop-color="#6E470E"/><stop offset="1" stop-color="#4A2F08"/></linearGradient>
+                <radialGradient id="wxb-field" gradientUnits="userSpaceOnUse" cx="120" cy="92" r="128"><stop offset="0" stop-color="#2E2924"/><stop offset=".42" stop-color="#121113"/><stop offset="1" stop-color="#000"/></radialGradient>
+                <linearGradient id="wxb-num" gradientUnits="userSpaceOnUse" x1="0" y1="84" x2="0" y2="148"><stop offset="0" stop-color="#FFF6CF"/><stop offset=".3" stop-color="#F6D884"/><stop offset=".52" stop-color="#C38B2E"/><stop offset=".56" stop-color="#E8C25F"/><stop offset=".8" stop-color="#FBE3A0"/><stop offset="1" stop-color="#A06C1C"/></linearGradient>
+                <linearGradient id="wxb-text" gradientUnits="userSpaceOnUse" x1="76" y1="0" x2="164" y2="0"><stop offset="0" stop-color="#C08B34"/><stop offset=".5" stop-color="#FFEFB8"/><stop offset="1" stop-color="#C08B34"/></linearGradient>
+                <linearGradient id="wxb-band" gradientUnits="userSpaceOnUse" x1="0" y1="128" x2="0" y2="176"><stop offset="0" stop-color="#F7DE91"/><stop offset=".3" stop-color="#FFF2C4"/><stop offset=".52" stop-color="#D9A94B"/><stop offset=".66" stop-color="#B27C27"/><stop offset=".86" stop-color="#E9C66E"/><stop offset="1" stop-color="#A06D1E"/></linearGradient>
+                <linearGradient id="wxb-tail" gradientUnits="userSpaceOnUse" x1="0" y1="156" x2="0" y2="190"><stop offset="0" stop-color="#D7A748"/><stop offset=".55" stop-color="#9B6A1D"/><stop offset="1" stop-color="#C79539"/></linearGradient>
+                <linearGradient id="wxb-leafg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1BF"/><stop offset=".42" stop-color="#E2B458"/><stop offset="1" stop-color="#8E5F17"/></linearGradient>
+                <linearGradient id="wxb-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <path id="wxb-shield" d="M58 54Q120 18 182 54V138C182 172 154 200 120 218C86 200 58 172 58 138Z"/>
+                <path id="wxb-bandp" d="M30 146Q120 128 210 146V174Q120 156 30 174Z"/>
+                <path id="wxb-arc" d="M64 76.8Q120 47.2 176 76.8"/>
+                <path id="wxb-base" d="M34 164Q120 146 206 164"/>
+                <g id="wxb-leaf"><path d="M0 0C3 -3.5 10 -4.4 16 0C10 4.4 3 3.5 0 0Z" fill="url(#wxb-leafg)" stroke="#6B460E" stroke-width=".45"/><path d="M1.6 0H13.4" stroke="#7A5112" stroke-width=".55" stroke-opacity=".6"/></g>
+                <g id="wxb-branch"><path d="M106 241C180 241 217 172 199.3 70.2" fill="none" stroke="#9C6B1E" stroke-width="1.8" stroke-linecap="round"/><use href="#wxb-leaf" transform="translate(140.4 235.2) rotate(25.6) scale(1.30)"/><use href="#wxb-leaf" transform="translate(140.4 235.2) rotate(-66.4) scale(1.17)"/><use href="#wxb-leaf" transform="translate(156.7 227) rotate(11.6) scale(1.26)"/><use href="#wxb-leaf" transform="translate(156.7 227) rotate(-77.9) scale(1.14)"/><use href="#wxb-leaf" transform="translate(170.6 215.5) rotate(-2.2) scale(1.23)"/><use href="#wxb-leaf" transform="translate(170.6 215.5) rotate(-89.2) scale(1.10)"/><use href="#wxb-leaf" transform="translate(181.7 201.6) rotate(-14.6) scale(1.19)"/><use href="#wxb-leaf" transform="translate(181.7 201.6) rotate(-99.1) scale(1.07)"/><use href="#wxb-leaf" transform="translate(190.5 185) rotate(-25.8) scale(1.15)"/><use href="#wxb-leaf" transform="translate(190.5 185) rotate(-107.8) scale(1.04)"/><use href="#wxb-leaf" transform="translate(197.1 165.8) rotate(-35.6) scale(1.11)"/><use href="#wxb-leaf" transform="translate(197.1 165.8) rotate(-115.1) scale(1.00)"/><use href="#wxb-leaf" transform="translate(201.2 144.1) rotate(-44.2) scale(1.08)"/><use href="#wxb-leaf" transform="translate(201.2 144.1) rotate(-121.2) scale(0.97)"/><use href="#wxb-leaf" transform="translate(202.9 121.5) rotate(-51.4) scale(1.04)"/><use href="#wxb-leaf" transform="translate(202.9 121.5) rotate(-125.9) scale(0.93)"/><use href="#wxb-leaf" transform="translate(202.4 98.3) rotate(-57.6) scale(1.00)"/><use href="#wxb-leaf" transform="translate(202.4 98.3) rotate(-129.6) scale(0.90)"/><use href="#wxb-leaf" transform="translate(199.3 70.2) rotate(-102.5) scale(0.98)"/></g>
+                <g id="wxb-end"><path d="M210 158H240L229.5 172L240 186H210Z" fill="url(#wxb-tail)" stroke="#5E3D0B" stroke-width=".6"/><path d="M210 174V186H198Z" fill="#5E3D0B"/></g>
+                <clipPath id="wxb-in"><use href="#wxb-shield"/></clipPath>
+                <clipPath id="wxb-bandc"><use href="#wxb-bandp"/></clipPath>
+                <clipPath id="wxb-shape"><use href="#wxb-shield"/><use href="#wxb-bandp"/></clipPath>
+                </defs>
+                <use href="#wxb-branch"/>
+                <use href="#wxb-branch" transform="matrix(-1 0 0 1 240 0)"/>
+                <path d="M113.2 234.8H126.8A2.5 2.5 0 0 1 126.8 239.8H113.2A2.5 2.5 0 0 1 113.2 234.8ZM114.4 240.6H125.6A2.2 2.2 0 0 1 125.6 245H114.4A2.2 2.2 0 0 1 114.4 240.6Z" fill="url(#wxb-num)" stroke="#5C3B0A" stroke-width=".6"/>
+                <use href="#wxb-shield" fill="url(#wxb-field)"/>
+                <g clip-path="url(#wxb-in)">
+                <path d="M120 112L250 112L249.5 123.3ZM120 112L248 134.6L245.6 145.6ZM120 112L242.2 156.5L237.8 166.9ZM120 112L232.6 177L226.5 186.6ZM120 112L219.6 195.6L211.9 203.9ZM120 112L203.6 211.6L194.6 218.5ZM120 112L185 224.6L174.9 229.8ZM120 112L164.5 234.2L153.6 237.6ZM120 112L142.6 240L131.3 241.5ZM120 112L120 242L108.7 241.5ZM120 112L97.4 240L86.4 237.6ZM120 112L75.5 234.2L65.1 229.8ZM120 112L55 224.6L45.4 218.5ZM120 112L36.4 211.6L28.1 203.9ZM120 112L20.4 195.6L13.5 186.6ZM120 112L7.4 177L2.2 166.9ZM120 112L-2.2 156.5L-5.6 145.6ZM120 112L-8 134.6L-9.5 123.3ZM120 112L-10 112L-9.5 100.7ZM120 112L-8 89.4L-5.6 78.4ZM120 112L-2.2 67.5L2.2 57.1ZM120 112L7.4 47L13.5 37.4ZM120 112L20.4 28.4L28.1 20.1ZM120 112L36.4 12.4L45.4 5.5ZM120 112L55 -0.6L65.1 -5.8ZM120 112L75.5 -10.2L86.4 -13.6ZM120 112L97.4 -16L108.7 -17.5ZM120 112L120 -18L131.3 -17.5ZM120 112L142.6 -16L153.6 -13.6ZM120 112L164.5 -10.2L174.9 -5.8ZM120 112L185 -0.6L194.6 5.5ZM120 112L203.6 12.4L211.9 20.1ZM120 112L219.6 28.4L226.5 37.4ZM120 112L232.6 47L237.8 57.1ZM120 112L242.2 67.5L245.6 78.4ZM120 112L248 89.4L249.5 100.7Z" fill="#fff" fill-opacity=".045"/>
+                <g fill="none" stroke-linejoin="round">
+                <use href="#wxb-shield" stroke="#E8C46C" stroke-opacity=".75" stroke-width="25.2"/>
+                <use href="#wxb-shield" stroke="url(#wxb-field)" stroke-width="23.6"/>
+                <use href="#wxb-shield" stroke="url(#wxb-g3)" stroke-width="18.4"/>
+                <use href="#wxb-shield" stroke="url(#wxb-g2)" stroke-width="14.4"/>
+                <use href="#wxb-shield" stroke="url(#wxb-g1)" stroke-width="4.4"/>
+                </g>
+                </g>
+                <use href="#wxb-shield" fill="none" stroke="#4A2E06" stroke-opacity=".75" stroke-width="1"/>
+                <text class="wx-badge__arc" fill="url(#wxb-text)"><textPath href="#wxb-arc" startOffset="50%" text-anchor="middle">GURURLA</textPath></text>
+                <text class="wx-badge__num" x="115.5" y="147.6" text-anchor="middle" fill="#1A0F02" opacity=".9">20</text>
+                <text class="wx-badge__num" x="115.5" y="145.6" text-anchor="middle" fill="url(#wxb-num)" stroke="#5C3B0A" stroke-width=".7" paint-order="stroke">20</text>
+                <path d="M157.5 138.6H165.1L167 131H159.4Z" fill="url(#wxb-num)" stroke="#5C3B0A" stroke-width=".6"/>
+                <use href="#wxb-end" transform="rotate(10 210 166)"/>
+                <use href="#wxb-end" transform="matrix(-1 0 0 1 240 0) rotate(10 210 166)"/>
+                <use href="#wxb-bandp" fill="url(#wxb-band)"/>
+                <g clip-path="url(#wxb-bandc)" fill="none"><use href="#wxb-bandp" stroke="#FFF4CC" stroke-opacity=".8" stroke-width="2.4"/></g>
+                <path d="M33 150.6Q120 132.6 207 150.6M33 169.4Q120 151.4 207 169.4" fill="none" stroke="#7B5213" stroke-opacity=".55" stroke-width=".6"/>
+                <use href="#wxb-bandp" fill="none" stroke="#5E3D0B" stroke-opacity=".8" stroke-width=".7"/>
+                <text class="wx-badge__band" fill="#FFF3CC" fill-opacity=".55" transform="translate(0 .7)"><textPath href="#wxb-base" startOffset="50%" text-anchor="middle">YIL DÖNÜMÜ</textPath></text>
+                <text class="wx-badge__band" fill="#3B2405"><textPath href="#wxb-base" startOffset="50%" text-anchor="middle">YIL DÖNÜMÜ</textPath></text>
+                <path d="M120 183.9L121.7 188.1L126.3 188.5L122.8 191.4L123.9 195.8L120 193.5L116.1 195.8L117.2 191.4L113.7 188.5L118.3 188.1Z" fill="url(#wxb-num)" stroke="#5C3B0A" stroke-width=".5"/>
+                <g clip-path="url(#wxb-shape)"><rect class="wx-badge__shine" x="-80" y="-10" width="52" height="280" fill="url(#wxb-shine)"/></g>
+                </svg>
+            </div>
+        </div>
+
+        <div class="wrap wx-hero__content">
+            <h1 class="wx-hero__title t-poster" id="hero-title"><span data-intro>Mükemmel araç bakımı</span><span data-intro>için buradayız</span></h1>
+            <div class="wx-hero__side">
+                <p class="wx-hero__sub" data-intro>20 yıllık sektör tecrübesi ve %100 yerli üretim profesyonel formüllerle aracınızın ihtiyacı olan her şey burada.</p>
+                <div class="wx-hero__ctas" data-intro>
+                    <a class="wx-btn wx-btn--white wx-btn--lg" href="#urunler">Ürünleri incele</a>
+                    <a class="wx-arrowlink" href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KATALOG -->
+    <section class="sec" id="urunler" aria-labelledby="catalog-title">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="head__text">
+                    <h2 class="t-h2" id="catalog-title">Ürünlerimiz</h2>
+                    <p class="t-lead">Sıvı ve aerosol gruplarındaki yüksek performanslı profesyonel ürünlerimizi keşfedin.</p>
+                </div>
+            </div>
+            <div class="wx-catalog__tools">
+                <div class="wx-filters" id="catalog-filters" role="group" aria-label="Ürün grupları">
+                    <button type="button" class="wx-filter" data-filter="all">Tümü</button>
+                    <button type="button" class="wx-filter" data-filter="sivi">Sıvı grubu</button>
+                    <button type="button" class="wx-filter" data-filter="aerosol">Aerosol grubu</button>
+                    <button type="button" class="wx-filter" data-filter="sprey">Bakım spreyleri</button>
+                    <button type="button" class="wx-filter" data-filter="klima">Klima bombaları</button>
+                    <button type="button" class="wx-filter" data-filter="koku">Ortam kokuları</button>
+                </div>
+                <label class="wx-search">
+                    <span class="sr-only">Ürün ara</span>
+                    <i data-icon="search"></i>
+                    <input id="catalog-search" type="search" placeholder="Ürün, hacim veya özellik ara" autocomplete="off">
+                </label>
+            </div>
+            <p id="catalog-status" class="sr-only" aria-live="polite"></p>
+            <div class="wx-grid" id="catalog-grid"></div>
+            <div class="wx-empty is-hidden" id="catalog-empty">
+                <strong>Aramanızla eşleşen ürün bulunamadı</strong>
+                <p>Filtreleri temizleyerek tüm kataloğu görüntüleyebilirsiniz.</p>
+                <button type="button" class="wx-btn" onclick="resetCatalogFilters()">Filtreleri temizle</button>
+            </div>
+            <div class="wx-catalog__more" id="catalog-toggle-band">
+                <a class="wx-btn wx-btn--ghost" id="catalog-toggle" href="urunler.html"><span id="toggle-all-products-text">Tüm ürünleri gör (27)</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- KLİMA SERİSİ -->
+    <section class="wx-lineup sec on-ink" aria-labelledby="lineup-title">
+        <p class="wx-lineup__word t-poster" aria-hidden="true"><span>Klima</span></p>
+        <div class="wrap wx-lineup__inner">
+            <div class="wx-lineup__text reveal">
+                <h2 class="t-h2" id="lineup-title">Klima bombaları</h2>
+                <p class="t-lead">Kabindeki kötü kokuyu giderip uzun süre ferahlık bırakan beş farklı koku.</p>
+                <a class="wx-arrowlink" href="urunler.html?cat=klima">Klima bombalarını gör <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+            </div>
+            <div class="wx-lineup__row">
+                <a class="wx-lineup__item" href="urun.html?id=11"><span class="wx-cutbox" data-cut="11" data-cut-decorative></span><span>Strong Desire</span></a>
+                <a class="wx-lineup__item" href="urun.html?id=13"><span class="wx-cutbox" data-cut="13" data-cut-decorative></span><span>Ocean Impact</span></a>
+                <a class="wx-lineup__item" href="urun.html?id=14"><span class="wx-cutbox" data-cut="14" data-cut-decorative></span><span>Casino Royale<em>Yeni</em></span></a>
+                <a class="wx-lineup__item" href="urun.html?id=23"><span class="wx-cutbox" data-cut="23" data-cut-decorative></span><span>Royal Ventura</span></a>
+                <a class="wx-lineup__item" href="urun.html?id=24"><span class="wx-cutbox" data-cut="24" data-cut-decorative></span><span>Black Diamond</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAKIM RUTİNİ -->
+    <section class="sec" id="bakim-rutini" aria-labelledby="steps-title">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="head__text">
+                    <h2 class="t-h2" id="steps-title">3 adımda stüdyo seviyesi araç bakımı</h2>
+                    <p class="t-lead">Fırçasız ön yıkamadan susuz motor temizliğine ve SiO₂ korumasına kadar aracınız için ideal uygulama sırası.</p>
+                </div>
+            </div>
+            <ol class="wx-steps">
+                <li class="wx-step">
+                    <div class="wx-step__top">
+                        <span class="wx-step__no t-poster" aria-hidden="true">01</span>
+                        <div class="wx-step__media"><div class="wx-cutbox" data-cut="2" data-cut-decorative></div></div>
+                    </div>
+                    <h3 class="wx-step__title">Temassız köpük yıkama</h3>
+                    <p class="wx-step__text">Alkali bazlı köpükler 1:60 seyreltilir; fırça ve sünger kullanmadan yoğun kiri ve yol filmini yüzeyden güvenle çözer.</p>
+                    <div class="wx-step__chips">
+                        <a class="wx-chip" href="urun.html?id=1">Ecogreen Shampoo</a>
+                        <a class="wx-chip" href="urun.html?id=2">Extra Pink</a>
+                        <a class="wx-chip" href="urun.html?id=8">Pink Foam</a>
+                    </div>
+                </li>
+                <li class="wx-step">
+                    <div class="wx-step__top">
+                        <span class="wx-step__no t-poster" aria-hidden="true">02</span>
+                        <div class="wx-step__media"><div class="wx-cutbox" data-cut="17" data-cut-decorative></div></div>
+                    </div>
+                    <h3 class="wx-step__title">Jant, motor ve iç detay</h3>
+                    <p class="wx-step__text">1:3 konsantre jant ve motor temizleyici, susuz motor spreyi ve 1:15 iç temizleyiciyle en zor noktalarda derin temizlik.</p>
+                    <div class="wx-step__chips">
+                        <a class="wx-chip" href="urun.html?id=5">Wheel &amp; Engine</a>
+                        <a class="wx-chip" href="urun.html?id=17">Susuz Motor</a>
+                        <a class="wx-chip" href="urun.html?id=4">Premium Detailing</a>
+                    </div>
+                </li>
+                <li class="wx-step">
+                    <div class="wx-step__top">
+                        <span class="wx-step__no t-poster" aria-hidden="true">03</span>
+                        <div class="wx-step__media"><div class="wx-cutbox" data-cut="6" data-cut-decorative></div></div>
+                    </div>
+                    <h3 class="wx-step__title">Parlaklık ve koruma</h3>
+                    <p class="wx-step__text">Hızlı cila su iticilik, SiO₂ katkılı lastik parlatıcı derin parlaklık, antistatik torpido spreyi kalıcı koruma sağlar.</p>
+                    <div class="wx-step__chips">
+                        <a class="wx-chip" href="urun.html?id=6">Hızlı Cila</a>
+                        <a class="wx-chip" href="urun.html?id=15">SiO₂ Tyre Shine</a>
+                        <a class="wx-chip" href="urun.html?id=16">Radiant</a>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- KATEGORİLER -->
+    <section class="sec sec--line" id="hosgeldiniz" aria-labelledby="tiles-title">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="head__text">
+                    <h2 class="t-h2" id="tiles-title">Aracınızın ihtiyacı olan her şey burada</h2>
+                    <p class="t-lead">Dış yıkamadan motor ve iç detaya kadar profesyonel araç bakımında uzmanlaşmış yerli formüller.</p>
+                </div>
+                <a class="wx-arrowlink" href="urunler.html"><span>Tüm ürünler (<span data-wx-count="all">27</span>)</span> <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+            </div>
+            <div class="wx-tiles">
+                <a class="wx-tile" href="urunler.html?cat=sivi">
+                    <span class="wx-tile__count"><span data-wx-count="sivi">10</span> ürün</span>
+                    <div class="wx-tile__stage"><div class="wx-cutbox" data-cut="2" data-cut-decorative></div></div>
+                    <div class="wx-tile__text">
+                        <strong>Araç temizliği ve bakımı</strong>
+                        <span>Fırçasız dış yıkama köpükleri, su itici hızlı cila ve hijyenik iç detay temizleyiciler.</span>
+                        <span class="wx-arrowlink">Sıvı grubu <span class="wx-arrowlink__line" aria-hidden="true"></span></span>
+                    </div>
+                </a>
+                <a class="wx-tile" href="urunler.html?cat=sprey">
+                    <span class="wx-tile__count"><span data-wx-count="sprey">8</span> ürün</span>
+                    <div class="wx-tile__stage"><div class="wx-cutbox" data-cut="17" data-cut-decorative></div></div>
+                    <div class="wx-tile__text">
+                        <strong>Jant, lastik, motor ve fren</strong>
+                        <span>SiO₂ katkılı lastik parlatıcı, susuz motor temizleyici ve iz bırakmayan fren balata spreyi.</span>
+                        <span class="wx-arrowlink">Bakım spreyleri <span class="wx-arrowlink__line" aria-hidden="true"></span></span>
+                    </div>
+                </a>
+                <a class="wx-tile" href="urunler.html?cat=klima">
+                    <span class="wx-tile__count"><span data-wx-count="klima">5</span> ürün</span>
+                    <div class="wx-tile__stage"><div class="wx-cutbox" data-cut="14" data-cut-decorative></div></div>
+                    <div class="wx-tile__text">
+                        <strong>Klima bombaları</strong>
+                        <span>150 ml tek basımlık klima bombalarıyla kabinde kalıcı ferahlık.</span>
+                        <span class="wx-arrowlink">Klima bombaları <span class="wx-arrowlink__line" aria-hidden="true"></span></span>
+                    </div>
+                </a>
+                <a class="wx-tile" href="urunler.html?cat=koku">
+                    <span class="wx-tile__count"><span data-wx-count="koku">5</span> ürün</span>
+                    <div class="wx-tile__stage"><div class="wx-cutbox" data-cut="25" data-cut-decorative></div></div>
+                    <div class="wx-tile__text">
+                        <strong>Ortam ve geniş alan kokuları</strong>
+                        <span>Showroom, servis, ofis ve otoparklar için ortam parfümleri ve koku gidericiler.</span>
+                        <span class="wx-arrowlink">Ortam kokuları <span class="wx-arrowlink__line" aria-hidden="true"></span></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- KENDİ MARKANI OLUŞTUR: the brand typed here is printed live on blank containers (assets/wellax-pack.js) -->
+    <section class="wx-mk" aria-labelledby="wx-mk-title">
+        <div class="wrap wx-mk__grid">
+            <div class="wx-mk__text">
+                <h2 class="wx-mk__title t-poster" id="wx-mk-title"><span>Etiket sizden,</span> <span>üretim bizden</span></h2>
+                <p class="wx-mk__lead">Araç bakım ürünlerinizi aerosol üretim ve fason dolum hattımızda kendi markanızla üretiyoruz. Markanızın adını yazın, ambalajın üzerinde görün.</p>
+            </div>
+            <div class="wx-mk__stage" data-wx-mk-stage role="img" aria-label="Etiketsiz ambalaj önizlemesi"></div>
+            <form class="wx-mk__form" action="markani-olustur.html#studyo" method="get" data-wx-mk-form>
+                <label class="wx-mk__label" for="wx-mk-name">Markanızın adı</label>
+                <div class="wx-mk__row">
+                    <input class="wx-mk__input" id="wx-mk-name" name="marka" type="text" maxlength="24" autocomplete="organization" spellcheck="false" placeholder="Markanız" aria-describedby="wx-mk-note">
+                    <button class="wx-btn wx-mk__go" type="submit">Kendi markanı oluştur <i data-icon="arrow-right" class="wx-ico--move"></i></button>
+                </div>
+                <p class="wx-mk__note" id="wx-mk-note">Renkleri ve ambalajı etiket stüdyosunda seçin, başvurunuzu aynı sayfadan gönderin.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- WELLAX'IN FARKI -->
+    <section class="sec sec--ink" id="farkimiz" aria-labelledby="diff-title">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="head__text">
+                    <h2 class="t-h2 wx-diff__title" id="diff-title"><img src="assets/logo-white.png" alt="Wellax" width="2555" height="313"><span>’ın farkı</span></h2>
+                    <p class="t-lead">Araç bakımında uzmanlaşmış bir firma olarak öne çıkıyoruz.</p>
+                </div>
+                <a class="wx-arrowlink" href="urunler.html">Kataloğu keşfet <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+            </div>
+            <!-- Bento: production photo, dilution calculator, the three product groups (the old tabs'
+                 content and links), fason (red) and technical support. DOM order = reading order. -->
+            <div class="wx-bento">
+                <article class="wx-bento__tile wx-bento__photo reveal" aria-labelledby="bento-uretim">
+                    <img class="wx-bento__img" src="assets/about-production.jpg" alt="" width="1264" height="848" loading="lazy" decoding="async">
+                    <h3 class="wx-bento__poster t-poster" id="bento-uretim"><span>%100 yerli</span> <span>üretim</span></h3>
+                    <p class="wx-bento__text">Aerosol üretim ve fason dolum hattımızda, 20 yıllık sektör tecrübesiyle üretiyoruz.</p>
+                    <a class="wx-arrowlink wx-bento__cover" href="hakkimizda.html">Hakkımızda <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                </article>
+
+                <!-- Dilution calculator: the products and ratios come from the catalog (initDoseCalc in wellax.js) -->
+                <div class="wx-bento__tile wx-dose reveal" id="dose-calc" role="group" aria-labelledby="dose-title">
+                    <div class="wx-dose__grid">
+                        <div class="wx-dose__in">
+                            <p class="wx-bento__kicker">Seyreltme hesaplayıcı</p>
+                            <h3 class="wx-bento__title" id="dose-title">Ne kadar ürün gerekir?</h3>
+                            <noscript><p class="wx-bento__text">Konsantre ürünlerin seyreltme oranları <a href="destek.html">destek sayfasındaki tabloda</a>.</p></noscript>
+                            <fieldset class="wx-dose__ui wx-dose__field">
+                                <legend class="wx-dose__label">Ürün</legend>
+                                <div class="wx-dose__opts" data-dose="opts"></div>
+                            </fieldset>
+                            <div class="wx-dose__ui wx-dose__field">
+                                <div class="wx-dose__row">
+                                    <label class="wx-dose__label" for="dose-water">Su miktarı</label>
+                                    <span class="wx-dose__val" data-dose="water" aria-hidden="true">10 L</span>
+                                </div>
+                                <input class="wx-dose__range" id="dose-water" type="range" min="1" max="50" step="1" value="10" autocomplete="off">
+                                <div class="wx-dose__scale" aria-hidden="true"><span>1 L</span><span>50 L</span></div>
+                            </div>
+                        </div>
+                        <div class="wx-dose__ui wx-dose__out">
+                            <p class="wx-dose__sum">
+                                <span class="wx-dose__for" data-dose="for"></span>
+                                <span class="wx-dose__amount"><span class="wx-dose__num t-poster" data-dose="num"></span> <span class="wx-dose__unit" data-dose="unit"></span></span>
+                                <span class="wx-dose__name" data-dose="name"></span>
+                            </p>
+                            <div class="wx-dose__bar" data-dose="bar" aria-hidden="true"></div>
+                            <p class="wx-dose__legend"><span class="wx-dose__key wx-dose__key--prod" data-dose="part"></span> <span class="wx-dose__key" data-dose="water-parts"></span></p>
+                            <p class="wx-dose__yield" data-dose="yield"></p>
+                            <a class="wx-arrowlink wx-dose__link" data-dose="link" href="urunler.html?cat=sivi"><span class="sr-only" data-dose="link-name"></span>Ürün sayfası <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                            <p class="sr-only" data-dose="live" aria-live="polite" aria-atomic="true"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="wx-bento__tile wx-group reveal" aria-labelledby="bento-yikama">
+                    <div class="wx-group__head">
+                        <h3 class="wx-group__title t-poster" id="bento-yikama">Yıkama</h3>
+                        <p class="wx-group__text">Fırça ve sünger gerektirmeyen köpüklerden iç detaya konsantre formüller.</p>
+                    </div>
+                    <div class="wx-group__stage" aria-hidden="true">
+                        <span class="wx-group__frame"></span>
+                        <div class="wx-cutbox" data-cut="1" data-cut-decorative></div>
+                    </div>
+                    <ul class="wx-group__links">
+                        <li><a href="urunler.html?cat=sivi">Araç yıkama şampuanları <i data-icon="arrow-right"></i></a></li>
+                        <li><a href="urun.html?id=4">Araç içi temizlik <i data-icon="arrow-right"></i></a></li>
+                        <li><a href="urun.html?id=5">Lastik ve jant temizliği <i data-icon="arrow-right"></i></a></li>
+                    </ul>
+                </article>
+                <article class="wx-bento__tile wx-group reveal" aria-labelledby="bento-bakim">
+                    <div class="wx-group__head">
+                        <h3 class="wx-group__title t-poster" id="bento-bakim">Bakım</h3>
+                        <p class="wx-group__text">Lastik, torpido, motor ve fren için aerosol bakım spreyleri.</p>
+                    </div>
+                    <div class="wx-group__stage" aria-hidden="true">
+                        <span class="wx-group__frame"></span>
+                        <div class="wx-cutbox" data-cut="15" data-cut-decorative></div>
+                        <div class="wx-cutbox" data-cut="16" data-cut-decorative></div>
+                    </div>
+                    <ul class="wx-group__links">
+                        <li><a href="urun.html?id=15">Lastik parlatıcı <i data-icon="arrow-right"></i></a></li>
+                        <li><a href="urun.html?id=16">Torpido koruyucu <i data-icon="arrow-right"></i></a></li>
+                        <li><a href="urun.html?id=17">Susuz motor temizleyici <i data-icon="arrow-right"></i></a></li>
+                        <li><a href="urun.html?id=18">Fren balata temizleyici <i data-icon="arrow-right"></i></a></li>
+                    </ul>
+                </article>
+                <article class="wx-bento__tile wx-group reveal" aria-labelledby="bento-parfum">
+                    <div class="wx-group__head">
+                        <h3 class="wx-group__title t-poster" id="bento-parfum">Parfüm</h3>
+                        <p class="wx-group__text">Kabin için klima bombaları, showroom ve geniş alanlar için ortam kokuları.</p>
+                    </div>
+                    <div class="wx-group__stage" aria-hidden="true">
+                        <span class="wx-group__frame"></span>
+                        <div class="wx-cutbox" data-cut="27" data-cut-decorative></div>
+                        <div class="wx-cutbox" data-cut="11" data-cut-decorative></div>
+                    </div>
+                    <ul class="wx-group__links">
+                        <li><a href="urunler.html?cat=klima">Klima bombaları <i data-icon="arrow-right"></i></a></li>
+                        <li><a href="urun.html?id=27">Geniş alan kokuları <i data-icon="arrow-right"></i></a></li>
+                        <li><a href="urunler.html?cat=koku">Araç içi parfümler <i data-icon="arrow-right"></i></a></li>
+                    </ul>
+                </article>
+
+                <!-- the "Kendi markanı oluştur" band sits just above this section, so this tile tells the
+                     difference (our own filling line) and opens the step-by-step process on that page -->
+                <article class="wx-bento__tile wx-bento__red reveal" aria-labelledby="bento-marka">
+                    <span class="wx-bento__stripes" aria-hidden="true"><i></i><i></i></span>
+                    <h3 class="wx-bento__poster t-poster" id="bento-marka"><a class="wx-bento__cover" href="markani-olustur.html#surec">Fason aerosol dolum</a></h3>
+                    <p class="wx-bento__text">Markalara ve işletmelere özel, yüksek standartlarda aerosol üretim. Ön görüşmeden teslime süreci adım adım görün.</p>
+                    <span class="wx-bento__go" aria-hidden="true"><i data-icon="arrow-right"></i></span>
+                </article>
+                <article class="wx-bento__tile wx-bento__help reveal" aria-labelledby="bento-destek">
+                    <div class="wx-bento__help-text">
+                        <h3 class="wx-bento__title" id="bento-destek">Teknik destek</h3>
+                        <p class="wx-bento__text">Seyreltme oranı, doğru kullanım ve ürün seçimi için teknik ekibimiz yanınızda.</p>
+                    </div>
+                    <div class="wx-bento__help-links">
+                        <a class="wx-bento__phone" href="tel:+905324536023"><i data-icon="phone"></i>0532 453 60 23</a>
+                        <small>Hafta içi 09:00–18:00</small>
+                        <a class="wx-arrowlink" href="destek.html">Destek ve teknik bilgi <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- UYGULAMA ALANLARI -->
+    <section class="sec" aria-label="Uygulama alanları">
+        <div class="wrap wx-show">
+            <a class="wx-show__item reveal" href="urunler.html?cat=sivi">
+                <span class="wx-show__media"><img src="assets/showcase-exterior.jpg" alt="Dış yıkama ve köpük uygulaması" loading="lazy" decoding="async"></span>
+                <div class="wx-show__text">
+                    <h3 class="t-poster">Kaliteli araç yıkama ürünleri</h3>
+                    <p>Temizliği kolaylaştıran profesyonel konsantre çözümler.</p>
+                </div>
+            </a>
+            <a class="wx-show__item reveal" href="urunler.html?cat=sprey">
+                <span class="wx-show__media"><img src="assets/showcase-interior.jpg" alt="Araç içi detay ve torpido bakımı" loading="lazy" decoding="async"></span>
+                <div class="wx-show__text">
+                    <h3 class="t-poster">Otomobil bakımında uzmanlık</h3>
+                    <p>Araç içi yenileme ve korumayı pratik hale getirir.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- BAYİLİK -->
+    <section class="wx-cta sec on-ink" id="cta-banner" aria-labelledby="cta-title">
+        <div class="wx-cta__bg" aria-hidden="true">
+            <span class="wx-cta__word t-poster">Bayilik</span>
+            <span class="wx-cta__stripe"></span>
+            <span class="wx-cta__stripe wx-cta__stripe--thin"></span>
+        </div>
+        <div class="wrap wx-cta__inner">
+            <div class="wx-cta__text">
+                <h2 class="wx-cta__title t-poster" id="cta-title" style="--fit:17.2">Wellax standartlarına geçin</h2>
+                <p class="t-lead">Servisiniz, yıkama merkeziniz veya bayiniz için toptan sipariş ve bayilik avantajlarını ekibimizle doğrudan konuşun.</p>
+                <ul class="wx-perks">
+                    <li><b>Toptan sipariş</b><span>23 L konsantrelerden 150 ml klima bombalarına</span></li>
+                    <li><b>Bayilik avantajları</b><span>Servis, yıkama merkezi ve satış noktaları için</span></li>
+                    <li><b>Fason aerosol dolum</b><span>Markanıza özel aerosol üretim çözümleri</span></li>
+                </ul>
+                <div class="wx-cta__actions">
+                    <a class="wx-btn wx-btn--white wx-btn--lg" href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu yap</a>
+                    <a class="wx-btn wx-btn--ghost-w" href="tel:+905324536023"><i data-icon="phone"></i> 0532 453 60 23</a>
+                </div>
+            </div>
+            <div class="wx-cta__stage" aria-hidden="true">
+                <span class="wx-cta__floor"></span>
+                <div class="wx-cta__prod wx-cta__prod--1"><div class="wx-cutbox" data-cut="2" data-cut-decorative></div></div>
+                <div class="wx-cta__prod wx-cta__prod--2"><div class="wx-cutbox" data-cut="17" data-cut-decorative></div></div>
+                <div class="wx-cta__prod wx-cta__prod--3"><div class="wx-cutbox" data-cut="14" data-cut-decorative></div></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div id="wx-footer-mount"></div>
+<script src="assets/wellax.js?v=10"></script>
+<script src="assets/wellax-motion.js?v=10"></script>
+<script src="assets/wellax-pack.js?v=10"></script>
+<script>initWellaxShell('anasayfa'); initCatalogPage(false); initDoseCalc(); loadWellaxMotion();</script>
+</body>
+</html>
