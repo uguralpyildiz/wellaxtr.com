@@ -1293,6 +1293,268 @@ a.wx-chip:hover::before { background: #fff; }
 .is-hidden { display: none !important; }
 
 /* =====================================================================
+   ÜRÜN RAFLARI (anasayfa, heronun altı): sıvı ve aerosol ürünler iki ayrı
+   rafta. Rafın başında grubun plakası: dev numara, ürün sayısı ve ambalaj,
+   grup adı, açıklama, "Tümünü gör" ve oklar (aerosolde alt grup sekmeleri).
+   Plakanın zemininde grubun kendi hareketi oynar: sıvıda dalgalanan seviye
+   ve yükselen kabarcıklar, aerosolde sağ üstten açılan sprey buğusu. Hareket
+   yalnızca raf ekrandayken oynar (.is-live), hareket azaltmada durağan bir
+   kare kalır. Ray sayfa kenarına kadar uzanır; ilk kart içerik hizasında
+   başlar ve kartlar o hizaya oturur (initShelves, wellax.js).
+   ===================================================================== */
+.wx-shelves { overflow: hidden; }  /* the full-bleed rails and the spray never widen the page */
+.wx-shelves .head { margin-bottom: clamp(40px, 4.6vw, 68px); }
+.wx-shelves__search { flex: 0 1 300px; max-width: 300px; }
+.wx-shelves__search label { display: block; }
+@media (max-width: 640px) { .wx-shelves__search { flex-basis: 100%; max-width: none; } }
+
+.wx-shelf {
+    --shelf-card: 380px;
+    --shelf-gap: clamp(28px, 3vw, 44px);
+    --gx: var(--shelf-gap);   /* the cards size their hover panel from the gap */
+    position: relative;
+}
+.wx-shelf + .wx-shelf { margin-top: clamp(56px, 6.4vw, 104px); }
+@media (max-width: 1279px) { .wx-shelf { --shelf-card: clamp(290px, 34vw, 380px); } }
+@media (max-width: 560px) { .wx-shelf { --shelf-card: min(62vw, 260px); --shelf-gap: 16px; } }
+
+/* the plate: number | name and text | actions */
+.wx-shelf__plate {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 18px clamp(24px, 3vw, 48px);
+    padding: clamp(28px, 3vw, 42px) clamp(24px, 3vw, 46px);
+    border-radius: 18px;
+    background: radial-gradient(70% 130% at 16% 0%, #232327 0%, #151518 52%, #0C0C0E 100%);
+    box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -48px rgba(0, 0, 0, .9);
+}
+/* the big number: an engraved outline with a faint silver fill */
+.wx-shelf__no {
+    align-self: center;
+    font-size: clamp(80px, 8.6vw, 134px);
+    font-weight: 900;
+    font-style: italic;
+    font-stretch: 125%;
+    line-height: .76;
+    letter-spacing: -.05em;
+    padding-right: .06em;   /* the italic leans past its box */
+    color: rgba(255, 255, 255, .16);
+    user-select: none;
+}
+@supports ((-webkit-text-stroke: 1px #fff) and ((-webkit-background-clip: text) or (background-clip: text))) {
+    .wx-shelf__no {
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(255, 255, 255, .42);
+        background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 78%);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+}
+.wx-shelf__id { display: grid; gap: 12px; min-width: 0; }
+.wx-shelf__kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--silver);
+}
+.wx-shelf__kicker .wx-ico { flex: none; width: 22px; height: 22px; color: #fff; }
+/* The facts break only between themselves. Their dot sits in the gap before each fact: on a fact
+   that starts a line it falls outside the box and is clipped, so no line starts or ends on a dot. */
+.wx-shelf__facts { display: flex; flex-wrap: wrap; gap: 2px 1.4em; overflow: hidden; padding-block: 2px; }
+.wx-shelf__facts > span { position: relative; white-space: nowrap; }
+.wx-shelf__facts > span + span::before { content: "·"; position: absolute; top: 0; left: -1.4em; width: 1.4em; text-align: center; letter-spacing: 0; }
+.wx-shelf__title { font-size: clamp(32px, 3.4vw, 50px); }
+.wx-shelf__text { max-width: 54ch; font-size: 16px; line-height: 1.55; color: var(--mute); text-wrap: pretty; }
+.wx-shelf__tabs { display: flex; flex-wrap: wrap; gap: 8px 2px; margin: 6px 0 0 -5px; }
+.wx-shelf__tabs .wx-filter { min-height: 42px; padding: 0 16px; font-size: 14px; }
+.wx-shelf__tabs:empty { display: none; }
+/* the call to action over the two arrows: the name and the tabs keep the width */
+.wx-shelf__actions { display: grid; justify-items: end; gap: 12px; }
+.wx-shelf__arrows { display: flex; gap: 10px; }
+.wx-shelf__arrows[hidden] { display: none; }
+.wx-shelf__arrow {
+    display: grid; place-items: center; width: 54px; height: 54px;
+    border-radius: var(--r-btn); color: #fff;
+    border: 1px solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .03);
+    transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), opacity .25s var(--ease);
+}
+.wx-shelf__arrow .wx-ico { width: 22px; height: 22px; }
+.wx-shelf__arrow:disabled { opacity: .28; cursor: default; }
+@media (hover: hover) {
+    .wx-shelf__arrow:not(:disabled):hover { background: #fff; color: #000; border-color: #fff; }
+}
+
+/* the moving ground (built by initShelves; paused until the shelf is on screen) */
+.wx-shelf__fx { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+/* the surface stands behind the name (the big letters ride it), well clear of the small text */
+.wx-fx-liquid__wave { position: absolute; left: 0; bottom: 0; width: 200%; max-width: none; height: 162px; }
+.wx-fx-liquid__wave path { fill: rgba(255, 255, 255, .035); }
+.wx-fx-liquid__wave.is-front path { fill: rgba(255, 255, 255, .045); }
+.wx-fx-liquid__wave .wx-fx-liquid__edge { fill: none; stroke: rgba(255, 255, 255, .34); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.wx-fx-liquid__wave.is-front { animation: wx-wave 12s linear infinite paused; }
+.wx-fx-liquid__wave.is-back { animation: wx-wave 19s linear infinite reverse paused; }
+@keyframes wx-wave { to { transform: translateX(-50%); } }
+/* each bubble rides a column as tall as the liquid: moving the column up by its own height brings
+   the bubble from the floor to the surface */
+.wx-fx-liquid__bubbles { position: absolute; left: 0; right: 0; bottom: 0; height: 108px; }
+.wx-fx-liquid__bubbles i {
+    position: absolute;
+    left: var(--x);
+    bottom: 0;
+    width: var(--s);
+    height: 100%;
+    opacity: 0;
+    animation: wx-bubble var(--t) linear var(--dl) infinite paused;
+}
+.wx-fx-liquid__bubbles i::before {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: var(--s); height: var(--s);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .5);
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 62%);
+}
+@keyframes wx-bubble {
+    0% { transform: translateY(0); opacity: 0; }
+    14% { opacity: .9; }
+    82% { opacity: .7; }
+    100% { transform: translateY(-100%); opacity: 0; }
+}
+.wx-fx-mist__cone {
+    position: absolute;
+    inset: 0;
+    background:
+        conic-gradient(from 246deg at 97% 20%, rgba(255, 255, 255, 0), rgba(255, 255, 255, .075) 16deg, rgba(255, 255, 255, .11) 24deg, rgba(255, 255, 255, .075) 32deg, rgba(255, 255, 255, 0) 48deg),
+        radial-gradient(40% 70% at 97% 20%, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 70%);
+    -webkit-mask-image: radial-gradient(70% 150% at 97% 20%, #000 10%, rgba(0, 0, 0, .5) 45%, transparent 75%);
+    mask-image: radial-gradient(70% 150% at 97% 20%, #000 10%, rgba(0, 0, 0, .5) 45%, transparent 75%);
+}
+/* the fog the spray leaves: soft clouds drifting away from the nozzle */
+.wx-fx-mist__fog i {
+    position: absolute;
+    left: var(--x); top: var(--y);
+    width: var(--s); aspect-ratio: 1.6;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0));
+    animation: wx-fog var(--t) ease-in-out var(--dl) infinite alternate paused;
+}
+@keyframes wx-fog {
+    from { transform: translateX(0) scale(.85); opacity: .5; }
+    to { transform: translateX(-9%) scale(1.15); opacity: 1; }
+}
+.wx-fx-mist__jet { position: absolute; left: 97%; top: 20%; width: 0; height: 0; }
+.wx-fx-mist__jet i {
+    position: absolute;
+    left: 0; top: 0;
+    width: var(--s); height: var(--s);
+    margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    animation: wx-drop var(--t) cubic-bezier(.16, .6, .32, 1) var(--dl) infinite paused;
+}
+@keyframes wx-drop {
+    0% { transform: rotate(var(--a)) translateX(0) scale(.5); opacity: 0; }
+    10% { opacity: .62; }
+    100% { transform: rotate(var(--a)) translateX(calc(var(--k) * min(54vw, 720px))) scale(1.8); opacity: 0; }
+}
+.wx-shelf.is-live .wx-fx-liquid__wave,
+.wx-shelf.is-live .wx-fx-liquid__bubbles i,
+.wx-shelf.is-live .wx-fx-mist__fog i,
+.wx-shelf.is-live .wx-fx-mist__jet i { animation-play-state: running; }
+/* reduced motion: the animations end at once, so these resting places are what stays */
+@media (prefers-reduced-motion: reduce) {
+    .wx-fx-liquid__bubbles i { opacity: .55; transform: translateY(calc(var(--y, .5) * -100%)); }
+    .wx-fx-mist__jet i { opacity: .3; transform: rotate(var(--a)) translateX(calc(var(--k) * min(30vw, 400px))); }
+}
+
+/* the rail: from the left edge of the content to the right edge of the window */
+.wx-shelf__rail {
+    --pad: max(var(--gutter), (100% - var(--wrap)) / 2);
+    position: relative;   /* the cards' offsetLeft is measured from the rail */
+    display: flex;
+    gap: var(--shelf-gap);
+    margin: 0;
+    padding: 34px 0 60px; /* the hover panel spills 20px above the card and 42px below */
+    list-style: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.wx-shelf__rail::-webkit-scrollbar { display: none; }
+.wx-shelf__rail:focus-visible { outline-offset: -4px; }
+.wx-shelf__rail::before,
+.wx-shelf__rail::after { content: ""; flex: 0 0 max(0px, calc(var(--pad) - var(--shelf-gap))); }
+.js .wx-shelf__rail { cursor: grab; }
+.wx-shelf__rail.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
+.wx-shelf__item { flex: 0 0 var(--shelf-card); display: flex; scroll-snap-align: start; }
+.wx-shelf__item > .wx-card { flex: 1; min-width: 0; }
+@media (min-width: 561px) { .wx-shelf .wx-card__title { font-size: clamp(26px, 2.3vw, 36px); } }
+/* position bar under the rail */
+.wx-shelf__bar { position: relative; height: 2px; margin-top: -14px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.wx-shelf__bar[hidden] { display: none; }
+.wx-shelf__bar i {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: calc(var(--w, .3) * 100%);
+    border-radius: inherit;
+    background: #fff;
+    transform: translateX(calc(var(--p, 0) * (1 - var(--w, .3)) / var(--w, .3) * 100%));
+}
+/* without JavaScript the plates still lead to the catalogue */
+html:not(.js) .wx-shelf__rail,
+html:not(.js) .wx-shelf__bar { display: none; }
+
+/* tablets: the actions take their own row under the name, and the liquid rises only to them
+   (its surface runs behind the button, below the text) */
+@media (max-width: 1199px) {
+    .wx-shelf__plate { grid-template-columns: auto minmax(0, 1fr); }
+    .wx-shelf__actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+    .wx-fx-liquid__wave { height: 116px; }
+    .wx-fx-liquid__bubbles { height: 76px; }
+}
+/* phones: one column; the number becomes a watermark in the corner, the tabs one sliding row */
+@media (max-width: 760px) {
+    .wx-shelf__plate { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 18px; padding: 26px 22px 24px; }
+    .wx-shelf__no { position: absolute; top: 20px; right: 16px; font-size: 64px; }
+    .wx-shelf__id { gap: 10px; }
+    .wx-shelf__kicker { padding-right: 84px; }
+    .wx-shelf__text { font-size: 15.5px; }
+    .wx-shelf__tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: 4px -22px 0;
+        padding: 5px 17px;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+    }
+    .wx-shelf__tabs::-webkit-scrollbar { display: none; }
+    .wx-shelf__tabs .wx-filter { flex: none; min-height: 40px; padding: 0 17px; font-size: 14px; }
+    .wx-shelf__actions { justify-content: flex-start; }
+    .wx-shelf__arrows, .wx-shelf__arrows[hidden] { display: none; }
+    .wx-shelf__bar { margin-top: -22px; }
+}
+@media (forced-colors: active) {
+    .wx-shelf__fx { display: none; }
+    .wx-shelf__plate { border: 1px solid CanvasText; }
+    .wx-shelf__bar i { background: Highlight; }
+}
+
+/* =====================================================================
    DIFFERENCE (black): bento
    Seven tiles in reading order: production photo, dilution calculator,
    the three product groups (the old tabs' content and links), the white

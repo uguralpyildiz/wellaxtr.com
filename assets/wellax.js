@@ -367,7 +367,7 @@ const CATEGORY_INFO = {
 };
 const GROUP_LABELS = { sivi: 'Sıvı (bidon)', aerosol: 'Aerosol (sprey kutu)' };
 
-// Anasayfa vitrini: 3'lü ızgarada iki sıra; bidon ve sprey kutu dama gibi sırayla dizilir
+// Vitrin ürünleri: anasayfa raflarında kendi gruplarının başında durur (sıvı: 2, 6, 1; aerosol: 17, 14, 29)
 const HOME_SHOWCASE_IDS = [2, 17, 6, 14, 1, 29];
 const MEGA_FEATURED_IDS = [2, 17, 14];
 
@@ -464,6 +464,8 @@ const ICONS = {
     'factory': '<path d="M3 20V10.5l5.5 3.5v-3.5l5.5 3.5V7l7 3.5V20z"/><path d="M3 20h18"/><path d="M8 17h2M13 17h2"/>',
     'send': '<path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5z"/>',
     'file': '<path d="M14 3H6.5a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V7.5z"/><path d="M14 3v4.5h4.5"/><path d="M9 12.5h6M9 16.5h6"/>',
+    // a jerrycan (bidon): the carry handle and the cap on top, a label on the body
+    'jerrycan': '<path d="M5 9.6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M7.8 7.6V5.4a1 1 0 0 1 1-1h3.8a1 1 0 0 1 1 1v2.2"/><path d="M15.8 7.6V4.6h2.4v3"/><path d="M8.6 12.2h6.8v5.4H8.6z"/>',
     // an aerosol can with a label band and a puff of spray: "your label on our can"
     'can': '<rect x="6.5" y="8.6" width="9" height="12.4" rx="1.6"/><path d="M8 8.6V6.8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1.8"/><path d="M10 5.8V3.6h3.4"/><path d="M6.5 12.4h9M6.5 17.2h9"/><path d="M16.6 3.2h.01M18.6 4.5h.01M16.6 5.8h.01M20.4 3.2h.01"/>',
     // the glyph in one colour (buttons, links): the ring is the outline minus its inside, the handset solid
@@ -519,6 +521,8 @@ function cutSVG(item, opts) {
     const v = `?v=${PRODUCT_IMG_VERSION}`;
     const id = `wxm${++wxMaskSeq}`;
     const a11y = o.decorative ? 'aria-hidden="true"' : `role="img" aria-label="${escapeHTML(item.name)} ürün görseli"`;
+    // lazy: the pictures wait in data-href until wakeCuts() (an SVG <image> has no loading="lazy")
+    const src = o.lazy ? 'data-href' : 'href';
     // shine: a skewed light band clipped to the product silhouette, parked left of it. The product
     // page sweeps it with GSAP (wellax-motion.js); product cards and blocks sweep it with CSS on
     // hover, --shine-x being the distance (in the picture's own units) that carries it fully across.
@@ -532,8 +536,16 @@ function cutSVG(item, opts) {
         : '';
     return `<svg class="wx-cut" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" ${a11y} focusable="false">`
         + `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">`
-        + `<image href="${base}-mask.png${v}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none"/></mask>${shine}</defs>`
-        + `<image href="${base}.jpg${v}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" mask="url(#${id})"/>${shineLayer}</svg>`;
+        + `<image ${src}="${base}-mask.png${v}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none"/></mask>${shine}</defs>`
+        + `<image ${src}="${base}.jpg${v}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" mask="url(#${id})"/>${shineLayer}</svg>`;
+}
+
+// Ertelenmiş ürün görsellerini indirir (cutSVG { lazy: true }: data-href → href)
+function wakeCuts(root) {
+    (root || document).querySelectorAll('image[data-href]').forEach((img) => {
+        img.setAttribute('href', img.getAttribute('data-href'));
+        img.removeAttribute('data-href');
+    });
 }
 
 // Statik HTML'de <div data-cut="14"></div> → ürün görseli
@@ -564,7 +576,8 @@ function badgesHTML(item) {
    çizgisine oturur. Kartın tamamı tek bağlantıdır (ürün adı); "İncele"
    yalnızca görsel ipucudur.
    --------------------------------------------------------------------- */
-function productCardHTML(item) {
+function productCardHTML(item, opts) {
+    const lazy = !!(opts && opts.lazy);
     const href = productHref(item);
     const hasImage = !!productSlug(item);
     const badges = badgesHTML(item);
@@ -572,7 +585,7 @@ function productCardHTML(item) {
     const specs = (item.specs || []).map((s) => `<div><dt>${escapeHTML(s[0])}</dt><dd>${escapeHTML(s[1])}</dd></div>`).join('');
     const media = hasImage
         ? `<span class="wx-card__floor" aria-hidden="true"></span>`
-          + `<div class="wx-cutbox${isWide(item) ? ' is-wide' : ''}">${cutSVG(item, { decorative: true })}</div>`
+          + `<div class="wx-cutbox${isWide(item) ? ' is-wide' : ''}">${cutSVG(item, { decorative: true, lazy })}</div>`
         : noImageHTML();
     return `
 <article class="wx-card">
@@ -1210,7 +1223,7 @@ function renderCatalog() {
     const key = list.map((p) => p.id).join(',');
     const changed = key !== grid.dataset.shown;
     if (changed) {
-        grid.innerHTML = list.map(productCardHTML).join('');
+        grid.innerHTML = list.map((p) => productCardHTML(p)).join('');
         grid.dataset.shown = key;
     }
     grid.classList.toggle('is-hidden', matches.length === 0);
@@ -1252,13 +1265,17 @@ function resetCatalogFilters() {
     setCatalogFilter('all');
 }
 
+// Eski site adresleri (?product=N) doğrudan ürün sayfasına gider
+function redirectLegacyProduct() {
+    const id = Number(new URLSearchParams(location.search).get('product'));
+    if (!id || !getProduct(id)) return false;
+    location.replace(`urun.html?id=${id}`);
+    return true;
+}
+
 function initCatalogPage(alwaysExpand) {
+    if (redirectLegacyProduct()) return;
     const params = new URLSearchParams(location.search);
-    const legacyProduct = Number(params.get('product'));
-    if (legacyProduct && getProduct(legacyProduct)) {
-        location.replace(`urun.html?id=${legacyProduct}`);
-        return;
-    }
     catalogState.alwaysExpand = !!alwaysExpand;
     const cat = params.get('cat');
     if (cat && hasCatalogFilter(cat)) catalogState.filter = cat;
@@ -1306,6 +1323,230 @@ function initCatalogPage(alwaysExpand) {
         });
     }
     renderCatalog();
+}
+
+/* ---------------------------------------------------------------------
+   Ürün rafları (anasayfa, heronun altı): sıvı ve aerosol grupları iki ayrı
+   rafta. Raf yatay kayar: oklar, fareyle sürükleme, dokunma ve klavye; altında
+   konum çubuğu. Aerosol rafının sekmeleri rafı alt gruba göre yerinde süzer.
+   İlk kartların görselleri hemen, ekran dışındakiler raf görününce iner.
+   Plakanın hareketi (sıvı: dalga ve kabarcık, aerosol: sprey buğusu) yalnızca
+   raf ekrandayken oynar; hareket azaltmada durur (CSS).
+   --------------------------------------------------------------------- */
+const SHELF_TABS = ['all', 'sprey', 'klima', 'koku']; // aerosol rafı: CATALOG_FILTERS anahtarları
+const SHELF_EAGER = 4;                                 // görseli hemen inen ilk kart sayısı
+
+// Grubun ürünleri: vitrin ürünleri başta, sonra katalog sırası (sort kararlıdır)
+function shelfProducts(group, tab) {
+    const rank = (p) => {
+        const i = HOME_SHOWCASE_IDS.indexOf(p.id);
+        return i < 0 ? HOME_SHOWCASE_IDS.length : i;
+    };
+    return catalogProducts
+        .filter((p) => p.group === group && (!tab || tab === 'all' || CATALOG_FILTERS[tab].test(p)))
+        .sort((a, b) => rank(a) - rank(b));
+}
+
+// Tekrarlanabilir rastgelelik (mulberry32): kabarcıklar ve damlalar her açılışta aynı yerde
+function seededRandom(seed) {
+    let s = seed >>> 0;
+    return () => {
+        s = (s + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), s | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+// Sıvı: iki dalga katmanı (iki kat genişlikte, yarısı kadar kayınca dikişsiz döner) ve yükselen kabarcıklar
+function liquidFxHTML(rand) {
+    const wave = (base, lift) => {
+        let d = `M0 ${base} Q150 ${base - lift} 300 ${base}`;
+        for (let x = 600; x <= 2400; x += 300) d += ` T${x} ${base}`;
+        return d;
+    };
+    const layer = (cls, d, edge) => `<svg class="wx-fx-liquid__wave ${cls}" viewBox="0 0 2400 100" preserveAspectRatio="none" focusable="false">`
+        + `<path d="${d} V100 H0Z"/>${edge ? `<path class="wx-fx-liquid__edge" d="${d}"/>` : ''}</svg>`;
+    let bubbles = '';
+    for (let i = 0; i < 10; i++) {
+        const t = 5 + rand() * 5;
+        bubbles += `<i style="--x:${(3 + rand() * 94).toFixed(1)}%;--s:${(4 + rand() * 6).toFixed(1)}px;--y:${rand().toFixed(2)};--t:${t.toFixed(2)}s;--dl:${(-rand() * t).toFixed(2)}s"></i>`;
+    }
+    return layer('is-back', wave(38, -12), false) + layer('is-front', wave(30, 12), true)
+        + `<span class="wx-fx-liquid__bubbles">${bubbles}</span>`;
+}
+
+// Aerosol: sağ üstteki memeden sola açılan koni, içinde damlacıklar (memeye yakın ve eksende
+// sık) ve koninin ucunda yavaşça dağılan buğu
+function mistFxHTML(rand) {
+    let drops = '';
+    for (let i = 0; i < 64; i++) {
+        const t = 2.2 + rand() * 2.6;
+        const spread = (rand() + rand() - 1) * 34;   // degrees off the axis, most near it
+        const reach = 0.12 + Math.pow(rand(), 1.5) * 0.88;
+        drops += `<i style="--a:${(180 + spread).toFixed(1)}deg;--k:${reach.toFixed(2)};--s:${(1.1 + rand() * 2.2).toFixed(1)}px;--t:${t.toFixed(2)}s;--dl:${(-rand() * t).toFixed(2)}s"></i>`;
+    }
+    let fog = '';
+    [[50, 2, 280], [62, 26, 220], [38, 18, 340]].forEach(([x, y, s]) => {
+        const t = 8 + rand() * 5;
+        fog += `<i style="--x:${x}%;--y:${y}%;--s:${s}px;--t:${t.toFixed(2)}s;--dl:${(-rand() * t).toFixed(2)}s"></i>`;
+    });
+    return `<span class="wx-fx-mist__cone"></span><span class="wx-fx-mist__fog">${fog}</span><span class="wx-fx-mist__jet">${drops}</span>`;
+}
+
+function initShelf(shelf) {
+    const group = shelf.getAttribute('data-shelf');
+    const rail = shelf.querySelector('[data-shelf-rail]');
+    if (!rail || rail.dataset.ready || !CATALOG_FILTERS[group]) return;
+    rail.dataset.ready = '1';
+    const fx = shelf.querySelector('[data-shelf-fx]');
+    const tabsBox = shelf.querySelector('[data-shelf-tabs]');
+    const status = shelf.querySelector('[data-shelf-status]');
+    const prev = shelf.querySelector('[data-shelf-prev]');
+    const next = shelf.querySelector('[data-shelf-next]');
+    const arrows = shelf.querySelector('[data-shelf-arrows]');
+    const bar = shelf.querySelector('[data-shelf-bar]');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const behavior = () => (still.matches ? 'auto' : 'smooth');
+    let tab = 'all';
+    let awake = false;
+    let raf = 0;
+
+    if (fx) {
+        const rand = seededRandom(group === 'sivi' ? 11 : 23);
+        fx.classList.add(group === 'sivi' ? 'wx-fx-liquid' : 'wx-fx-mist');
+        fx.innerHTML = group === 'sivi' ? liquidFxHTML(rand) : mistFxHTML(rand);
+    }
+
+    // arrows and the position bar follow the scroll; both hide when every card fits
+    const update = () => {
+        raf = 0;
+        const max = rail.scrollWidth - rail.clientWidth;
+        const fits = max <= 2;
+        if (arrows) arrows.hidden = fits;
+        if (bar) bar.hidden = fits;
+        if (prev) prev.disabled = rail.scrollLeft <= 2;
+        if (next) next.disabled = rail.scrollLeft >= max - 2;
+        if (bar && !fits) {
+            bar.style.setProperty('--w', (rail.clientWidth / rail.scrollWidth).toFixed(4));
+            bar.style.setProperty('--p', Math.min(1, Math.max(0, rail.scrollLeft / max)).toFixed(4));
+        }
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const wake = () => {
+        if (awake) return;
+        awake = true;
+        wakeCuts(rail);
+    };
+
+    const render = () => {
+        const items = shelfProducts(group, tab);
+        rail.innerHTML = items.map((p, i) => `<li class="wx-shelf__item">${productCardHTML(p, { lazy: !awake && i >= SHELF_EAGER })}</li>`).join('');
+        rail.scrollLeft = 0;
+        queue();
+        return items.length;
+    };
+
+    if (tabsBox) {
+        tabsBox.innerHTML = SHELF_TABS.map((key) => {
+            const n = shelfProducts(group, key).length;
+            const label = key === 'all' ? 'Tümü' : CATALOG_FILTERS[key].label;
+            return n ? `<button type="button" class="wx-filter" data-shelf-tab="${key}" aria-pressed="false">${label} <span class="wx-filter__n">(${n})</span></button>` : '';
+        }).join('');
+        const sync = () => tabsBox.querySelectorAll('[data-shelf-tab]').forEach((btn) => {
+            const on = btn.getAttribute('data-shelf-tab') === tab;
+            btn.classList.toggle('is-active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        tabsBox.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-shelf-tab]');
+            if (!btn || btn.getAttribute('data-shelf-tab') === tab) return;
+            tab = btn.getAttribute('data-shelf-tab');
+            sync();
+            const n = render();
+            if (status) status.textContent = `${n} ürün gösteriliyor`;
+            // let the motion layer bring the new cards in
+            document.dispatchEvent(new CustomEvent('wx:render', { detail: { grid: rail } }));
+        });
+        // the catalogue's sub-group links work here too: index.html?cat=klima
+        const cat = new URLSearchParams(location.search).get('cat');
+        if (cat && SHELF_TABS.includes(cat) && shelfProducts(group, cat).length) tab = cat;
+        sync();
+    }
+    render();
+
+    // one step is one card and its gap; the arrows turn a page of whole cards
+    const step = () => {
+        const items = rail.children;
+        return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : rail.clientWidth;
+    };
+    const lead = () => (rail.firstElementChild ? rail.firstElementChild.offsetLeft : 0);
+    const page = (dir) => {
+        const s = step();
+        const per = Math.max(1, Math.floor((rail.clientWidth - 2 * lead() + s * 0.15) / s));
+        rail.scrollBy({ left: dir * per * s, behavior: behavior() });
+    };
+    if (prev) prev.addEventListener('click', () => page(-1));
+    if (next) next.addEventListener('click', () => page(1));
+
+    // mouse drag (touch and trackpads scroll natively); the rail settles on the nearest card, and a
+    // short flick still moves one card. A drag that started on a card does not open it.
+    let drag = null;
+    let swallowClick = false;
+    rail.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        drag = { id: e.pointerId, x: e.clientX, left: rail.scrollLeft, moved: false };
+    });
+    rail.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x;
+        if (!drag.moved) {
+            if (Math.abs(dx) < 6) return;
+            drag.moved = true;
+            rail.classList.add('is-dragging');
+            try { rail.setPointerCapture(drag.id); } catch (err) { /* the pointer is gone */ }
+        }
+        rail.scrollLeft = drag.left - dx;
+    });
+    const endDrag = (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const { moved, left, x } = drag;
+        drag = null;
+        if (!moved) return;
+        swallowClick = true;
+        setTimeout(() => { swallowClick = false; }, 0);
+        const s = step();
+        const dx = e.clientX - x;
+        let to = Math.round(rail.scrollLeft / s);
+        if (to === Math.round(left / s) && Math.abs(dx) > 48) to += dx < 0 ? 1 : -1;
+        rail.scrollTo({ left: Math.max(0, to * s), behavior: behavior() });
+        let done = false;
+        const release = () => { if (!done) { done = true; rail.classList.remove('is-dragging'); } };
+        rail.addEventListener('scrollend', release, { once: true });
+        setTimeout(release, 700);
+    };
+    rail.addEventListener('pointerup', endDrag);
+    rail.addEventListener('pointercancel', endDrag);
+    rail.addEventListener('click', (e) => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+    rail.addEventListener('dragstart', (e) => e.preventDefault());
+
+    rail.addEventListener('scroll', () => { wake(); queue(); }, { passive: true });
+    window.addEventListener('resize', queue);
+    // on screen (or about to be): the plate moves and the remaining pictures come down
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => entries.forEach((entry) => {
+            shelf.classList.toggle('is-live', entry.isIntersecting);
+            if (entry.isIntersecting) wake();
+        }), { rootMargin: '0px 0px 25% 0px' }).observe(shelf);
+    } else {
+        shelf.classList.add('is-live');
+        wake();
+    }
+}
+
+function initShelves() {
+    if (redirectLegacyProduct()) return;
+    document.querySelectorAll('[data-shelf]').forEach(initShelf);
 }
 
 /* ---------------------------------------------------------------------
@@ -1865,7 +2106,7 @@ function productPageHTML(item) {
             <div class="head__text"><h2 class="t-h2" id="related-title">Aynı gruptaki diğer ürünler</h2></div>
             <a class="wx-arrowlink" href="urunler.html?cat=${item.category}">${catLabel} (${countProducts(item.category)}) <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
         </div>
-        <div class="wx-grid wx-grid--related">${related.map(productCardHTML).join('')}</div>
+        <div class="wx-grid wx-grid--related">${related.map((p) => productCardHTML(p)).join('')}</div>
         <nav class="wx-pager" aria-label="Ürünler arasında gezin" style="margin-top:clamp(64px,7vw,104px)">
             <a href="${productHref(prev)}"><small>${icon('arrow-left')} Önceki ürün</small><strong>${escapeHTML(posterCase(prev.short))}</strong></a>
             <a href="${productHref(next)}"><small>Sonraki ürün ${icon('arrow-right')}</small><strong>${escapeHTML(posterCase(next.short))}</strong></a>

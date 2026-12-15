@@ -381,7 +381,7 @@
         $$('.head.reveal').forEach((head) => {
             head.classList.add('is-in');
             const h2 = $('h2', head);
-            const rest = $$('.t-lead, :scope > a', head);
+            const rest = $$('.t-lead, :scope > a, :scope > form', head);
             const title = h2 ? lines(h2, { opacity: 0, yPercent: 70, filter: 'blur(8px)' },
                 { opacity: 1, yPercent: 0, filter: 'blur(0px)', duration: 1.05, ease: 'expo.out', stagger: 0.08, clearProps: 'filter' }) : null;
             if (rest.length) gsap.set(rest, { opacity: 0, y: 20 });
@@ -426,7 +426,9 @@
             const triggers = rise($$('.wx-card', grid), 'top 92%', 0.07);
             if (grid === catalog) first = triggers;
         });
-        // filters, search and "show all" swap the cards: bring the new ones in quickly
+        // home page shelves: one row each; the cards off to the side rise with the visible ones
+        $$('.wx-shelf__rail').forEach((rail) => rise($$('.wx-card', rail), 'top 92%', 0.06));
+        // filters, search, "show all" and the shelf tabs swap the cards: bring the new ones in quickly
         document.addEventListener('wx:render', (e) => {
             if (!live()) return;
             first.forEach((st) => st.kill());

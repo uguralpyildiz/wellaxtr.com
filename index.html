@@ -120,40 +120,76 @@
         </div>
     </section>
 
-    <!-- KATALOG -->
-    <section class="sec" id="urunler" aria-labelledby="catalog-title">
+    <!-- ÜRÜN GRUPLARI: sıvı ve aerosol ürünler iki ayrı rafta. Rafın başında grubun plakası (sıvıda
+         dalgalanan seviye ve köpük kabarcıkları, aerosolde sprey buğusu); kartları, aerosol sekmelerini
+         ve plaka hareketini initShelves çizer (wellax.js). JS yoksa plakalar kataloğa bağlanır. -->
+    <section class="sec wx-shelves" id="urunler" aria-labelledby="catalog-title">
         <div class="wrap">
             <div class="head reveal">
                 <div class="head__text">
                     <h2 class="t-h2" id="catalog-title">Ürünlerimiz</h2>
-                    <p class="t-lead">Sıvı ve aerosol gruplarındaki yüksek performanslı profesyonel ürünlerimizi keşfedin.</p>
+                    <p class="t-lead">İki ana grupta <span data-wx-count="all">27</span> profesyonel ürün: bidonda sıvılar, sprey kutuda aerosoller.</p>
+                </div>
+                <form class="wx-search wx-shelves__search" action="urunler.html" method="get" role="search">
+                    <label>
+                        <span class="sr-only">Ürün ara</span>
+                        <i data-icon="search"></i>
+                        <input name="q" type="search" placeholder="Ürün, hacim veya özellik ara" autocomplete="off" enterkeyhint="search">
+                    </label>
+                </form>
+            </div>
+        </div>
+
+        <div class="wx-shelf wx-shelf--sivi" id="sivi-grubu" data-shelf="sivi" role="group" aria-labelledby="shelf-sivi">
+            <div class="wrap">
+                <div class="wx-shelf__plate reveal">
+                    <div class="wx-shelf__fx" data-shelf-fx aria-hidden="true"></div>
+                    <span class="wx-shelf__no" aria-hidden="true">01</span>
+                    <div class="wx-shelf__id">
+                        <p class="wx-shelf__kicker"><i data-icon="jerrycan"></i><span class="wx-shelf__facts"><span><span data-wx-count="sivi">10</span> ürün</span><span>Bidon</span><span>1&nbsp;L – 23&nbsp;L</span></span></p>
+                        <h3 class="wx-shelf__title t-poster" id="shelf-sivi">Sıvı grubu</h3>
+                        <p class="wx-shelf__text">Yıkama köpükleri ve şampuan, hızlı cila, jant, demir tozu ve iç temizlik konsantreleri.</p>
+                    </div>
+                    <div class="wx-shelf__actions">
+                        <a class="wx-btn wx-btn--white" href="urunler.html?cat=sivi">Tümünü gör <i data-icon="arrow-right" class="wx-ico--move"></i></a>
+                        <div class="wx-shelf__arrows" data-shelf-arrows hidden>
+                            <button type="button" class="wx-shelf__arrow" data-shelf-prev aria-controls="raf-sivi" aria-label="Önceki sıvı ürünler"><i data-icon="arrow-left"></i></button>
+                            <button type="button" class="wx-shelf__arrow" data-shelf-next aria-controls="raf-sivi" aria-label="Sonraki sıvı ürünler"><i data-icon="arrow-right"></i></button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="wx-catalog__tools">
-                <div class="wx-filters" id="catalog-filters" role="group" aria-label="Ürün grupları">
-                    <button type="button" class="wx-filter" data-filter="all">Tümü</button>
-                    <button type="button" class="wx-filter" data-filter="sivi">Sıvı grubu</button>
-                    <button type="button" class="wx-filter" data-filter="aerosol">Aerosol grubu</button>
-                    <button type="button" class="wx-filter" data-filter="sprey">Bakım spreyleri</button>
-                    <button type="button" class="wx-filter" data-filter="klima">Klima bombaları</button>
-                    <button type="button" class="wx-filter" data-filter="koku">Ortam kokuları</button>
+            <ul class="wx-shelf__rail" id="raf-sivi" data-shelf-rail tabindex="0" aria-label="Sıvı grubu ürünleri"></ul>
+            <div class="wrap"><div class="wx-shelf__bar" data-shelf-bar aria-hidden="true" hidden><i></i></div></div>
+        </div>
+
+        <div class="wx-shelf wx-shelf--aerosol" id="aerosol-grubu" data-shelf="aerosol" role="group" aria-labelledby="shelf-aerosol">
+            <div class="wrap">
+                <div class="wx-shelf__plate reveal">
+                    <div class="wx-shelf__fx" data-shelf-fx aria-hidden="true"></div>
+                    <span class="wx-shelf__no" aria-hidden="true">02</span>
+                    <div class="wx-shelf__id">
+                        <p class="wx-shelf__kicker"><i data-icon="can"></i><span class="wx-shelf__facts"><span><span data-wx-count="aerosol">17</span> ürün</span><span>Sprey kutu</span></span></p>
+                        <h3 class="wx-shelf__title t-poster" id="shelf-aerosol">Aerosol grubu</h3>
+                        <p class="wx-shelf__text">Lastik, torpido, motor ve fren için bakım spreyleri, sprey cila ve yağlayıcı; klima bombaları ve ortam kokuları.</p>
+                        <div class="wx-shelf__tabs" data-shelf-tabs role="group" aria-label="Aerosol alt grupları"></div>
+                    </div>
+                    <div class="wx-shelf__actions">
+                        <a class="wx-btn wx-btn--white" href="urunler.html?cat=aerosol">Tümünü gör <i data-icon="arrow-right" class="wx-ico--move"></i></a>
+                        <div class="wx-shelf__arrows" data-shelf-arrows hidden>
+                            <button type="button" class="wx-shelf__arrow" data-shelf-prev aria-controls="raf-aerosol" aria-label="Önceki aerosol ürünler"><i data-icon="arrow-left"></i></button>
+                            <button type="button" class="wx-shelf__arrow" data-shelf-next aria-controls="raf-aerosol" aria-label="Sonraki aerosol ürünler"><i data-icon="arrow-right"></i></button>
+                        </div>
+                    </div>
                 </div>
-                <label class="wx-search">
-                    <span class="sr-only">Ürün ara</span>
-                    <i data-icon="search"></i>
-                    <input id="catalog-search" type="search" placeholder="Ürün, hacim veya özellik ara" autocomplete="off">
-                </label>
             </div>
-            <p id="catalog-status" class="sr-only" aria-live="polite"></p>
-            <div class="wx-grid" id="catalog-grid"></div>
-            <div class="wx-empty is-hidden" id="catalog-empty">
-                <strong>Aramanızla eşleşen ürün bulunamadı</strong>
-                <p>Filtreleri temizleyerek tüm kataloğu görüntüleyebilirsiniz.</p>
-                <button type="button" class="wx-btn" onclick="resetCatalogFilters()">Filtreleri temizle</button>
-            </div>
-            <div class="wx-catalog__more" id="catalog-toggle-band">
-                <a class="wx-btn wx-btn--ghost" id="catalog-toggle" href="urunler.html"><span id="toggle-all-products-text">Tüm ürünleri gör (27)</span></a>
-            </div>
+            <ul class="wx-shelf__rail" id="raf-aerosol" data-shelf-rail tabindex="0" aria-label="Aerosol grubu ürünleri"></ul>
+            <div class="wrap"><div class="wx-shelf__bar" data-shelf-bar aria-hidden="true" hidden><i></i></div></div>
+            <p class="sr-only" data-shelf-status aria-live="polite"></p>
+        </div>
+
+        <div class="wrap wx-catalog__more">
+            <a class="wx-btn wx-btn--ghost" href="urunler.html"><span>Tüm ürünleri gör (<span data-wx-count="all">27</span>)</span></a>
         </div>
     </section>
 
@@ -552,6 +588,6 @@
 <script src="assets/wellax.js?v=11"></script>
 <script src="assets/wellax-motion.js?v=11"></script>
 <script src="assets/wellax-pack.js?v=11"></script>
-<script>initWellaxShell('anasayfa'); initCatalogPage(false); initDoseCalc(); initGallery(); loadWellaxMotion();</script>
+<script>initWellaxShell('anasayfa'); initShelves(); initDoseCalc(); initGallery(); loadWellaxMotion();</script>
 </body>
 </html>

@@ -13,9 +13,11 @@ güncellemeyi arşiv (RAR) olarak gönderir ve "hiçbir şeyi bozma" ister.
    `sitemap.xml`, `site.webmanifest`, `favicon.ico`, `apple-touch-icon.png`, `assets/icons/`,
    `assets/og/`, `assets/wellax-seo.js`, `_seo/`, `.claude/CLAUDE.md`. Arşivden kaldırılmış eski
    site dosyaları varsa yalnızca onları sil.
-   Müşteri revizyonu (Aralık 2026: koyu tema, eski kalkanlı logo, uygulama galerisi) doğrudan
-   repoda yapıldı; sahibinin yerel kopyasında yok. Yeni arşivde `assets/brand/`, `assets/media/`
-   yoksa ya da `assets/wellax.css` yeniden kırmızı/açık temaya dönüyorsa üzerine yazmadan önce sor.
+   Müşteri revizyonları (Aralık 2026: koyu tema, eski kalkanlı logo, uygulama galerisi; ana
+   sayfada heronun altındaki sıvı/aerosol ürün rafları) doğrudan repoda yapıldı; sahibinin yerel
+   kopyasında yok. Yeni arşivde `assets/brand/`, `assets/media/` yoksa, `assets/wellax.css` yeniden
+   kırmızı/açık temaya dönüyorsa ya da `index.html`'de `wx-shelves` bölümü yoksa (yerine eski
+   filtreli katalog ızgarası geldiyse) üzerine yazmadan önce sor.
 4. `python3 _seo/build.py` çalıştır: SEO bloklarını (canonical, Open Graph, JSON-LD, ikonlar)
    yeniden yazar; `sitemap.xml`, `robots.txt`, `site.webmanifest` dosyalarını günceller. Yeni
    sayfaları, SSS'leri ve ürünleri kendisi bulur. İkinci çalıştırma hiçbir dosyayı değiştirmemeli.
@@ -47,3 +49,10 @@ güncellemeyi arşiv (RAR) olarak gönderir ve "hiçbir şeyi bozma" ister.
   Menü, çekmece, alt bilgi ve form penceresindeki logoyu `logoHTML()` (`assets/wellax.js`) çizer.
 - Düğmeler düzdür (`--skew: 0deg`, köşe `--r-btn: 8px`); şeritler ve tarama desenleri `--slant`
   ile eğik kalır.
+- Ana sayfa ürün rafları (`#urunler`, `.wx-shelves`): sıvı ve aerosol iki ayrı rafta. Kartları
+  `initShelves()` (`assets/wellax.js`) çizer; ürünler `catalogProducts`'taki `group` alanına göre
+  ayrılır, `HOME_SHOWCASE_IDS` her rafın başına gelir. Aerosol rafının alt sekmeleri
+  `CATALOG_FILTERS`'taki `sprey`, `klima`, `koku` anahtarlarıdır. Plakadaki dalga/kabarcık (sıvı) ve
+  sprey (aerosol) efektleri yalnız raf ekrandayken oynar; hareket azaltmada durağandır. Raftaki
+  arama ve "Tümünü gör" düğmeleri `urunler.html`'e gider (`?q=`, `?cat=`); eski `index.html?product=N`
+  adresleri `urun.html?id=N`'ye yönlenir.
