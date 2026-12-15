@@ -13,11 +13,12 @@ güncellemeyi arşiv (RAR) olarak gönderir ve "hiçbir şeyi bozma" ister.
    `sitemap.xml`, `site.webmanifest`, `favicon.ico`, `apple-touch-icon.png`, `assets/icons/`,
    `assets/og/`, `assets/wellax-seo.js`, `_seo/`, `.claude/CLAUDE.md`. Arşivden kaldırılmış eski
    site dosyaları varsa yalnızca onları sil.
-   Müşteri revizyonları (Aralık 2026: koyu tema, eski kalkanlı logo, uygulama galerisi; ana
-   sayfada heronun altındaki sıvı/aerosol ürün rafları) doğrudan repoda yapıldı; sahibinin yerel
-   kopyasında yok. Yeni arşivde `assets/brand/`, `assets/media/` yoksa, `assets/wellax.css` yeniden
-   kırmızı/açık temaya dönüyorsa ya da `index.html`'de `wx-shelves` bölümü yoksa (yerine eski
-   filtreli katalog ızgarası geldiyse) üzerine yazmadan önce sor.
+   Müşteri revizyonları (Aralık 2026: koyu tema, eski kalkanlı logo; ana sayfada heronun hemen
+   altında uygulama galerisi, onun altında sıvı/aerosol ürün rafları) doğrudan repoda yapıldı;
+   sahibinin yerel kopyasında yok. Yeni arşivde `assets/brand/`, `assets/media/` yoksa,
+   `assets/wellax.css` yeniden kırmızı/açık temaya dönüyorsa ya da `index.html`'de `wx-shelves`
+   bölümü (yerine eski filtreli katalog ızgarası geldiyse) veya `data-gal-grid` galerisi yoksa
+   üzerine yazmadan önce sor.
 4. `python3 _seo/build.py` çalıştır: SEO bloklarını (canonical, Open Graph, JSON-LD, ikonlar)
    yeniden yazar; `sitemap.xml`, `robots.txt`, `site.webmanifest` dosyalarını günceller. Yeni
    sayfaları, SSS'leri ve ürünleri kendisi bulur. İkinci çalıştırma hiçbir dosyayı değiştirmemeli.
@@ -56,3 +57,10 @@ güncellemeyi arşiv (RAR) olarak gönderir ve "hiçbir şeyi bozma" ister.
   sprey (aerosol) efektleri yalnız raf ekrandayken oynar; hareket azaltmada durağandır. Raftaki
   arama ve "Tümünü gör" düğmeleri `urunler.html`'e gider (`?q=`, `?cat=`); eski `index.html?product=N`
   adresleri `urun.html?id=N`'ye yönlenir.
+- Uygulama galerisi (`#uygulama-galerisi`, `[data-gal-grid]`) heronun hemen altında, kaydırma yok:
+  masaüstünde (1080 px ve üstü) hepsi yan yana tek sırada, soldan başlar; yatay video
+  (`wx-gal__item--wide`) iki kart genişliğinde, dikeyler 9:16. Daha dar ekranda yatay video üstte
+  tam genişlikte; telefonda fotoğraf (`wx-gal__item--photo`) da tam genişlikte. Video kartın
+  üzerine fareyle gelince sessiz oynar, çıkınca durur; dokunmatikte ve klavyede oynat düğmesiyle
+  (`initGallery()`, `assets/wellax.js`). Aynı anda tek video oynar; hareket azaltma ya da veri
+  tasarrufu açıksa üzerine gelmek oynatmaz.
