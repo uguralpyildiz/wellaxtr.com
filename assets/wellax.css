@@ -1,34 +1,48 @@
 @charset "UTF-8";
 /* =====================================================================
    WELLAX: tasarım sistemi v3
-   Siyah · beyaz · yarış kırmızısı. Archivo (genişlik + ağırlık ekseni).
-   Poster bölümleri: geniş, kalın, italik büyük harf. Beyaz bölümler: sakin,
-   ferah, cümle düzeninde başlıklar. Fiyat bilgisi hiçbir yerde yoktur.
+   Koyu tema: siyah · beyaz · gümüş (logonun renkleri). Archivo (genişlik +
+   ağırlık ekseni). Poster bölümleri: geniş, kalın, italik büyük harf. Diğer
+   bölümler: sakin, ferah, cümle düzeninde başlıklar. Fiyat bilgisi yoktur.
    ===================================================================== */
 
 :root {
+    color-scheme: dark;
     --ink: #000000;
     --ink-2: #0D0D0F;
     --ink-3: #161619;
-    --paper: #FFFFFF;
-    --fog: #F2F2F4;
-    --fog-2: #E8E8EB;
-    --line: #DCDCE0;
-    --line-2: #C4C4CB;
-    --mute: #66666C;
+    --paper: #0A0A0B;      /* page background */
+    --fg: #F4F4F5;         /* body text */
+    --card: #121215;       /* cards, panels and fields */
+    --card-2: #1A1A1E;     /* raised panels, hover */
+    --fog: #101012;
+    --fog-2: #1C1C20;
+    --line: rgba(255, 255, 255, .1);
+    --line-2: rgba(255, 255, 255, .2);
+    --mute: #A1A1A8;
     --steel: #A3A3AA;
-    --red: #E10600;
-    --red-hi: #FF3A2F;
-    --red-deep: #4A0200;
+    /* the accent is white and silver (the logo's colours); there is no red in the palette */
+    --accent: #FFFFFF;
+    --accent-hi: #FFFFFF;
+    --accent-deep: #2A2A2F;
+    --silver: #C9CBD1;
+    --silver-grad: linear-gradient(180deg, #FFFFFF 0%, #D9DBE0 38%, #9EA1AA 62%, #E4E5E9 100%);
+    --danger: #FF8A80;     /* form errors only (soft, readable on the dark fields) */
     --wline: rgba(255, 255, 255, .14);
     --wline-2: rgba(255, 255, 255, .26);
+    /* product spotlight: a soft cone of light from above over a dark stage, and the pool it leaves
+       on the floor under the product (with the product's own contact shadow in it) */
+    --spot: radial-gradient(42% 58% at 50% -4%, rgba(255, 255, 255, .2), rgba(255, 255, 255, .07) 46%, rgba(255, 255, 255, 0) 74%);
+    --spot-stage: radial-gradient(120% 90% at 50% 14%, #212125 0%, #141417 50%, #0C0C0E 100%);
+    --spot-floor: radial-gradient(closest-side, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0) 62%), radial-gradient(closest-side, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0));
 
     --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --gutter: clamp(20px, 4.6vw, 64px);
     --wrap: 1360px;
     --nav-h: 68px;
-    --skew: -14deg;
-    --r-btn: 7px;          /* corner radius of the slanted plates (buttons, filters, tabs) */
+    --skew: 0deg;          /* plates stand upright (the old design slanted them by -14deg) */
+    --slant: -14deg;       /* decoration keeps the racing slant: stripes and hatch blocks */
+    --r-btn: 8px;          /* corner radius of the plates (buttons, filters, tabs) */
     --ease: cubic-bezier(.22, .8, .16, 1);
     --sweep: cubic-bezier(.45, .05, .25, 1); /* light passing over glass: eases in and out */
 }
@@ -45,7 +59,7 @@ body {
     font-size: 17px;
     line-height: 1.6;
     font-stretch: 100%;
-    color: var(--ink);
+    color: var(--fg);
     background: var(--paper);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -59,15 +73,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-::selection { background: var(--red); color: #fff; }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+::selection { background: #fff; color: #000; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sr-only {
     position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .skip-link {
     position: fixed; left: 16px; top: -60px; z-index: 200; padding: 10px 16px;
-    background: var(--red); color: #fff; font-weight: 700;
+    background: #fff; color: #000; font-weight: 700;
 }
 .skip-link:focus { top: 12px; }
 
@@ -116,17 +130,17 @@ h1.t-poster, h2.t-poster, h3.t-poster { line-height: 1.1; } /* (single-line numb
 .head--center .head__text { justify-items: center; }
 .head--center .t-lead { margin-inline: auto; }
 
-/* ---------- Buttons: parallelogram plate with rounded corners behind upright text ----------
+/* ---------- Buttons: rounded plate behind the text ----------
    One size for every content button (56px); the variants only change colour. --sm (44px) is for the
    nav, the footer and dense UI. --lg marks a page's main call to action (magnetic lean) and no longer
    changes the size, so buttons that sit side by side always match. */
 .wx-btn {
-    --b-bg: var(--ink);
-    --b-fg: #fff;
-    --b-line: transparent;
-    --b-bg-h: var(--red);
+    --b-bg: #fff;
+    --b-fg: var(--ink);
+    --b-line: #fff;
+    --b-bg-h: var(--ink);
     --b-fg-h: #fff;
-    --b-line-h: transparent;
+    --b-line-h: #fff;
     --b-shine: rgba(255, 255, 255, .55);
     --b-shine-2: rgba(255, 255, 255, .16);
     position: relative;
@@ -179,16 +193,14 @@ h1.t-poster, h2.t-poster, h3.t-poster { line-height: 1.1; } /* (single-line numb
 }
 .wx-btn .wx-ico { transition: transform .3s var(--ease); }
 .wx-btn:hover .wx-ico--move { transform: translateX(4px); }
-.wx-btn--red { --b-bg: var(--red); --b-bg-h: var(--ink); }
-.on-ink .wx-btn--red, .sec--ink .wx-btn--red { --b-bg-h: #fff; --b-fg-h: var(--ink); }
-/* plates that turn white on hover get a red-tinted light band, so the sweep stays visible */
-.on-ink .wx-btn--red, .sec--ink .wx-btn--red, .wx-btn--ghost-w { --b-shine: rgba(225, 6, 0, .32); --b-shine-2: rgba(225, 6, 0, .1); }
-.wx-btn--white { --b-bg: #fff; --b-fg: var(--ink); --b-bg-h: var(--red); --b-fg-h: #fff; }
-.wx-btn--ghost { --b-bg: transparent; --b-fg: var(--ink); --b-line: var(--ink); --b-bg-h: var(--ink); --b-fg-h: #fff; --b-line-h: var(--ink); }
-.wx-btn--ghost-w { --b-bg: transparent; --b-fg: #fff; --b-line: var(--wline-2); --b-bg-h: #fff; --b-fg-h: var(--ink); --b-line-h: #fff; }
+/* The white plate (default, --red and --white are the same now: the main call to action) turns
+   black with a white ring on hover; the outlined plates fill white */
+.wx-btn--red, .wx-btn--white { --b-bg: #fff; --b-fg: var(--ink); }
+.wx-btn--ghost, .wx-btn--ghost-w { --b-bg: transparent; --b-fg: #fff; --b-line: var(--wline-2); --b-bg-h: #fff; --b-fg-h: var(--ink); --b-line-h: #fff; }
+/* plates that turn white on hover get a dark light band, so the sweep stays visible */
+.wx-btn--ghost, .wx-btn--ghost-w { --b-shine: rgba(0, 0, 0, .16); --b-shine-2: rgba(0, 0, 0, .05); }
 /* WhatsApp: its own green with black type (white on that green would be too faint to read) */
-.wx-btn--green { --b-bg: #25D366; --b-fg: var(--ink); --b-bg-h: var(--ink); --b-fg-h: #fff; }
-.on-ink .wx-btn--green, .sec--ink .wx-btn--green { --b-bg-h: #fff; --b-fg-h: var(--ink); --b-shine: rgba(37, 211, 102, .45); --b-shine-2: rgba(37, 211, 102, .14); }
+.wx-btn--green { --b-bg: #25D366; --b-fg: var(--ink); --b-line: transparent; --b-bg-h: #fff; --b-fg-h: var(--ink); --b-line-h: transparent; --b-shine: rgba(37, 211, 102, .45); --b-shine-2: rgba(37, 211, 102, .14); }
 /* the WhatsApp glyph: white on the green plate, a touch larger than the type; green once the plate turns black or white */
 .wx-btn--green .wx-ico { width: 22px; height: 22px; color: #fff; transition: color .2s var(--ease) .08s, transform .3s var(--ease); }
 .wx-btn--green:hover .wx-ico, .wx-btn--green:focus-visible .wx-ico { color: #25D366; }
@@ -224,11 +236,11 @@ h1.t-poster, h2.t-poster, h3.t-poster { line-height: 1.1; } /* (single-line numb
     }
 }
 
-/* "Kendi markanı oluştur": a black plate whose edge carries a slow gold-and-red light. The light is
+/* "Kendi markanı oluştur": a black plate whose edge carries a slow silver light. The light is
    a conic gradient turned by a registered angle and masked down to a thin ring; it rests for a
    moment after each lap and stands still for reduced motion. */
 @property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.wx-btn--brand { --b-bg: var(--ink); --b-fg: #fff; --b-line: rgba(255, 255, 255, .18); --b-bg-h: #fff; --b-fg-h: var(--ink); --b-line-h: #fff; --b-shine: rgba(242, 207, 115, .5); --b-shine-2: rgba(242, 207, 115, .14); }
+.wx-btn--brand { --b-bg: var(--ink); --b-fg: #fff; --b-line: rgba(255, 255, 255, .18); --b-bg-h: #fff; --b-fg-h: var(--ink); --b-line-h: #fff; --b-shine: rgba(0, 0, 0, .16); --b-shine-2: rgba(0, 0, 0, .05); }
 .wx-btn--brand.is-active { --b-bg: #fff; --b-fg: var(--ink); --b-line: #fff; }
 .wx-btn__beam {
     position: absolute;
@@ -237,7 +249,7 @@ h1.t-poster, h2.t-poster, h3.t-poster { line-height: 1.1; } /* (single-line numb
     padding: 1.5px;
     border-radius: var(--r-btn);
     transform: skewX(var(--skew));
-    background: conic-gradient(from var(--beam), transparent 0 56%, rgba(242, 207, 115, .35) 66%, #F2CF73 74%, #FFF4C9 78%, var(--red-hi) 85%, transparent 93%);
+    background: conic-gradient(from var(--beam), transparent 0 56%, rgba(255, 255, 255, .3) 66%, #C9CBD1 74%, #FFFFFF 79%, #8E9099 86%, transparent 93%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -303,10 +315,9 @@ h1.t-poster, h2.t-poster, h3.t-poster { line-height: 1.1; } /* (single-line numb
 .wx-arrowlink:hover .wx-arrowlink__line::after,
 .wx-tile:hover .wx-arrowlink__line::after,
 .wx-bento__photo:hover .wx-arrowlink__line::after { transform: translateX(32px) rotate(45deg); }
-.wx-arrowlink:hover { color: var(--red); }
-.on-ink .wx-arrowlink:hover, .sec--ink .wx-arrowlink:hover { color: var(--red-hi); }
+.wx-arrowlink:hover { color: #fff; }
 
-/* Slanted chip */
+/* Chip */
 .wx-chip {
     position: relative;
     isolation: isolate;
@@ -317,7 +328,7 @@ h1.t-poster, h2.t-poster, h3.t-poster { line-height: 1.1; } /* (single-line numb
     font-size: 12.5px;
     font-weight: 650;
     font-stretch: 105%;
-    color: #3A3A3F;
+    color: #D4D4D9;
     white-space: nowrap;
 }
 .wx-chip::before {
@@ -330,15 +341,15 @@ h1.t-poster, h2.t-poster, h3.t-poster { line-height: 1.1; } /* (single-line numb
     transform: skewX(var(--skew));
     transition: background-color .2s;
 }
-.wx-chip--red { color: #fff; }
-.wx-chip--red::before { background: var(--red); }
+.wx-chip--red { color: var(--ink); }
+.wx-chip--red::before { background: #fff; }
 .wx-chip--ink { color: #fff; }
-.wx-chip--ink::before { background: var(--ink); }
+.wx-chip--ink::before { background: rgba(255, 255, 255, .16); }
 .on-ink .wx-chip, .sec--ink .wx-chip { color: #E6E6EA; }
 .on-ink .wx-chip::before, .sec--ink .wx-chip::before { background: rgba(255, 255, 255, .1); }
 a.wx-chip { transition: color .2s; }
-a.wx-chip:hover { color: #fff; }
-a.wx-chip:hover::before { background: var(--red); }
+a.wx-chip:hover { color: var(--ink); }
+a.wx-chip:hover::before { background: #fff; }
 
 /* ---------- Product cut-out (SVG mask: works over http and file://) ---------- */
 .wx-cutbox { display: block; }
@@ -391,7 +402,7 @@ a.wx-chip:hover::before { background: var(--red); }
     right: 0;
     bottom: -1px;
     height: 2px;
-    background: linear-gradient(90deg, var(--red-deep), var(--red) 45%, var(--red-hi));
+    background: linear-gradient(90deg, rgba(255, 255, 255, .12), var(--silver) 45%, #fff);
     transform-origin: 0 50%;
     transform: scaleX(0);
     pointer-events: none;
@@ -401,7 +412,11 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-nav__bar { height: var(--nav-h); display: flex; align-items: center; gap: 28px; }
 .wx-nav__logo { flex: none; display: flex; align-items: center; padding-block: 8px; transition: opacity .2s; }
 .wx-nav__logo:hover { opacity: .78; }
-.wx-nav__logo img { height: 19px; width: auto; }
+/* The logo lockup: the shield emblem and the script wordmark. font-size sets the shield's height. */
+.wx-logo { display: inline-flex; align-items: center; gap: .26em; font-size: 42px; line-height: 1; }
+.wx-logo__shield { height: 1em; width: auto; flex: none; }
+.wx-logo__script { height: .6em; width: auto; flex: none; }
+.wx-nav__logo .wx-logo { font-size: 44px; }
 .wx-nav__links { position: relative; display: flex; align-items: center; gap: 2px; margin-inline: auto; }
 .wx-nav__link {
     position: relative;
@@ -418,7 +433,7 @@ a.wx-chip:hover::before { background: var(--red); }
     transition: color .25s;
 }
 .wx-nav__link:hover, .wx-nav__link[aria-expanded="true"], .wx-nav__link.is-active { color: #fff; }
-/* Each link owns its red underline: it draws in from the left on hover and stays on the
+/* Each link owns its underline: it draws in from the left on hover and stays on the
    current page. Nothing slides between links or trails the pointer. */
 .wx-nav__link::after {
     content: "";
@@ -427,7 +442,7 @@ a.wx-chip:hover::before { background: var(--red); }
     right: 16px;
     bottom: 18px;
     height: 2px;
-    background: var(--red-hi);
+    background: #fff;
     transform: skewX(var(--skew)) scaleX(0);
     transform-origin: 0 50%;
     transition: transform .4s var(--ease);
@@ -436,13 +451,12 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-nav__link:focus-visible::after,
 .wx-nav__link[aria-expanded="true"]::after,
 .wx-nav__link.is-active::after { transform: skewX(var(--skew)) scaleX(1); }
-.wx-nav__link.is-active::after { background: var(--red); }
 .wx-nav__link .wx-ico { width: 14px; height: 14px; transition: transform .3s var(--ease); }
 .wx-nav__link[aria-expanded="true"] .wx-ico { transform: rotate(180deg); }
 .wx-nav__end { flex: none; display: flex; align-items: center; gap: 22px; }
 .wx-nav__phone { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: rgba(255, 255, 255, .82); transition: color .2s; }
 .wx-nav__phone:hover { color: #fff; }
-.wx-nav__phone .wx-ico { color: var(--red-hi); width: 15px; height: 15px; }
+.wx-nav__phone .wx-ico { color: var(--silver); width: 15px; height: 15px; }
 .wx-nav__burger { display: none; width: 44px; height: 44px; margin-right: -10px; align-items: center; justify-content: center; }
 .wx-nav__burger .wx-ico { width: 24px; height: 24px; }
 /* The bar gives way step by step as it narrows: first the phone number (it is in the drawer, the
@@ -476,7 +490,7 @@ a.wx-chip:hover::before { background: var(--red); }
     right: 0;
     top: 100%;
     background:
-        radial-gradient(60% 120% at 85% 0%, rgba(225, 6, 0, .16), transparent 60%),
+        radial-gradient(60% 120% at 85% 0%, rgba(255, 255, 255, .07), transparent 60%),
         linear-gradient(180deg, #000, #060607);
     border-bottom: 1px solid var(--wline);
     clip-path: inset(0 0 100% 0);
@@ -499,9 +513,9 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-mega__cat span { grid-column: 1; font-size: 14px; color: var(--steel); transition: transform .45s var(--ease) .03s; }
 .wx-mega__cat em { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-size: 13px; font-weight: 700; color: var(--steel); display: inline-flex; align-items: center; gap: 10px; }
 .wx-mega__cat em .wx-ico { width: 18px; height: 18px; color: #fff; transition: transform .3s var(--ease), color .2s; }
-.wx-mega__cat:hover strong { color: var(--red-hi); transform: translateX(8px); }
+.wx-mega__cat:hover strong { color: var(--silver); transform: translateX(8px); }
 .wx-mega__cat:hover span { transform: translateX(8px); }
-.wx-mega__cat:hover em .wx-ico { transform: translateX(4px); color: var(--red-hi); }
+.wx-mega__cat:hover em .wx-ico { transform: translateX(4px); color: var(--silver); }
 .wx-mega__all { margin-top: 18px; color: #fff; }
 .wx-mega__feat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-content: start; }
 .wx-mega__card { display: grid; gap: 12px; color: #fff; }
@@ -517,7 +531,7 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-mega.is-open .wx-mega__card:nth-child(2) { transition-delay: .16s; }
 .wx-mega.is-open .wx-mega__card:nth-child(3) { transition-delay: .22s; }
 .wx-mega__stage { position: relative; aspect-ratio: 4 / 5; background: radial-gradient(120% 90% at 50% 10%, #26262B, #141417 55%, #0B0B0D); overflow: hidden; }
-.wx-mega__stage .wx-glass { opacity: .32; }
+.wx-mega__stage .wx-glass { opacity: .8; }
 
 /* Blurred scrim behind the open mega menu */
 .wx-scrim {
@@ -542,7 +556,7 @@ a.wx-chip:hover::before { background: var(--red); }
 }
 .wx-mega__card p { font-size: 13px; color: var(--steel); }
 .wx-mega__card h4 { font-size: 15px; line-height: 1.3; font-weight: 700; font-stretch: 106%; transition: color .2s; }
-.wx-mega__card:hover h4 { color: var(--red-hi); }
+.wx-mega__card:hover h4 { color: var(--silver); }
 .wx-mega__card:hover .wx-cutbox { transform: translateY(-6px); }
 
 /* Mobile drawer */
@@ -562,7 +576,7 @@ a.wx-chip:hover::before { background: var(--red); }
 }
 .wx-drawer.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
 .wx-drawer__top { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; flex: none; }
-.wx-drawer__top img { height: 18px; width: auto; }
+.wx-drawer__top .wx-logo { font-size: 40px; }
 .wx-drawer__close { width: 44px; height: 44px; margin-right: -10px; display: inline-flex; align-items: center; justify-content: center; }
 .wx-drawer__close .wx-ico { width: 26px; height: 26px; }
 .wx-drawer__nav { display: grid; margin-top: 18px; }
@@ -578,6 +592,7 @@ a.wx-chip:hover::before { background: var(--red); }
     font-stretch: 125%;
     text-transform: uppercase;
     line-height: 1.1;
+    color: rgba(255, 255, 255, .72);
     transform: translateY(14px);
     opacity: 0;
     transition: transform .5s var(--ease), opacity .5s var(--ease), color .2s;
@@ -587,26 +602,26 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-drawer.is-open .wx-drawer__link:nth-child(3) { transition-delay: .08s; }
 .wx-drawer.is-open .wx-drawer__link:nth-child(4) { transition-delay: .12s; }
 .wx-drawer.is-open .wx-drawer__link:nth-child(5) { transition-delay: .16s; }
-.wx-drawer__link.is-active { color: var(--red-hi); }
+.wx-drawer__link:hover, .wx-drawer__link.is-active { color: #fff; }
 .wx-drawer__link .wx-ico { width: 22px; height: 22px; opacity: .6; }
 .wx-drawer__cats { display: flex; flex-wrap: wrap; gap: 8px 2px; margin-top: 26px; }
 .wx-drawer__foot { margin-top: auto; padding-top: 36px; display: grid; gap: 14px; }
 .wx-drawer__foot .wx-nav__phone { display: inline-flex; font-size: 17px; }
 
 /* =====================================================================
-   HERO: the poster photo in three layers: the photo's flat red, the
-   WELLAX mark where the photo had its own lettering, and the car with
-   its rocks cut out on top, so the mark sits behind the car.
+   HERO: the poster in three layers: a dark stage under a soft spotlight,
+   the script WeLLaX mark, and the car with its rocks cut out on top, so
+   the mark sits behind the car.
    ===================================================================== */
 .wx-hero {
-    --hero-red: #C20001;   /* sampled from the photo's backdrop */
-    --hero-mark: #9A0000;  /* sampled from the photo's lettering */
+    --hero-bg: #0B0B0D;
+    --hero-mark: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 70%);
     --seal-w: clamp(96px, min(10.4vw, 24vh), 164px);  /* the 20th-year seal, top right */
     --seal-gap: clamp(10px, 1.4vw, 22px);              /* air between the mark's X and the seal */
     position: relative;
     height: 100vh;
     height: 100svh;
-    background: var(--hero-red);
+    background: radial-gradient(70% 62% at 50% 34%, #2B2B30 0%, #151518 46%, var(--hero-bg) 100%);
     color: #fff;
     overflow: hidden;
     isolation: isolate;
@@ -635,18 +650,18 @@ a.wx-chip:hover::before { background: var(--red); }
     width: var(--fw);
     aspect-ratio: 2000 / 1126;
 }
-/* logo-white.png is 2555 px wide; the mark shows its first 2450 px (the TM is left out).
-   It runs almost edge to edge, but ends before the 20th-year seal in the top right corner, so the
-   seal never covers a letter (percentages: the frame; cqw: the view, i.e. the whole stage). */
+/* The script logo's letters (brand/wellax-script-letters.svg, 185.67 x 66.5) as a faint backlit
+   sign behind the car. It ends before the 20th-year seal in the top right corner, so the seal
+   never covers a letter (percentages: the frame; cqw: the view, i.e. the whole stage). */
 .wx-hero__mark {
     position: absolute;
     left: 2.75%;
-    top: 13.5%;
-    width: min(94.5%, 50% + 50cqw - var(--gutter) - var(--seal-w) - var(--seal-gap) - 2.75%);
-    aspect-ratio: 2450 / 313;
+    top: 5%;
+    width: min(64%, 50% + 50cqw - var(--gutter) - var(--seal-w) - var(--seal-gap) - 2.75%);
+    aspect-ratio: 185.67 / 66.5;
     background: var(--hero-mark);
-    -webkit-mask: url("logo-white.png") 0 50% / 104.29% 100% no-repeat;
-    mask: url("logo-white.png") 0 50% / 104.29% 100% no-repeat;
+    -webkit-mask: url("brand/wellax-script-letters.svg") 0 0 / 100% 100% no-repeat;
+    mask: url("brand/wellax-script-letters.svg") 0 0 / 100% 100% no-repeat;
 }
 .wx-hero__car { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* Speed streaks that cross behind the car on its way in */
@@ -661,9 +676,9 @@ a.wx-chip:hover::before { background: var(--red); }
     opacity: 0;
 }
 .wx-hero__streaks i:nth-child(1) { top: 6%; width: 42%; }
-.wx-hero__streaks i:nth-child(2) { top: 27%; width: 26%; background: linear-gradient(90deg, rgba(60, 0, 0, 0), rgba(60, 0, 0, .55)); }
+.wx-hero__streaks i:nth-child(2) { top: 27%; width: 26%; background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .6)); }
 .wx-hero__streaks i:nth-child(3) { top: 47%; width: 36%; height: 1px; }
-.wx-hero__streaks i:nth-child(4) { top: 68%; width: 24%; background: linear-gradient(90deg, rgba(60, 0, 0, 0), rgba(60, 0, 0, .5)); }
+.wx-hero__streaks i:nth-child(4) { top: 68%; width: 24%; background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .55)); }
 .wx-hero__streaks i:nth-child(5) { top: 90%; width: 40%; height: 1px; }
 /* Bloom over the LED bar and the headlight: flashes on with the intro, then a faint glow stays */
 .wx-hero__lights { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; }
@@ -731,7 +746,7 @@ a.wx-chip:hover::before { background: var(--red); }
     width: 100%;
     height: auto;
     overflow: visible;
-    filter: drop-shadow(0 14px 20px rgba(40, 0, 0, .5)) drop-shadow(0 3px 4px rgba(0, 0, 0, .35));
+    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .6)) drop-shadow(0 3px 4px rgba(0, 0, 0, .4));
 }
 .wx-badge text { font-family: var(--font); }
 .wx-badge__arc { font-size: 12.5px; font-weight: 800; font-stretch: 125%; letter-spacing: 2.2px; }
@@ -752,7 +767,7 @@ a.wx-chip:hover::before { background: var(--red); }
 @keyframes wx-badge-shine-again { from { transform: skewX(-16deg); } to { transform: translateX(380px) skewX(-16deg); } }
 @keyframes wx-stamp { from { opacity: 0; transform: scale(1.5) rotate(-10deg); } to { opacity: 1; transform: none; } }
 
-/* Portrait screens: the title over the red, the car in the middle, copy and buttons on black below */
+/* Portrait screens: the title on top, the car in the middle, copy and buttons on black below */
 @media (max-aspect-ratio: 5/4), (max-width: 640px) {
     /* the seal: a little smaller on very short screens, so the car's bonnet stays clear of it */
     .wx-hero { --seal-w: min(clamp(min(92px, 30vw), 17vw, 140px), 14.5vh); height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--nav-h); }
@@ -774,15 +789,15 @@ a.wx-chip:hover::before { background: var(--red); }
        here as the view sizes them (cqw: the stage's width; % in top: the stage's height). */
     .wx-hero__badge {
         --frame-h: max(56.3cqw, min(88.954cqw, 100%));
-        --mark-h: calc(.12776 * min(.99467 * var(--frame-h), 100cqw - 2 * var(--gutter) - var(--seal-w) - var(--seal-gap)));
-        top: max(clamp(6px, 1.6vh, 18px), 100% - .875 * var(--frame-h) + var(--mark-h) / 2 - .525 * var(--seal-w));
+        --mark-h: calc(.35817 * min(.79929 * var(--frame-h), 100cqw - 2 * var(--gutter) - var(--seal-w) - var(--seal-gap)));
+        top: max(clamp(6px, 1.6vh, 18px), 100% - .93 * var(--frame-h) + var(--mark-h) / 2 - .525 * var(--seal-w));
         left: var(--gutter);
         right: auto;
     }
     .wx-hero__mark {
         left: calc(50% - 50cqw + var(--gutter) + var(--seal-w) + var(--seal-gap));
-        top: 12.5%;
-        width: min(56%, 100cqw - 2 * var(--gutter) - var(--seal-w) - var(--seal-gap));
+        top: 7%;
+        width: min(45%, 100cqw - 2 * var(--gutter) - var(--seal-w) - var(--seal-gap));
     }
     .wx-hero__side { order: 3; padding: 6px var(--gutter) clamp(22px, 4vh, 40px); background: #000; }
 }
@@ -842,7 +857,8 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
 @media (max-width: 1080px) { .wx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .wx-tiles { grid-template-columns: minmax(0, 1fr); } }
-.wx-tile { position: relative; display: grid; grid-template-rows: auto 1fr; background: radial-gradient(130% 80% at 50% 16%, #FCFCFD 0%, #F1F1F3 48%, #E2E2E7 100%); overflow: hidden; isolation: isolate; }
+.wx-tile { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--spot), var(--spot-stage); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; isolation: isolate; transition: border-color .3s; }
+.wx-tile:hover { border-color: var(--line-2); }
 .wx-tile__stage { position: relative; aspect-ratio: 1 / 1.02; }
 .wx-tile__stage .wx-cutbox { position: absolute; left: 16%; right: 16%; top: 15%; bottom: 13%; transition: transform .6s var(--ease); }
 .wx-tile__stage::before {
@@ -857,8 +873,8 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-tile__stage::after {
     content: "";
     position: absolute;
-    left: 30%; right: 30%; bottom: 12%; height: 3.4%;
-    background: radial-gradient(closest-side, rgba(0, 0, 0, .3), transparent);
+    left: 24%; right: 24%; bottom: 10.5%; height: 6.4%;
+    background: var(--spot-floor);
     z-index: -1;
 }
 .wx-tile__text { padding: 0 26px 24px; display: grid; gap: 4px; align-content: end; }
@@ -867,8 +883,8 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-tile__count { position: absolute; top: 20px; left: 24px; font-size: 13px; font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
 .wx-tile .wx-arrowlink { margin-top: 6px; font-size: 14.5px; }
 .wx-tile:hover .wx-cutbox { transform: translate3d(0, -8px, 0); }
-.wx-tile:hover .wx-tile__stage::before { border-color: var(--red); }
-.wx-tile:hover .wx-arrowlink { color: var(--red); }
+.wx-tile:hover .wx-tile__stage::before { border-color: rgba(255, 255, 255, .55); }
+.wx-tile:hover .wx-arrowlink { color: #fff; }
 .wx-tile > .wx-glass { z-index: 0; }
 
 /* =====================================================================
@@ -880,7 +896,7 @@ a.wx-chip:hover::before { background: var(--red); }
     position: absolute;
     left: 20%; right: -10%; bottom: -25%;
     height: 85%;
-    background: radial-gradient(50% 50% at 50% 60%, rgba(225, 6, 0, .36), transparent 72%);
+    background: radial-gradient(50% 50% at 50% 60%, rgba(255, 255, 255, .11), transparent 72%);
     z-index: -1;
 }
 .wx-lineup__word {
@@ -912,7 +928,7 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-lineup__item span { font-size: 13.5px; font-weight: 700; font-stretch: 108%; color: var(--steel); transition: color .2s; }
 .wx-lineup__item:hover .wx-cutbox { transform: translateY(-10px); }
 .wx-lineup__item:hover span { color: #fff; }
-.wx-lineup__item em { font-style: normal; color: var(--red-hi); margin-left: 6px; }
+.wx-lineup__item em { font-style: normal; color: var(--silver); margin-left: 6px; }
 @media (max-width: 980px) { .wx-lineup__inner { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {
     .wx-lineup__row { flex-wrap: wrap; row-gap: 30px; }
@@ -923,8 +939,8 @@ a.wx-chip:hover::before { background: var(--red); }
    CATALOG
    ===================================================================== */
 .wx-catalog__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; margin-bottom: clamp(36px, 4.5vw, 60px); }
-/* Filters: slanted plates with rounded corners and a crisp black outline; the chosen one is solid
-   black. The count follows the label in brackets, "Tümü (27)". */
+/* Filters: rounded plates with a thin light outline; the chosen one is solid white.
+   The count follows the label in brackets, "Tümü (27)". */
 .wx-filters { display: flex; flex-wrap: wrap; gap: 10px 4px; margin-left: -5px; }
 .wx-filter {
     position: relative;
@@ -938,7 +954,7 @@ a.wx-chip:hover::before { background: var(--red); }
     font-weight: 700;
     font-stretch: 106%;
     white-space: nowrap;
-    color: var(--ink);
+    color: var(--fg);
     transition: color .2s;
 }
 .wx-filter::before {
@@ -946,16 +962,16 @@ a.wx-chip:hover::before { background: var(--red); }
     position: absolute;
     inset: 0 5px;
     z-index: -1;
-    border: 2px solid var(--ink);
+    border: 2px solid rgba(255, 255, 255, .22);
     border-radius: var(--r-btn);
-    background: linear-gradient(var(--fog-2), var(--fog-2)) right center / 0% 100% no-repeat, #fff;
+    background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)) right center / 0% 100% no-repeat, transparent;
     transform: skewX(var(--skew));
     transition: background-size .4s var(--ease), background-color .25s;
 }
 .wx-filter__n { font-variant-numeric: tabular-nums; }
 .wx-filter:hover::before { background-position: left center; background-size: 100% 100%; }
-.wx-filter.is-active { color: #fff; }
-.wx-filter.is-active::before { background: var(--ink); }
+.wx-filter.is-active { color: var(--ink); }
+.wx-filter.is-active::before { background: #fff; border-color: #fff; }
 /* phones: one row that scrolls sideways instead of a stack of six buttons */
 @media (max-width: 640px) {
     .wx-filters {
@@ -990,8 +1006,8 @@ a.wx-chip:hover::before { background: var(--red); }
     transition: border-color .2s;
 }
 .wx-search input::placeholder { color: var(--steel); }
-.wx-search input:focus { outline: none; border-bottom-color: var(--ink); }
-.wx-search input:focus-visible { box-shadow: 0 2px 0 var(--red); }
+.wx-search input:focus { outline: none; border-bottom-color: #fff; }
+.wx-search input:focus-visible { box-shadow: 0 2px 0 #fff; }
 
 /* Three cards to a row. The hover panel spills into the gutters, so its overhang is sized from them. */
 .wx-grid {
@@ -1002,26 +1018,39 @@ a.wx-chip:hover::before { background: var(--red); }
 }
 @media (max-width: 1023px) { .wx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Product card: a white sheet. The product stands in front of a slanted frame and breaks out of
-   it at the foot, hatched speed blocks peek in at the top edge, then come the Wellax line, the
-   big name and an info box: its two-part tag rides the top border on the left, "İncele" rides
-   the bottom border on the right. On hover a white panel with
-   a soft shadow rises behind it: a pseudo element, so the card's own box never moves under the
-   pointer, and nothing follows the pointer. */
-.wx-card { position: relative; display: flex; flex-direction: column; isolation: isolate; }
+/* Product card on the dark page. The product stands under a soft spotlight in front of a glass
+   frame and breaks out of it at the foot, hatched speed blocks peek in at the top edge, then come
+   the Wellax script, the big name and an info box: its two-part tag rides the top border on the
+   left, "İncele" rides the bottom border on the right. On hover a raised panel rises behind it
+   and the spotlight brightens: pseudo elements, so the card's own box never moves under the
+   pointer, and nothing follows the pointer. --sheet is the colour behind the card, so the tag
+   and the "İncele" ring cut the border lines cleanly at rest and on hover. */
+.wx-card { --sheet: var(--paper); position: relative; display: flex; flex-direction: column; isolation: isolate; }
+.sec--fog .wx-card { --sheet: var(--fog); }
+.sec--ink .wx-card, .on-ink .wx-card { --sheet: var(--ink); }
 .wx-card::before {
     content: "";
     position: absolute;
     inset: -20px calc(-1 * min(20px, var(--gx, 40px) / 2 - 2px)) -42px;
     z-index: -1;
-    border-radius: 6px;
-    background: #fff;
-    box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .32), 0 16px 32px -18px rgba(0, 0, 0, .16);
+    border-radius: 10px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 80px -36px rgba(0, 0, 0, .9), 0 16px 32px -18px rgba(0, 0, 0, .6);
     opacity: 0;
     transform: scale(.97);
     transition: opacity .45s var(--ease), transform .55s var(--ease);
 }
 .wx-card__stage { position: relative; aspect-ratio: 1 / .9; }
+/* the spotlight: a cone from above that lights the frame (seen through its glass) and the floor */
+.wx-card__stage::before {
+    content: "";
+    position: absolute;
+    left: 4%; right: 4%; top: 0; bottom: 6%;
+    background: radial-gradient(46% 66% at 50% 0%, rgba(255, 255, 255, .26), rgba(255, 255, 255, .08) 48%, rgba(255, 255, 255, 0) 76%);
+    opacity: .78;
+    transition: opacity .5s var(--ease);
+    pointer-events: none;
+}
 /* hatched blocks on the top edge, behind the frame */
 .wx-card__hatch { position: absolute; top: 0; right: 3%; width: 48%; height: 14%; display: flex; justify-content: flex-end; gap: 10px; }
 .wx-card__hatch i {
@@ -1031,7 +1060,7 @@ a.wx-chip:hover::before { background: var(--red); }
     width: 64%;
     overflow: hidden;
     border-radius: 3px;
-    transform: skewX(var(--skew));
+    transform: skewX(var(--slant));
 }
 .wx-card__hatch i + i { width: 22%; }
 /* the stripes are one 22px period wider than the block, so on hover they can run with a transform
@@ -1047,7 +1076,7 @@ a.wx-chip:hover::before { background: var(--red); }
     left: 11%; right: 11%; top: 12%; bottom: 17%;
     border: 1.5px solid var(--line);
     border-radius: 12px;
-    background: linear-gradient(172deg, #FAFAFB 0%, #F0F0F3 100%);
+    background: linear-gradient(172deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, .015) 100%);
     transform: skewX(var(--skew));
     overflow: hidden;
     transition: border-color .35s var(--ease);
@@ -1060,21 +1089,21 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-card__frame::before {
     left: 0; right: 0;
     background:
-        radial-gradient(80% 60% at 6% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 72%),
-        linear-gradient(90deg, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, .5) 64.6%, rgba(255, 255, 255, 0) 71%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, .85) 74.4%, rgba(255, 255, 255, 0) 76%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -30px 46px -30px rgba(10, 10, 30, .1);
+        radial-gradient(80% 60% at 6% 0%, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 72%),
+        linear-gradient(90deg, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, .05) 64.6%, rgba(255, 255, 255, 0) 71%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, .09) 74.4%, rgba(255, 255, 255, 0) 76%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -30px 46px -30px rgba(0, 0, 0, .5);
 }
 .wx-card__frame::after {
     left: 0; width: 44%;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55) 40%, #fff 62%, rgba(255, 255, 255, 0));
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .07) 40%, rgba(255, 255, 255, .16) 62%, rgba(255, 255, 255, 0));
     transform: translateX(-102%);
 }
 .wx-card__floor {
     position: absolute;
-    left: 50%; bottom: 3.2%;
-    width: 50%; height: 5%;
+    left: 50%; bottom: 1.6%;
+    width: 62%; height: 8%;
     transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(0, 0, 0, .26), transparent);
+    background: var(--spot-floor);
     transition: transform .5s var(--ease), opacity .5s var(--ease);
 }
 .wx-card__stage .wx-cutbox { position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 86%; transition: transform .55s var(--ease); }
@@ -1083,10 +1112,10 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-card__stage .wx-noimg { left: 11%; right: 11%; top: 12%; bottom: 17%; width: auto; aspect-ratio: auto; transform: none; }
 .wx-card__stage .wx-noimg::before { display: none; }
 .wx-card__badges { position: absolute; z-index: 2; top: 12px; left: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
-.wx-card__type { font-size: 13.5px; font-weight: 700; color: var(--red); font-stretch: 106%; }
+.wx-card__type { font-size: 13.5px; font-weight: 700; color: var(--silver); font-stretch: 106%; }
 
 .wx-card__body { display: flex; flex-direction: column; flex: 1; padding-top: clamp(20px, 2vw, 28px); }
-.wx-card__brand { display: block; width: clamp(70px, 6.2vw, 92px); height: auto; }
+.wx-card__brand { display: block; align-self: flex-start; height: clamp(22px, 2vw, 28px); width: auto; } /* (a stretched SVG would centre itself) */
 .wx-card__title {
     margin-top: 10px;
     font-size: clamp(28px, 2.75vw, 42px);
@@ -1105,7 +1134,7 @@ a.wx-chip:hover::before { background: var(--red); }
 }
 @supports selector(:has(*)) {
     .wx-card__link:focus-visible { outline: none; }
-    .wx-card:has(.wx-card__link:focus-visible)::before { opacity: 1; transform: none; outline: 2px solid var(--red); outline-offset: 0; }
+    .wx-card:has(.wx-card__link:focus-visible)::before { opacity: 1; transform: none; outline: 2px solid var(--accent); outline-offset: 0; }
 }
 .wx-card__info {
     position: relative;
@@ -1120,7 +1149,7 @@ a.wx-chip:hover::before { background: var(--red); }
     transition: border-color .35s var(--ease);
 }
 /* two-part tag on the box's top border: the pack group, then the product type */
-.wx-card__tag { position: absolute; top: 0; left: 10px; display: flex; padding: 0 5px; background: #fff; transform: translateY(-50%); }
+.wx-card__tag { position: absolute; top: 0; left: 10px; display: flex; padding: 0 5px; background: var(--sheet); transform: translateY(-50%); transition: background-color .45s var(--ease); }
 .wx-card__tag span {
     position: relative;
     isolation: isolate;
@@ -1132,7 +1161,7 @@ a.wx-chip:hover::before { background: var(--red); }
     font-weight: 700;
     font-stretch: 106%;
     white-space: nowrap;
-    color: var(--ink);
+    color: var(--fg);
     transition: color .3s var(--ease);
 }
 .wx-card__tag span::before {
@@ -1146,7 +1175,7 @@ a.wx-chip:hover::before { background: var(--red); }
     transition: background-color .3s var(--ease);
 }
 .wx-card__tag span:first-child { color: #fff; }
-.wx-card__tag span:first-child::before { background: var(--mute); }
+.wx-card__tag span:first-child::before { background: #36363C; }
 .wx-card__tag span + span { margin-left: -2px; }
 .wx-card__summary {
     font-size: 15px;
@@ -1161,7 +1190,7 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-card__specs { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .wx-card__specs dt { font-size: 12.5px; font-weight: 600; color: var(--mute); }
 .wx-card__specs dd { font-size: 15.5px; font-weight: 750; font-stretch: 106%; font-variant-numeric: tabular-nums; }
-/* "İncele": a small slanted plate on the box's bottom border (a white ring cuts the line) */
+/* "İncele": a small plate on the box's bottom border (a ring in the sheet's colour cuts the line) */
 .wx-card__go {
     position: absolute;
     right: clamp(10px, 1.3vw, 18px);
@@ -1178,6 +1207,7 @@ a.wx-chip:hover::before { background: var(--red); }
     font-weight: 700;
     font-stretch: 106%;
     color: #fff;
+    transition: color .2s var(--ease) .08s;
 }
 .wx-card__go::before {
     content: "";
@@ -1185,22 +1215,25 @@ a.wx-chip:hover::before { background: var(--red); }
     inset: 0 5px;
     z-index: -1;
     border-radius: var(--r-btn);
-    background: linear-gradient(var(--red), var(--red)) left center / 0% 100% no-repeat, var(--ink);
-    box-shadow: 0 0 0 5px #fff;
+    background: linear-gradient(#fff, #fff) left center / 0% 100% no-repeat, #2A2A2F;
+    box-shadow: 0 0 0 5px var(--sheet);
     transform: skewX(var(--skew));
-    transition: background-size .45s var(--ease);
+    transition: background-size .45s var(--ease), box-shadow .45s var(--ease);
 }
 .wx-card__go .wx-ico { transition: transform .3s var(--ease); }
 @media (any-hover: hover) {
+    .wx-card:hover { --sheet: var(--card); }
     .wx-card:hover::before { opacity: 1; transform: none; }
-    .wx-card:hover .wx-card__frame { border-color: var(--ink); }
+    .wx-card:hover .wx-card__stage::before { opacity: 1; }
+    .wx-card:hover .wx-card__frame { border-color: rgba(255, 255, 255, .34); }
     .wx-card:hover .wx-cutbox { transform: translate3d(0, -12px, 0); }
     .wx-card:hover .wx-card__floor { transform: translateX(-50%) scale(.8); opacity: .6; }
-    .wx-card:hover .wx-card__hatch i { --hc: var(--red); }
-    .wx-card:hover .wx-card__tag span:first-child::before { background: var(--red); }
-    .wx-card:hover .wx-card__tag span + span { color: #fff; }
-    .wx-card:hover .wx-card__tag span + span::before { background: var(--ink); }
+    .wx-card:hover .wx-card__hatch i { --hc: rgba(255, 255, 255, .75); }
+    .wx-card:hover .wx-card__tag span:first-child { color: var(--ink); }
+    .wx-card:hover .wx-card__tag span:first-child::before { background: #fff; }
+    .wx-card:hover .wx-card__tag span + span::before { background: #2A2A2F; }
     .wx-card:hover .wx-card__info { border-color: var(--line-2); }
+    .wx-card:hover .wx-card__go { color: var(--ink); }
     .wx-card:hover .wx-card__go::before { background-size: 100% 100%; }
     .wx-card:hover .wx-card__go .wx-ico--move { transform: translateX(4px); }
 }
@@ -1243,7 +1276,7 @@ a.wx-chip:hover::before { background: var(--red); }
     .wx-card::before { inset: -8px -6px; }
     .wx-card__link::after { inset: -8px -6px; }
     .wx-card__body { padding-top: 14px; }
-    .wx-card__brand { width: 56px; }
+    .wx-card__brand { height: 18px; }
     .wx-card__title { margin-top: 6px; font-size: clamp(18px, 5.1vw, 24px); letter-spacing: -.025em; }
     /* a name on two lines would push its tag below the neighbour's: the tags line up at the foot */
     .wx-card__info { margin-top: 10px; padding: 0; border: 0; gap: 0; justify-content: flex-end; }
@@ -1262,15 +1295,16 @@ a.wx-chip:hover::before { background: var(--red); }
 /* =====================================================================
    DIFFERENCE (black): bento
    Seven tiles in reading order: production photo, dilution calculator,
-   the three product groups (the old tabs' content and links), the red
+   the three product groups (the old tabs' content and links), the white
    fason tile and technical support. Dark glass over the section's aurora
    with hairline edges. Hover or keyboard focus lights a tile's top edge;
    a product group lifts its cut-outs and slides hatch into its frame.
-   The calculator draws the ratio as hatch: one red bar (product), N light
+   The calculator draws the ratio as hatch: one bright bar (product), N dim
    bars (water). Nothing follows the pointer.
    ===================================================================== */
 .wx-diff__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .18em; }
-.wx-diff__title img { height: .66em; width: auto; display: inline-block; }
+/* the script logo stands as tall as the words; its letters sit on their baseline (the outline hangs below) */
+.wx-diff__title img { height: 1em; width: auto; display: inline-block; transform: translateY(.17em); margin-right: -.15em; }
 /* Windows contrast themes drop author colours, which would leave the chosen filter looking like the
    rest: give it the system highlight plate (the calculator's own rules follow its styles below) */
 @media (forced-colors: active) {
@@ -1299,7 +1333,7 @@ a.wx-chip:hover::before { background: var(--red); }
     .wx-bento > .wx-dose { grid-column: span 7; }
 }
 
-/* Tile: dark glass and a hairline edge; a soft red glare from the top and a light bar along the top
+/* Tile: dark glass and a hairline edge; a soft white glare from the top and a light bar along the top
    edge on hover or keyboard focus. Every tile is a size container (poster type is fitted in cqi). */
 .wx-bento__tile {
     position: relative;
@@ -1323,7 +1357,7 @@ a.wx-chip:hover::before { background: var(--red); }
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(70% 60% at 50% 0%, rgba(255, 58, 47, .22), rgba(255, 58, 47, 0) 70%);
+    background: radial-gradient(70% 60% at 50% 0%, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 70%);
     opacity: 0;
     transition: opacity .45s var(--ease);
 }
@@ -1335,7 +1369,7 @@ a.wx-chip:hover::before { background: var(--red); }
     z-index: 4;
     width: 100%;
     height: 2px;
-    background: linear-gradient(90deg, var(--red), var(--red-hi) 55%, rgba(255, 58, 47, 0));
+    background: linear-gradient(90deg, #fff, var(--silver) 55%, rgba(255, 255, 255, 0));
     transform: scaleX(0);
     transform-origin: 0 50%;
     transition: transform .6s var(--ease);
@@ -1355,7 +1389,7 @@ a.wx-chip:hover::before { background: var(--red); }
     .wx-bento__tile:hover::before { opacity: 1; }
     .wx-bento__tile:hover::after { transform: scaleX(1); }
 }
-.wx-bento__kicker { font-size: 12.5px; font-weight: 800; font-stretch: 112%; letter-spacing: .08em; text-transform: uppercase; color: var(--red-hi); }
+.wx-bento__kicker { font-size: 12.5px; font-weight: 800; font-stretch: 112%; letter-spacing: .08em; text-transform: uppercase; color: var(--silver); }
 .wx-bento__title { font-size: clamp(23px, 2vw, 30px); font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; }
 .wx-bento__text { max-width: 34em; font-size: 15.5px; line-height: 1.55; color: var(--steel); text-wrap: pretty; }
 .wx-bento__poster > span { display: block; }
@@ -1363,7 +1397,7 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-bento__cover::after { content: ""; position: absolute; inset: 0; z-index: 3; }
 @supports selector(:has(*)) {
     .wx-bento__cover:focus-visible { outline: none; }
-    .wx-bento__tile:has(.wx-bento__cover:focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; }
+    .wx-bento__tile:has(.wx-bento__cover:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
     .wx-bento__red:has(.wx-bento__cover:focus-visible) { outline-color: #fff; }
 }
 
@@ -1422,10 +1456,10 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-dose__opt em { font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--steel); transition: color .2s; }
 .wx-dose__opt:hover > span { color: #fff; }
 .wx-dose__opt:hover > span::before { background-position: left center; background-size: 100% 100%; }
-.wx-dose__opt input:checked + span, .wx-dose__opt input:checked + span em { color: #fff; }
-.wx-dose__opt input:checked + span::before { background: var(--red); border-color: var(--red); box-shadow: 0 10px 30px -10px rgba(225, 6, 0, .7); }
+.wx-dose__opt input:checked + span, .wx-dose__opt input:checked + span em { color: var(--ink); }
+.wx-dose__opt input:checked + span::before { background: #fff; border-color: #fff; box-shadow: 0 10px 30px -12px rgba(255, 255, 255, .35); }
 /* the focus ring follows the slanted plate */
-.wx-dose__opt input:focus-visible + span::before { outline: 2px solid var(--red-hi); outline-offset: 3px; }
+.wx-dose__opt input:focus-visible + span::before { outline: 2px solid #fff; outline-offset: 3px; }
 .wx-dose__opt input:checked:focus-visible + span::before { outline-color: #fff; }
 .wx-dose__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .wx-dose__val { font-size: 21px; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
@@ -1445,7 +1479,7 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-dose__range::-webkit-slider-runnable-track {
     height: 6px;
     border-radius: 3px;
-    background: linear-gradient(90deg, var(--red), var(--red-hi)) 0 0 / calc(13px + var(--f) * (100% - 26px)) 100% no-repeat, rgba(255, 255, 255, .16);
+    background: linear-gradient(90deg, var(--silver), #fff) 0 0 / calc(13px + var(--f) * (100% - 26px)) 100% no-repeat, rgba(255, 255, 255, .16);
 }
 .wx-dose__range::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -1457,14 +1491,14 @@ a.wx-chip:hover::before { background: var(--red); }
     border-radius: 6px;
     background: #fff;
     transform: skewX(var(--skew));
-    box-shadow: 0 0 0 5px rgba(225, 6, 0, .3), 0 8px 18px rgba(0, 0, 0, .55);
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, .2), 0 8px 18px rgba(0, 0, 0, .55);
     transition: box-shadow .25s var(--ease);
 }
-.wx-dose__range:active::-webkit-slider-thumb { box-shadow: 0 0 0 9px rgba(225, 6, 0, .34), 0 8px 18px rgba(0, 0, 0, .55); }
+.wx-dose__range:active::-webkit-slider-thumb { box-shadow: 0 0 0 9px rgba(255, 255, 255, .26), 0 8px 18px rgba(0, 0, 0, .55); }
 .wx-dose__range::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .16); }
-.wx-dose__range::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--red); }
-.wx-dose__range::-moz-range-thumb { width: 26px; height: 32px; border: 0; border-radius: 6px; background: #fff; transform: skewX(var(--skew)); box-shadow: 0 0 0 5px rgba(225, 6, 0, .3), 0 8px 18px rgba(0, 0, 0, .55); }
-.wx-dose__range:focus-visible { outline: 2px solid var(--red-hi); outline-offset: 4px; }
+.wx-dose__range::-moz-range-progress { height: 6px; border-radius: 3px; background: #fff; }
+.wx-dose__range::-moz-range-thumb { width: 26px; height: 32px; border: 0; border-radius: 6px; background: #fff; transform: skewX(var(--skew)); box-shadow: 0 0 0 5px rgba(255, 255, 255, .2), 0 8px 18px rgba(0, 0, 0, .55); }
+.wx-dose__range:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .wx-dose__scale { display: flex; justify-content: space-between; margin-top: -6px; font-size: 12.5px; font-weight: 650; color: var(--steel); }
 /* result on top; the pack line and the product link sit at the foot of the column */
 .wx-dose__out { container-type: inline-size; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 1px solid var(--wline); }
@@ -1479,12 +1513,12 @@ a.wx-chip:hover::before { background: var(--red); }
 .wx-dose__amount { display: flex; align-items: baseline; gap: .12em; font-size: min(clamp(64px, 7vw, 116px), 27cqi); line-height: .92; white-space: nowrap; }
 .wx-dose__num { font-variant-numeric: tabular-nums; padding-right: .04em; }
 .wx-dose__unit { font-size: .3em; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; }
-.wx-dose__name { margin-top: 6px; font-size: 15px; font-weight: 750; font-stretch: 106%; color: var(--red-hi); }
+.wx-dose__name { margin-top: 6px; font-size: 15px; font-weight: 750; font-stretch: 106%; color: var(--silver); }
 @keyframes wx-dose-pop { from { opacity: .3; transform: translateY(10px); } }
 .wx-dose__bar { --gap: 5px; display: flex; gap: var(--gap); height: 34px; margin-top: 4px; padding-inline: 5px; }
 .wx-dose__bar.is-fine { --gap: 2px; }
-.wx-dose__bar i { flex: 1 1 0; min-width: 0; border-radius: 3px; background: linear-gradient(180deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .14)); transform: skewX(var(--skew)); }
-.wx-dose__bar .is-prod { background: linear-gradient(180deg, var(--red-hi), var(--red)); box-shadow: 0 0 16px rgba(255, 58, 47, .6); }
+.wx-dose__bar i { flex: 1 1 0; min-width: 0; border-radius: 3px; background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .08)); transform: skewX(var(--skew)); }
+.wx-dose__bar .is-prod { background: linear-gradient(180deg, #fff, var(--silver)); box-shadow: 0 0 16px rgba(255, 255, 255, .5); }
 @keyframes wx-dose-bar { from { opacity: 0; transform: skewX(var(--skew)) scaleY(.3); } }
 /* a new product redraws the bar left to right and lifts the number (not with reduced motion: the
    global rule there shortens durations but would keep the stagger delays) */
@@ -1494,8 +1528,8 @@ a.wx-chip:hover::before { background: var(--red); }
 }
 .wx-dose__legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; font-weight: 650; color: rgba(255, 255, 255, .84); }
 .wx-dose__key { display: inline-flex; align-items: center; gap: 9px; }
-.wx-dose__key::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 2px; background: rgba(255, 255, 255, .3); transform: skewX(var(--skew)); }
-.wx-dose__key--prod::before { background: var(--red-hi); box-shadow: 0 0 10px rgba(255, 58, 47, .7); }
+.wx-dose__key::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 2px; background: rgba(255, 255, 255, .2); transform: skewX(var(--skew)); }
+.wx-dose__key--prod::before { background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .6); }
 .wx-dose__yield { padding-top: 14px; border-top: 1px solid var(--wline); font-size: 14.5px; line-height: 1.5; color: var(--steel); }
 .wx-dose__link { align-self: flex-start; color: #fff; }
 .wx-dose__ui[hidden], .wx-dose__yield[hidden] { display: none; }
@@ -1550,7 +1584,7 @@ html:not(.js) .wx-dose__ui { display: none; }
     bottom: 0;
     left: -24px;
     right: 0;
-    background: repeating-linear-gradient(-55deg, rgba(255, 58, 47, .5) 0 2px, transparent 2px 9px);
+    background: repeating-linear-gradient(-55deg, rgba(255, 255, 255, .26) 0 2px, transparent 2px 9px);
     opacity: 0;
     transform: translateX(-18px);
     transition: opacity .45s var(--ease), transform .8s var(--ease);
@@ -1584,51 +1618,50 @@ html:not(.js) .wx-dose__ui { display: none; }
 }
 .wx-group__links li:last-child a { border-bottom: 0; }
 .wx-group__links .wx-ico { width: 18px; height: 18px; color: var(--steel); transition: transform .3s var(--ease), color .2s; }
-.wx-group__links a:hover, .wx-group__links a:focus-visible { color: var(--red-hi); }
-.wx-group__links a:hover .wx-ico, .wx-group__links a:focus-visible .wx-ico { color: var(--red-hi); transform: translateX(4px); }
-.wx-group:focus-within .wx-group__frame { border-color: rgba(255, 58, 47, .75); }
+.wx-group__links a:hover, .wx-group__links a:focus-visible { color: #fff; }
+.wx-group__links a:hover .wx-ico, .wx-group__links a:focus-visible .wx-ico { color: #fff; transform: translateX(4px); }
+.wx-group:focus-within .wx-group__frame { border-color: rgba(255, 255, 255, .6); }
 .wx-group:focus-within .wx-group__frame::before { opacity: 1; transform: none; }
 .wx-group:focus-within .wx-group__stage .wx-cutbox { transform: translate3d(0, -10px, 0); }
 @media (any-hover: hover) {
-    .wx-group:hover .wx-group__frame { border-color: rgba(255, 58, 47, .75); }
+    .wx-group:hover .wx-group__frame { border-color: rgba(255, 255, 255, .6); }
     .wx-group:hover .wx-group__frame::before { opacity: 1; transform: none; }
     .wx-group:hover .wx-group__stage .wx-cutbox { transform: translate3d(0, -10px, 0); }
 }
 
-/* 6 · Fason (the one red tile): race-stripe gradient, hatch and a slanted arrow plate */
+/* 6 · Fason (the one light tile): a brushed silver gradient, hatch and a black arrow plate */
 .wx-bento__red {
     min-height: clamp(240px, 22vw, 300px);
     align-content: end;
-    background: linear-gradient(205deg, #FF3A2F 0%, var(--red) 28%, #A30400 100%);
-    border-color: rgba(255, 255, 255, .22);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 30px 70px -40px rgba(225, 6, 0, .8);
+    color: var(--ink);
+    background: linear-gradient(205deg, #FFFFFF 0%, #ECEDF0 30%, #BDBFC6 100%);
+    border-color: rgba(255, 255, 255, .6);
+    box-shadow: inset 0 1px 0 #fff, 0 30px 70px -40px rgba(255, 255, 255, .3);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
-.wx-bento__red::before { background: linear-gradient(205deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .26)); }
-.wx-bento__red::after { background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0)); }
-.wx-bento__red .wx-bento__kicker { padding-right: 72px; color: #fff; }
+.wx-bento__red::before { background: linear-gradient(205deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .12)); }
+.wx-bento__red::after { background: linear-gradient(90deg, var(--ink), rgba(0, 0, 0, 0)); }
+.wx-bento__red .wx-bento__kicker { padding-right: 72px; color: #2A2A2F; }
 .wx-bento__red .wx-bento__poster { max-width: 12em; font-size: min(clamp(32px, 3.5vw, 54px), 8.6cqi); }
 /* two lines ("FASON AEROSOL" is 11.25 em); a narrow tile takes the narrow cut (7.95 em) */
 @container (max-width: 380px) { .wx-bento__red .wx-bento__poster { font-stretch: 85%; font-size: min(32.8px, 12cqi); } }
-.wx-bento__red .wx-bento__text { max-width: 30em; color: rgba(255, 255, 255, .92); }
+.wx-bento__red .wx-bento__text { max-width: 30em; color: rgba(0, 0, 0, .76); }
 .wx-bento__stripes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.wx-bento__stripes i { position: absolute; top: -14%; transform: skewX(var(--skew)); }
-.wx-bento__stripes i:first-child { right: 9%; bottom: 34%; width: 30%; background: repeating-linear-gradient(-55deg, rgba(0, 0, 0, .2) 0 2px, transparent 2px 10px); transition: transform .9s var(--ease); }
-.wx-bento__stripes i:last-child { right: 43%; bottom: 52%; width: 5px; background: rgba(255, 255, 255, .3); display: none; }
+.wx-bento__stripes i { position: absolute; top: -14%; transform: skewX(var(--slant)); }
+.wx-bento__stripes i:first-child { right: 9%; bottom: 34%; width: 30%; background: repeating-linear-gradient(-55deg, rgba(0, 0, 0, .13) 0 2px, transparent 2px 10px); transition: transform .9s var(--ease); }
+.wx-bento__stripes i:last-child { right: 43%; bottom: 52%; width: 5px; background: rgba(0, 0, 0, .14); display: none; }
 @container (min-width: 600px) { .wx-bento__stripes i:last-child { display: block; } }
-.wx-bento__go { position: absolute; top: clamp(20px, 2.4vw, 32px); right: clamp(20px, 2.4vw, 32px); width: 60px; height: 48px; display: grid; place-items: center; color: var(--ink); isolation: isolate; transition: color .3s var(--ease); }
-.wx-bento__go::before { content: ""; position: absolute; inset: 0 6px; z-index: -1; border-radius: var(--r-btn); background: #fff; transform: skewX(var(--skew)); transition: background-color .3s var(--ease); }
+.wx-bento__go { position: absolute; top: clamp(20px, 2.4vw, 32px); right: clamp(20px, 2.4vw, 32px); width: 60px; height: 48px; display: grid; place-items: center; color: #fff; isolation: isolate; transition: color .3s var(--ease); }
+.wx-bento__go::before { content: ""; position: absolute; inset: 0 6px; z-index: -1; border-radius: var(--r-btn); background: var(--ink); transform: skewX(var(--skew)); transition: background-color .3s var(--ease); }
 .wx-bento__go .wx-ico { width: 22px; height: 22px; transition: transform .35s var(--ease); }
-.wx-bento__red:focus-within .wx-bento__go { color: #fff; }
-.wx-bento__red:focus-within .wx-bento__go::before { background: var(--ink); }
+.wx-bento__red:focus-within .wx-bento__go::before { background: #3A3A40; }
 .wx-bento__red:focus-within .wx-bento__go .wx-ico { transform: translateX(4px); }
 @media (any-hover: hover) {
-    .wx-bento__red:hover { border-color: rgba(255, 255, 255, .45); }
-    .wx-bento__red:hover .wx-bento__go { color: #fff; }
-    .wx-bento__red:hover .wx-bento__go::before { background: var(--ink); }
+    .wx-bento__red:hover { border-color: #fff; }
+    .wx-bento__red:hover .wx-bento__go::before { background: #3A3A40; }
     .wx-bento__red:hover .wx-bento__go .wx-ico { transform: translateX(4px); }
-    .wx-bento__red:hover .wx-bento__stripes i:first-child { transform: skewX(var(--skew)) translateX(-14px); }
+    .wx-bento__red:hover .wx-bento__stripes i:first-child { transform: skewX(var(--slant)) translateX(-14px); }
 }
 
 /* 7 · Technical support: two lines, the phone number big, the support page link */
@@ -1636,8 +1669,8 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-bento__help-text { display: grid; gap: 8px; align-content: start; }
 .wx-bento__help-links { grid-column: 1 / -1; display: grid; justify-items: start; gap: 2px; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--wline); }
 .wx-bento__phone { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: clamp(22px, 2vw, 28px); font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; font-variant-numeric: tabular-nums; transition: color .2s; }
-.wx-bento__phone .wx-ico { width: 20px; height: 20px; color: var(--red-hi); }
-.wx-bento__phone:hover { color: var(--red-hi); }
+.wx-bento__phone .wx-ico { width: 20px; height: 20px; color: var(--silver); }
+.wx-bento__phone:hover { color: var(--silver); }
 .wx-bento__help small { font-size: 14px; color: var(--steel); }
 .wx-bento__help .wx-arrowlink { margin-top: 8px; }
 @media (min-width: 700px) and (max-width: 1080px) {
@@ -1654,7 +1687,7 @@ html:not(.js) .wx-dose__ui { display: none; }
    ===================================================================== */
 /* Three equal cards. Each card is a subgrid over the same four rows (visual, title, text,
    products), so titles, texts and chips line up across the cards whatever their length.
-   A track above the cards fills red as the section scrolls past and lights each step. */
+   A track above the cards fills white as the section scrolls past and lights each step. */
 .wx-steps {
     --fill: 1;
     --pad: clamp(22px, 2vw, 32px);
@@ -1676,7 +1709,7 @@ html:not(.js) .wx-dose__ui { display: none; }
 }
 .wx-steps::before { background: var(--line); }
 .wx-steps::after {
-    background: linear-gradient(90deg, var(--red-deep), var(--red) 30%, var(--red-hi));
+    background: linear-gradient(90deg, rgba(255, 255, 255, .2), var(--silver) 30%, #fff);
     transform-origin: 0 50%;
     transform: scaleX(var(--fill));
 }
@@ -1687,7 +1720,8 @@ html:not(.js) .wx-dose__ui { display: none; }
     grid-template-rows: subgrid;
     row-gap: 14px;
     padding: 0 var(--pad) clamp(26px, 2.4vw, 34px);
-    background: linear-gradient(180deg, #F4F4F6, #ECECEF);
+    background: linear-gradient(180deg, #151518, #0F0F11);
+    box-shadow: inset 0 0 0 1px var(--line);
     isolation: isolate;
 }
 /* node on the track */
@@ -1698,18 +1732,18 @@ html:not(.js) .wx-dose__ui { display: none; }
     top: -49px;
     width: 16px;
     height: 16px;
-    background: var(--red);
-    border: 2px solid var(--red);
-    box-shadow: 0 0 0 5px rgba(225, 6, 0, .14);
+    background: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, .12);
     transform: skewX(var(--skew));
     transition: background-color .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease);
 }
-.wx-motion .wx-step:not(.is-lit)::before { background: #fff; border-color: var(--line-2); box-shadow: 0 0 0 5px rgba(225, 6, 0, 0); }
+.wx-motion .wx-step:not(.is-lit)::before { background: var(--paper); border-color: var(--line-2); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0); }
 .wx-step__top {
     position: relative;
     height: clamp(210px, 19vw, 270px);
     margin-inline: calc(-1 * var(--pad));
-    background: radial-gradient(120% 95% at 60% 18%, #FDFDFE 0%, #F0F0F2 50%, #DEDEE3 100%);
+    background: radial-gradient(40% 62% at 70% -4%, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06) 48%, rgba(255, 255, 255, 0) 76%), var(--spot-stage);
     overflow: hidden;
 }
 .wx-step__no {
@@ -1719,10 +1753,10 @@ html:not(.js) .wx-dose__ui { display: none; }
     z-index: 1;
     font-size: clamp(76px, 7.6vw, 120px);
     color: transparent;
-    background: repeating-linear-gradient(-55deg, rgba(225, 6, 0, .55) 0 2px, transparent 2px 8px);
+    background: repeating-linear-gradient(-55deg, rgba(255, 255, 255, .42) 0 2px, transparent 2px 8px);
     -webkit-background-clip: text;
     background-clip: text;
-    -webkit-text-stroke: 1.5px var(--red);
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, .85);
     padding-right: .08em;
     transition: -webkit-text-stroke-color .5s var(--ease), opacity .5s var(--ease);
 }
@@ -1734,16 +1768,16 @@ html:not(.js) .wx-dose__ui { display: none; }
     position: absolute;
     left: 8%;
     right: 8%;
-    bottom: -3%;
-    height: 7%;
+    bottom: -5%;
+    height: 11%;
     z-index: -1;
-    background: radial-gradient(closest-side, rgba(0, 0, 0, .3), transparent);
+    background: var(--spot-floor);
 }
 .wx-step__title { padding-top: 22px; font-size: clamp(21px, 1.7vw, 25px); font-weight: 800; font-stretch: 112%; letter-spacing: -.018em; line-height: 1.15; text-wrap: balance; }
 .wx-step__text { color: var(--mute); font-size: 16px; line-height: 1.55; }
 .wx-step__chips { display: flex; flex-wrap: wrap; align-content: end; gap: 6px 0; margin-left: -3px; padding-top: 6px; }
-.wx-step__chips .wx-chip::before { background: #fff; }
-.wx-step__chips a.wx-chip:hover::before { background: var(--red); }
+.wx-step__chips .wx-chip::before { background: rgba(255, 255, 255, .08); }
+.wx-step__chips a.wx-chip:hover::before { background: #fff; }
 .wx-step:hover .wx-step__media .wx-cutbox { transform: translate3d(0, -8px, 0); }
 @media (max-width: 900px) {
     .wx-steps { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 16px; padding-top: 0; }
@@ -1771,8 +1805,8 @@ html:not(.js) .wx-dose__ui { display: none; }
 /* =====================================================================
    CTA band
    ===================================================================== */
-/* Black poster band: hatched background word, red race stripes and a product line-up
-   standing on the stripe; copy, three perks and the actions on the left. */
+/* Black poster band: hatched background word, a brushed-steel race stripe with a thin white one,
+   and a product line-up under a spotlight on the stripe; copy, three perks and the actions on the left. */
 .wx-cta { position: relative; background: #000; color: #fff; overflow: hidden; isolation: isolate; }
 .wx-cta__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .wx-cta__word {
@@ -1797,9 +1831,9 @@ html:not(.js) .wx-dose__ui { display: none; }
     bottom: -20%;
     right: -5%;
     width: 33%;
-    background: linear-gradient(180deg, #FF3A2F 0%, var(--red) 42%, #8E0400 100%);
-    box-shadow: -30px 0 90px -20px rgba(225, 6, 0, .55);
-    transform: skewX(var(--skew));
+    background: linear-gradient(180deg, #45464D 0%, #26272C 44%, #121315 100%);
+    box-shadow: -30px 0 90px -20px rgba(255, 255, 255, .1);
+    transform: skewX(var(--slant));
 }
 .wx-cta__stripe::after {
     content: "";
@@ -1810,7 +1844,7 @@ html:not(.js) .wx-dose__ui { display: none; }
     width: 1px;
     background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .55) 40%, transparent);
 }
-.wx-cta__stripe--thin { right: 30.5%; width: 1.1%; background: var(--red); box-shadow: none; opacity: .95; }
+.wx-cta__stripe--thin { right: 30.5%; width: 1.1%; background: #fff; box-shadow: none; opacity: .9; }
 .wx-cta__stripe--thin::after { display: none; }
 .wx-cta__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(40px, 5vw, 88px); align-items: center; }
 .wx-cta__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: center; container-type: inline-size; }
@@ -1825,7 +1859,7 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 22px; padding-top: 24px; border-top: 1px solid var(--wline); }
 .wx-perks li { display: grid; gap: 6px; align-content: start; }
 .wx-perks b { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; line-height: 1.2; }
-.wx-perks b::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--red-hi); transform: skewX(var(--skew)); box-shadow: 0 0 12px rgba(255, 58, 47, .7); }
+.wx-perks b::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 2px; background: #fff; transform: skewX(var(--skew)); box-shadow: 0 0 12px rgba(255, 255, 255, .55); }
 .wx-perks span { font-size: 14.5px; line-height: 1.45; color: var(--steel); }
 .wx-cta__actions { padding-top: 4px; }
 /* a narrow text column (the band's own container) stacks the pair before it could run out of room */
@@ -1833,13 +1867,21 @@ html:not(.js) .wx-dose__ui { display: none; }
     .wx-cta__actions { display: grid; grid-auto-flow: row; grid-auto-columns: auto; width: calc(100% + 12px); max-width: none; margin-inline: -6px; }
 }
 .wx-cta__stage { position: relative; align-self: stretch; min-height: clamp(320px, 32vw, 480px); }
+/* spotlight over the line-up */
+.wx-cta__stage::before {
+    content: "";
+    position: absolute;
+    left: -6%; right: -6%; top: -8%; bottom: 8%;
+    background: radial-gradient(48% 72% at 52% 0%, rgba(255, 255, 255, .17), rgba(255, 255, 255, .05) 50%, rgba(255, 255, 255, 0) 76%);
+    pointer-events: none;
+}
 .wx-cta__floor {
     position: absolute;
     left: 2%;
     right: 2%;
-    bottom: 9%;
-    height: 9%;
-    background: radial-gradient(closest-side, rgba(0, 0, 0, .75), transparent);
+    bottom: 8%;
+    height: 12%;
+    background: var(--spot-floor);
 }
 .wx-cta__prod { position: absolute; bottom: 12%; height: var(--h, 70%); left: var(--x, 50%); transform: translateX(-50%); }
 .wx-cta__prod .wx-cutbox { height: 100%; aspect-ratio: var(--ar, .5); }
@@ -1871,7 +1913,7 @@ html:not(.js) .wx-dose__ui { display: none; }
     content: "";
     position: absolute;
     inset: -30% -10% -30% 42%;
-    background: radial-gradient(45% 45% at 55% 55%, rgba(225, 6, 0, .3), transparent 70%);
+    background: radial-gradient(45% 45% at 55% 55%, rgba(255, 255, 255, .08), transparent 70%);
     z-index: -1;
 }
 .wx-phead__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 56px; }
@@ -1896,7 +1938,7 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-poster {
     position: relative;
     min-height: max(720px, min(100svh, 1060px));
-    background: var(--fog);
+    background: radial-gradient(56% 62% at 50% 22%, #232327 0%, #131316 52%, var(--paper) 100%);
     padding-top: var(--nav-h);
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -1908,15 +1950,26 @@ html:not(.js) .wx-dose__ui { display: none; }
     position: absolute;
     inset: auto 0 0 0;
     height: 42%;
-    background: linear-gradient(180deg, rgba(228, 228, 232, 0), #E2E2E6);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .035));
     z-index: -2;
 }
 .wx-poster__top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 22px; font-size: 13.5px; color: var(--mute); position: relative; z-index: 2; }
 .wx-poster__top .wx-crumbs { margin: 0; color: var(--mute); }
-.wx-poster__top .wx-crumbs a:hover { color: var(--ink); }
-.wx-poster__no { font-weight: 800; font-stretch: 112%; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.wx-poster__no em { font-style: normal; color: var(--red); }
+.wx-poster__top .wx-crumbs a:hover { color: #fff; }
+.wx-poster__no { font-weight: 800; font-stretch: 112%; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wx-poster__no em { font-style: normal; color: var(--silver); }
 .wx-poster__stage { position: relative; display: grid; place-items: center; min-height: 0; padding-block: 3vh 1vh; }
+/* spotlight on the product */
+.wx-poster__stage::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: -12%; bottom: 4%;
+    width: min(92vw, 980px);
+    transform: translateX(-50%);
+    background: radial-gradient(36% 70% at 50% 0%, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06) 52%, rgba(255, 255, 255, 0) 78%);
+    z-index: -1;
+    pointer-events: none;
+}
 .wx-poster__word {
     position: absolute;
     left: 50%;
@@ -1927,10 +1980,10 @@ html:not(.js) .wx-dose__ui { display: none; }
     font-size: var(--word-size, 15vw);
     line-height: 1.1;
     color: transparent;
-    background: repeating-linear-gradient(-55deg, rgba(0, 0, 0, .2) 0 2px, transparent 2px 9px);
+    background: repeating-linear-gradient(-55deg, rgba(255, 255, 255, .1) 0 2px, transparent 2px 9px);
     -webkit-background-clip: text;
     background-clip: text;
-    -webkit-text-stroke: 1.5px rgba(0, 0, 0, .13);
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, .09);
     padding: 0 .12em;
     z-index: -1;
     pointer-events: none;
@@ -1942,13 +1995,13 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-poster__product::after {
     content: "";
     position: absolute;
-    left: -4%; right: -4%; bottom: -2.6%; height: 6%;
-    background: radial-gradient(closest-side, rgba(0, 0, 0, .34), transparent);
+    left: -12%; right: -12%; bottom: -4.5%; height: 10%;
+    background: var(--spot-floor);
     z-index: -1;
 }
 .wx-poster__product .wx-noimg { left: 50%; bottom: 4%; width: min(78%, 280px); height: 66%; aspect-ratio: auto; transform: translateX(-50%); gap: 14px; }
 .wx-poster__product .wx-noimg .wx-ico { width: 36px; height: 36px; }
-.wx-poster__product .wx-noimg span { font-size: 20px; font-weight: 800; color: var(--ink); }
+.wx-poster__product .wx-noimg span { font-size: 20px; font-weight: 800; color: var(--fg); }
 .wx-callout {
     position: absolute;
     top: var(--y);
@@ -1965,13 +2018,13 @@ html:not(.js) .wx-dose__ui { display: none; }
     width: 9px; height: 9px;
     margin-top: -4.5px;
     border-radius: 50%;
-    background: var(--red);
-    box-shadow: 0 0 0 4px rgba(225, 6, 0, .16);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .16);
 }
-.wx-callout__line { width: clamp(44px, 7vw, 140px); height: 1px; background: rgba(0, 0, 0, .5); flex: none; }
+.wx-callout__line { width: clamp(44px, 7vw, 140px); height: 1px; background: rgba(255, 255, 255, .4); flex: none; }
 .wx-callout__text { display: grid; gap: 3px; padding: 0 14px; }
 .wx-callout__text b { font-weight: 800; font-stretch: 112%; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-.wx-callout__text span { font-weight: 750; font-size: 15px; font-stretch: 106%; color: var(--ink); }
+.wx-callout__text span { font-weight: 750; font-size: 15px; font-stretch: 106%; color: var(--fg); }
 .wx-callout--l { right: calc(100% - var(--inset, 8%)); flex-direction: row-reverse; text-align: right; }
 .wx-callout--l::before { right: -4.5px; }
 .wx-callout--r { left: calc(100% - var(--inset, 8%)); }
@@ -1993,13 +2046,14 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-thumb {
     position: relative;
     width: 56px; height: 70px;
-    background: #fff;
+    background: var(--card);
     border: 1px solid var(--line);
+    border-radius: 6px;
     padding: 6px;
     transition: border-color .2s;
 }
-.wx-thumb:hover { border-color: var(--ink); }
-.wx-thumb[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 -3px 0 var(--red); }
+.wx-thumb:hover { border-color: rgba(255, 255, 255, .5); }
+.wx-thumb[aria-pressed="true"] { border-color: #fff; box-shadow: inset 0 -3px 0 #fff; }
 .wx-thumb .wx-cutbox { width: 100%; height: 100%; }
 @media (max-width: 1080px) {
     .wx-callout { display: none; }
@@ -2013,11 +2067,11 @@ html:not(.js) .wx-dose__ui { display: none; }
 
 /* Specs under the poster */
 .wx-specs { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 4.4vw, 72px); }
-.wx-specs__col { display: grid; gap: 18px; align-content: start; padding-top: 22px; border-top: 2px solid var(--ink); }
+.wx-specs__col { display: grid; gap: 18px; align-content: start; padding-top: 22px; border-top: 2px solid var(--fg); }
 .wx-specs__col p { color: var(--mute); }
 .wx-specs__list { display: grid; gap: 12px; }
-.wx-specs__list li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; color: #2B2B30; }
-.wx-specs__list li .wx-ico { color: var(--red); margin-top: 4px; width: 16px; height: 16px; }
+.wx-specs__list li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; color: #D9D9DE; }
+.wx-specs__list li .wx-ico { color: var(--silver); margin-top: 4px; width: 16px; height: 16px; }
 .wx-specs__table div { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
 .wx-specs__table div:first-child { padding-top: 0; }
 .wx-specs__table dt { color: var(--mute); }
@@ -2029,22 +2083,22 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-pager a + a { text-align: right; justify-items: end; border-left: 1px solid var(--line); padding: clamp(26px, 3vw, 44px) 0 clamp(26px, 3vw, 44px) 24px; }
 .wx-pager small { font-size: 13px; font-weight: 700; color: var(--mute); display: inline-flex; align-items: center; gap: 10px; }
 .wx-pager strong { font-size: clamp(18px, 2.2vw, 30px); font-weight: 900; font-style: italic; font-stretch: 125%; text-transform: uppercase; line-height: 1.1; transition: color .2s; }
-.wx-pager a:hover strong { color: var(--red); }
+.wx-pager a:hover strong { color: var(--silver); }
 
 .wx-missing { min-height: 72vh; display: grid; place-content: center; justify-items: center; gap: 20px; text-align: center; padding: calc(var(--nav-h) + 60px) var(--gutter) 80px; background: var(--fog); }
 
 /* =====================================================================
    SUPPORT / ABOUT / CONTACT blocks (the page layouts live in wellax-pages.css)
    ===================================================================== */
-.wx-table-wrap { overflow-x: auto; border-top: 2px solid var(--ink); }
+.wx-table-wrap { overflow-x: auto; border-top: 2px solid var(--fg); }
 .wx-table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; }
 .wx-table th { padding: 18px 20px 18px 0; font-size: 12px; font-weight: 800; font-stretch: 112%; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--line); }
 .wx-table td { padding: 22px 20px 22px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; color: var(--mute); vertical-align: top; }
-.wx-table td:first-child a { font-weight: 750; font-stretch: 106%; color: var(--ink); transition: color .2s; }
-.wx-table td:first-child a:hover { color: var(--red); }
-.wx-ratio { font-weight: 800; font-stretch: 112%; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wx-table td:first-child a { font-weight: 750; font-stretch: 106%; color: var(--fg); transition: color .2s; }
+.wx-table td:first-child a:hover { color: var(--silver); }
+.wx-ratio { font-weight: 800; font-stretch: 112%; color: var(--fg); font-variant-numeric: tabular-nums; }
 
-.wx-faq { border-top: 2px solid var(--ink); }
+.wx-faq { border-top: 2px solid var(--fg); }
 .wx-faq details { border-bottom: 1px solid var(--line); }
 .wx-faq summary {
     display: flex;
@@ -2060,7 +2114,7 @@ html:not(.js) .wx-dose__ui { display: none; }
     letter-spacing: -.01em;
 }
 .wx-faq summary::-webkit-details-marker { display: none; }
-.wx-faq summary .wx-ico { width: 22px; height: 22px; color: var(--red); transition: transform .3s var(--ease); }
+.wx-faq summary .wx-ico { width: 22px; height: 22px; color: var(--silver); transition: transform .3s var(--ease); }
 .wx-faq details[open]:not(.is-closing) summary .wx-ico { transform: rotate(45deg); } /* (is-closing: wellax.js, initFaq) */
 .wx-faq details p { padding: 0 0 28px; max-width: 46em; color: var(--mute); }
 
@@ -2068,26 +2122,26 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-split__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
 .wx-split__media img { width: 100%; height: 100%; object-fit: cover; }
 .wx-split__media figcaption { position: absolute; left: 0; bottom: 0; padding: 14px 22px; background: #000; color: #fff; font-size: 14px; font-weight: 700; }
-.wx-split__media figcaption em { font-style: normal; color: var(--red-hi); margin-left: 8px; }
+.wx-split__media figcaption em { font-style: normal; color: var(--silver); margin-left: 8px; }
 .wx-split__text { display: grid; gap: 24px; }
 .wx-split__text p { color: var(--mute); }
 .wx-split__actions { margin-top: 8px; }
 @media (max-width: 900px) { .wx-split { grid-template-columns: 1fr; } }
 
 .wx-lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px); }
-.wx-lines li { display: grid; gap: 12px; align-content: start; padding-top: 22px; border-top: 2px solid var(--ink); }
+.wx-lines li { display: grid; gap: 12px; align-content: start; padding-top: 22px; border-top: 2px solid var(--fg); }
 .wx-lines h3 { font-size: 21px; font-weight: 800; font-stretch: 112%; letter-spacing: -.015em; line-height: 1.2; }
 .wx-lines p { color: var(--mute); font-size: 15.5px; }
 @media (max-width: 1000px) { .wx-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .wx-lines { grid-template-columns: 1fr; } }
 
 .wx-series { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
-.wx-series__box { background: var(--fog); padding: clamp(28px, 3vw, 44px); display: grid; gap: 16px; align-content: start; }
+.wx-series__box { background: var(--card); border: 1px solid var(--line); padding: clamp(28px, 3vw, 44px); display: grid; gap: 16px; align-content: start; }
 .wx-series__box h3 { font-size: 24px; font-weight: 800; font-stretch: 112%; letter-spacing: -.015em; line-height: 1.15; }
 .wx-series__box p { color: var(--mute); }
 .wx-series__chips { display: flex; flex-wrap: wrap; gap: 6px 0; margin-left: -3px; }
-.wx-series__box .wx-chip::before { background: #fff; }
-.wx-series__box a.wx-chip:hover::before { background: var(--red); }
+.wx-series__box .wx-chip::before { background: rgba(255, 255, 255, .08); }
+.wx-series__box a.wx-chip:hover::before { background: #fff; }
 @media (max-width: 860px) { .wx-series { grid-template-columns: 1fr; } }
 
 .wx-contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 88px); align-items: start; }
@@ -2096,10 +2150,10 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-info__h { font-size: 14.5px; font-weight: 800; font-stretch: 112%; color: var(--steel); }
 .wx-info__block p, .wx-info__block > a { font-size: 18px; color: #fff; }
 .wx-info__block > a { transition: color .2s; }
-.wx-info__block > a:hover { color: var(--red-hi); }
+.wx-info__block > a:hover { color: var(--silver); }
 .wx-hours div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--wline); font-size: 15.5px; color: var(--steel); }
 .wx-hours div span:last-child { color: #fff; font-weight: 600; }
-.wx-hours div.is-closed span:last-child { color: var(--red-hi); }
+.wx-hours div.is-closed span:last-child { color: var(--steel); font-weight: 500; }
 @media (max-width: 960px) { .wx-contact { grid-template-columns: 1fr; } }
 
 /* Forms */
@@ -2112,20 +2166,20 @@ html:not(.js) .wx-dose__ui { display: none; }
     width: 100%;
     min-height: 52px;
     padding: 14px 16px;
-    background: transparent;
+    background: rgba(255, 255, 255, .03);
     border: 1px solid var(--line-2);
     border-radius: 0;
     font-size: 16px;
     transition: border-color .2s, box-shadow .2s;
 }
 .wx-field textarea { min-height: 128px; resize: vertical; }
-.wx-field input:focus, .wx-field select:focus, .wx-field textarea:focus { outline: none; border-color: var(--ink); box-shadow: inset 3px 0 0 var(--red); }
+.wx-field input:focus, .wx-field select:focus, .wx-field textarea:focus { outline: none; border-color: #fff; box-shadow: inset 3px 0 0 #fff; }
 .on-ink .wx-field label { color: rgba(255, 255, 255, .82); }
 .on-ink .wx-field input, .on-ink .wx-field select, .on-ink .wx-field textarea { border-color: var(--wline-2); color: #fff; background: rgba(255, 255, 255, .03); }
 .on-ink .wx-field input:focus, .on-ink .wx-field select:focus, .on-ink .wx-field textarea:focus { border-color: #fff; }
-.on-ink .wx-field select option { color: #000; }
+.wx-field select option { color: #fff; background: #141417; }
 .wx-field input::placeholder, .wx-field textarea::placeholder { color: var(--steel); }
-.wx-form__card { background: #fff; color: var(--ink); padding: clamp(28px, 3.6vw, 56px); display: grid; gap: 26px; }
+.wx-form__card { background: var(--card); color: var(--fg); border: 1px solid var(--line); padding: clamp(28px, 3.6vw, 56px); display: grid; gap: 26px; }
 .wx-form__card .t-h3 { font-size: clamp(24px, 2.2vw, 32px); }
 .wx-form__card > p { color: var(--mute); margin-top: -12px; }
 .wx-form__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-left: -6px; }
@@ -2134,12 +2188,12 @@ html:not(.js) .wx-dose__ui { display: none; }
    FOOTER
    ===================================================================== */
 .wx-foot { position: relative; background: #000; color: #fff; padding-top: clamp(72px, 8vw, 120px); overflow: hidden; isolation: isolate; }
-/* Giant hatched brand mark closing every page; cropped by the page bottom */
-.wx-foot__mark { display: block; margin-top: clamp(8px, 1.5vw, 20px); margin-bottom: -3.2%; pointer-events: none; }
-.wx-foot__mark svg { width: 100%; height: auto; overflow: visible; }
+/* Giant hatched script mark closing every page; cropped by the page bottom */
+.wx-foot__mark { display: block; margin-top: clamp(8px, 1.5vw, 20px); margin-bottom: max(-4.6vw, -60px); pointer-events: none; }
+.wx-foot__mark svg { width: min(100% - 2 * var(--gutter), 1080px); height: auto; margin-inline: auto; overflow: visible; }
 .wx-foot__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding-bottom: clamp(56px, 6vw, 88px); border-bottom: 1px solid var(--wline); }
 .wx-foot__brand { display: grid; gap: 24px; align-content: start; justify-items: start; }
-.wx-foot__brand img { height: 24px; width: auto; }
+.wx-foot__brand .wx-logo { font-size: 60px; }
 .wx-foot__brand p { color: var(--steel); max-width: 28em; }
 .wx-foot__brand .wx-btn { margin-left: -6px; }
 /* the "Yerli Üretim" mark (white negative of the official black logo) beside the button, same height;
@@ -2151,7 +2205,7 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-foot__col { display: grid; gap: 12px; align-content: start; font-size: 15px; }
 .wx-foot__h { font-size: 15px; font-weight: 800; font-stretch: 112%; letter-spacing: -.005em; color: #fff; margin-bottom: 6px; }
 .wx-foot__col a { color: rgba(255, 255, 255, .86); transition: color .2s; }
-.wx-foot__col a:hover { color: var(--red-hi); }
+.wx-foot__col a:hover { color: #fff; }
 .wx-foot__col p { color: rgba(255, 255, 255, .86); }
 .wx-foot__col small { color: var(--steel); font-size: 14px; }
 .wx-foot__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 28px 34px; font-size: 13.5px; color: var(--steel); }
@@ -2187,7 +2241,8 @@ html:not(.js) .wx-dose__ui { display: none; }
     background: #000;
     color: #fff;
     padding: clamp(28px, 4vw, 44px);
-    border-top: 3px solid var(--red);
+    border: 1px solid var(--line);
+    border-top: 3px solid #fff;
     transform: translateY(12px);
     transition: transform .35s var(--ease);
 }
@@ -2197,7 +2252,7 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-modal__close .wx-ico { width: 22px; height: 22px; }
 .wx-modal__panel .t-h3 { font-size: 28px; margin: 18px 0 8px; }
 .wx-modal__panel > p { color: var(--steel); font-size: 15px; margin-bottom: 26px; }
-.wx-modal__panel > img { height: 16px; width: auto; }
+.wx-modal__panel > .wx-logo { font-size: 44px; }
 .wx-modal .wx-btn { margin-top: 6px; }
 
 .wx-toast {
@@ -2212,8 +2267,8 @@ html:not(.js) .wx-dose__ui { display: none; }
     padding: 16px 20px;
     background: #000;
     color: #fff;
-    border-left: 3px solid var(--red);
-    box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+    border-left: 3px solid #fff;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 18px 50px rgba(0, 0, 0, .6);
     font-size: 15px;
     opacity: 0;
     transform: translateY(10px);
@@ -2221,7 +2276,7 @@ html:not(.js) .wx-dose__ui { display: none; }
     transition: opacity .25s, transform .3s var(--ease), visibility 0s linear .3s;
 }
 .wx-toast.is-open { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
-.wx-toast .wx-ico { color: var(--red-hi); margin-top: 3px; }
+.wx-toast .wx-ico { color: #fff; margin-top: 3px; }
 
 .wx-totop {
     position: fixed;
@@ -2232,15 +2287,15 @@ html:not(.js) .wx-dose__ui { display: none; }
     height: 48px;
     display: grid;
     place-items: center;
-    color: #fff;
+    color: var(--ink);
     isolation: isolate;
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
     transition: opacity .25s, transform .3s var(--ease), visibility 0s linear .3s;
 }
-.wx-totop::before { content: ""; position: absolute; inset: 0 5px; border-radius: 6px; background: var(--ink); transform: skewX(var(--skew)); z-index: -1; transition: background-color .2s; box-shadow: 0 10px 30px rgba(0, 0, 0, .22); }
-.wx-totop:hover::before { background: var(--red); }
+.wx-totop::before { content: ""; position: absolute; inset: 0 5px; border-radius: var(--r-btn); background: #fff; transform: skewX(var(--skew)); z-index: -1; transition: background-color .2s; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+.wx-totop:hover::before { background: var(--silver); }
 .wx-totop.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 
 /* =====================================================================
@@ -2255,11 +2310,11 @@ html:not(.js) .wx-dose__ui { display: none; }
     overflow: hidden;
     pointer-events: none;
     background:
-        radial-gradient(46% 34% at 20% 4%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 72%),
-        linear-gradient(121deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .28) 17%, rgba(255, 255, 255, 0) 17.3%),
-        linear-gradient(121deg, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, .34) 24.3%, rgba(255, 255, 255, 0) 29%),
-        linear-gradient(121deg, rgba(255, 255, 255, 0) 71%, rgba(255, 255, 255, .22) 71.3%, rgba(255, 255, 255, 0) 80%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), inset 0 1px 0 1px rgba(255, 255, 255, .9), inset 0 -40px 60px -40px rgba(0, 0, 0, .14);
+        radial-gradient(46% 34% at 20% 4%, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 72%),
+        linear-gradient(121deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .03) 17%, rgba(255, 255, 255, 0) 17.3%),
+        linear-gradient(121deg, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, .05) 24.3%, rgba(255, 255, 255, 0) 29%),
+        linear-gradient(121deg, rgba(255, 255, 255, 0) 71%, rgba(255, 255, 255, .035) 71.3%, rgba(255, 255, 255, 0) 80%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), inset 0 1px 0 1px rgba(255, 255, 255, .08), inset 0 -40px 60px -40px rgba(0, 0, 0, .45);
 }
 .wx-glass::after {
     content: "";
@@ -2268,8 +2323,8 @@ html:not(.js) .wx-dose__ui { display: none; }
     bottom: -10%;
     left: 0;
     width: 34%;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, 0));
-    transform: translateX(-150%) skewX(var(--skew));
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .14) 50%, rgba(255, 255, 255, 0));
+    transform: translateX(-150%) skewX(var(--slant));
     opacity: 0;
 }
 .wx-tile:hover .wx-glass::after,
@@ -2290,12 +2345,12 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-aurora i { position: absolute; border-radius: 50%; animation: 26s ease-in-out infinite alternate both paused; }
 .wx-aurora i:nth-child(1) {
     width: 62vmax; height: 62vmax; left: -18vmax; top: -26vmax;
-    background: radial-gradient(closest-side, rgba(225, 6, 0, .34), rgba(225, 6, 0, .1) 55%, rgba(225, 6, 0, 0));
+    background: radial-gradient(closest-side, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03) 55%, rgba(255, 255, 255, 0));
     animation-name: wx-drift-a;
 }
 .wx-aurora i:nth-child(2) {
     width: 54vmax; height: 54vmax; right: -16vmax; bottom: -30vmax;
-    background: radial-gradient(closest-side, rgba(255, 58, 47, .24), rgba(255, 58, 47, 0));
+    background: radial-gradient(closest-side, rgba(200, 204, 214, .08), rgba(200, 204, 214, 0));
     animation-name: wx-drift-b;
     animation-duration: 31s;
 }
@@ -2329,7 +2384,7 @@ html:not(.js) .wx-dose__ui { display: none; }
 .wx-phead .wx-aurora i:nth-child(1) { left: auto; right: -20vmax; }
 
 /* =====================================================================
-   PAGE SHIFT: the page change plays like a car pulling away: a skewed
+   PAGE SHIFT: the page change plays like a car pulling away: a slanted
    black panel sweeps across with speed streaks, the page drags along.
    ===================================================================== */
 .wx-shift { position: fixed; inset: 0; z-index: 150; pointer-events: none; visibility: hidden; overflow: hidden; }
@@ -2340,9 +2395,9 @@ html:not(.js) .wx-dose__ui { display: none; }
     left: -32vh;
     width: calc(100vw + 64vh);
     background: #000;
-    transform: skewX(var(--skew));
+    transform: skewX(var(--slant));
 }
-/* leading edge: headlight white over race red; trailing edge: a thin tail light */
+/* leading edge: a headlight-white bar; trailing edge: a thin silver light */
 .wx-shift__panel::before {
     content: "";
     position: absolute;
@@ -2350,8 +2405,8 @@ html:not(.js) .wx-dose__ui { display: none; }
     bottom: 0;
     right: -10px;
     width: 10px;
-    background: var(--red);
-    box-shadow: 2px 0 0 rgba(255, 255, 255, .85), 0 0 60px 8px rgba(225, 6, 0, .6);
+    background: #fff;
+    box-shadow: 2px 0 0 rgba(255, 255, 255, .85), 0 0 60px 8px rgba(255, 255, 255, .3);
 }
 .wx-shift__panel::after {
     content: "";
@@ -2360,8 +2415,8 @@ html:not(.js) .wx-dose__ui { display: none; }
     bottom: 0;
     left: -4px;
     width: 4px;
-    background: var(--red-hi);
-    box-shadow: 0 0 40px 4px rgba(255, 58, 47, .55);
+    background: var(--silver);
+    box-shadow: 0 0 40px 4px rgba(255, 255, 255, .25);
 }
 .wx-shift__streaks { position: absolute; inset: 0; }
 .wx-shift__streaks i {
@@ -2371,18 +2426,18 @@ html:not(.js) .wx-dose__ui { display: none; }
     background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .8));
     opacity: 0;
 }
-.wx-shift__streaks i:nth-child(3n) { height: 2px; background: linear-gradient(90deg, rgba(255, 58, 47, 0), rgba(255, 58, 47, .95)); }
+.wx-shift__streaks i:nth-child(3n) { height: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95)); }
 .wx-shift__brand { position: absolute; inset: 0; display: grid; place-items: center; }
-.wx-shift__brand img { width: min(34vw, 340px); height: auto; }
+.wx-shift__brand img { height: min(28vh, 210px); width: auto; }
 html.wx-leaving, html.wx-leaving * { cursor: progress; }
 html.wx-leaving body { pointer-events: none; }
-/* First paint of the next page: the same frame the previous page ended on (black + logo) */
+/* First paint of the next page: the same frame the previous page ended on (black + shield) */
 html.wx-shifting body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 150;
-    background: #000 url("logo-white.png") 50% 50% / min(34vw, 340px) auto no-repeat;
+    background: #000 url("brand/wellax-shield.png") 50% 50% / auto min(28vh, 210px) no-repeat;
     pointer-events: none;
     animation: wx-cover-failsafe .4s linear 2.6s forwards;
 }
@@ -2392,7 +2447,7 @@ html.wx-shifting body::after {
    "KENDİ MARKANI OLUŞTUR" BAND (home page, between the categories and
    "Wellax'ın farkı"): the brand typed in the field is printed live on
    blank containers (assets/wellax-pack.js). Every class starts with wx-mk.
-   A dark red room lit by one neon tube: the slanted frame of the product
+   A dark graphite room lit by one white neon tube: the frame of the product
    cards, drawn in light behind the containers, and its glow on the floor.
    Static: nothing flickers, breathes or follows the pointer.
    ===================================================================== */
@@ -2403,12 +2458,12 @@ html.wx-shifting body::after {
     padding-block: clamp(72px, 8.4vw, 128px);
     color: #fff;
     background:
-        radial-gradient(44% 58% at 78% 96%, rgba(255, 40, 30, .26), rgba(255, 40, 30, 0) 72%),
-        radial-gradient(40% 55% at 102% -4%, rgba(225, 6, 0, .22), rgba(225, 6, 0, 0) 72%),
-        radial-gradient(56% 80% at -4% 104%, rgba(140, 0, 14, .42), rgba(140, 0, 14, 0) 70%),
-        linear-gradient(128deg, #2B0408 0%, #170306 44%, #0A0607 100%);
+        radial-gradient(44% 58% at 78% 96%, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 72%),
+        radial-gradient(40% 55% at 102% -4%, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 72%),
+        radial-gradient(56% 80% at -4% 104%, rgba(120, 124, 135, .16), rgba(120, 124, 135, 0) 70%),
+        linear-gradient(128deg, #1B1B1F 0%, #101013 44%, #070708 100%);
     /* a hairline where the band meets the black section below */
-    box-shadow: inset 0 -1px 0 rgba(255, 58, 47, .2);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .08);
 }
 .wx-mk__grid {
     display: grid;
@@ -2443,21 +2498,21 @@ html.wx-shifting body::after {
     min-height: 56px;
     padding: 0 18px;
     border: 0;
-    border-right: 1px solid #E2E2E6;
+    border-right: 1px solid rgba(255, 255, 255, .14);
     border-radius: var(--r-btn) 0 0 var(--r-btn);
-    background: #fff;
-    color: var(--ink);
+    background: rgba(255, 255, 255, .07);
+    color: #fff;
     font: inherit;
     font-size: 18px;
     font-weight: 650;
     font-stretch: 104%;
 }
-.wx-mk__input::placeholder { color: #6E6E74; font-weight: 500; opacity: 1; }
-/* red plate, white on hover (red-tinted light band); square to the field, so no skew, no press
-   scale and no magnetic lean */
+.wx-mk__input::placeholder { color: rgba(255, 255, 255, .5); font-weight: 500; opacity: 1; }
+/* white plate, silver on hover (dark light band); square to the field, so no press scale and no
+   magnetic lean */
 .wx-mk .wx-mk__go {
-    --b-bg: var(--red); --b-bg-h: #fff; --b-fg-h: var(--ink);
-    --b-shine: rgba(225, 6, 0, .32); --b-shine-2: rgba(225, 6, 0, .1);
+    --b-bg: #fff; --b-fg: var(--ink); --b-line: #fff; --b-bg-h: var(--silver); --b-fg-h: var(--ink); --b-line-h: var(--silver);
+    --b-shine: rgba(0, 0, 0, .14); --b-shine-2: rgba(0, 0, 0, .05);
     flex: none;
     padding: 0 28px;
 }
@@ -2465,7 +2520,7 @@ html.wx-shifting body::after {
 .wx-mk .wx-mk__go::after { inset: 0; transform: none; border-radius: 0 var(--r-btn) var(--r-btn) 0; }
 .wx-mk .wx-mk__go:active::before { transform: none; filter: brightness(.94); }
 .wx-mk__note { max-width: 34em; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .78); }
-/* the site's red focus ring would vanish on red */
+/* white focus ring on the dark room */
 .wx-mk :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .wx-mk__stage {
@@ -2480,21 +2535,21 @@ html.wx-shifting body::after {
     min-width: 0;
     padding-bottom: 4px;
 }
-/* the neon tube: the cards' slanted frame in red light, behind the containers */
+/* the neon tube: the cards' frame in white light, behind the containers */
 .wx-mk__stage::before {
     content: "";
     position: absolute;
     z-index: -1;
     left: 9%; right: 9%; top: 2%; bottom: 12%;
-    border: 2px solid #FF6A5E;
+    border: 2px solid #F4F6FF;
     border-radius: 18px;
     transform: skewX(var(--skew));
     box-shadow:
-        0 0 3px rgba(255, 106, 94, .9),
-        0 0 16px rgba(255, 46, 36, .5),
-        0 0 48px rgba(225, 6, 0, .32),
-        inset 0 0 3px rgba(255, 106, 94, .8),
-        inset 0 0 24px rgba(255, 46, 36, .26);
+        0 0 3px rgba(255, 255, 255, .9),
+        0 0 16px rgba(226, 232, 255, .42),
+        0 0 48px rgba(210, 218, 255, .2),
+        inset 0 0 3px rgba(255, 255, 255, .8),
+        inset 0 0 24px rgba(226, 232, 255, .16);
     pointer-events: none;
 }
 /* its light on the floor the containers stand on */
@@ -2504,7 +2559,7 @@ html.wx-shifting body::after {
     z-index: -1;
     left: 0; right: 0; bottom: -8%;
     height: 26%;
-    background: radial-gradient(48% 46% at 50% 42%, rgba(255, 46, 36, .3), rgba(255, 46, 36, 0) 76%);
+    background: radial-gradient(48% 46% at 50% 42%, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 76%);
     pointer-events: none;
 }
 .wx-mk__item { display: block; flex: none; }
@@ -2522,7 +2577,7 @@ html.wx-shifting body::after {
 /* too narrow for the pair side by side: the button sits under the field, still joined to it */
 @media (max-width: 480px) {
     .wx-mk__row { flex-direction: column; }
-    .wx-mk__input { border-right: 0; border-bottom: 1px solid #E2E2E6; border-radius: var(--r-btn) var(--r-btn) 0 0; }
+    .wx-mk__input { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, .14); border-radius: var(--r-btn) var(--r-btn) 0 0; }
     .wx-mk .wx-mk__go { white-space: normal; }
     .wx-mk .wx-mk__go::before,
     .wx-mk .wx-mk__go::after { border-radius: 0 0 var(--r-btn) var(--r-btn); }
@@ -2532,6 +2587,200 @@ html.wx-shifting body::after {
     .wx-mk__row { border: 1px solid CanvasText; }
     .wx-mk__stage::before, .wx-mk__stage::after { display: none; }
 }
+
+/* =====================================================================
+   UYGULAMA GALERİSİ: sahadan videolar ve kareler (anasayfa).
+   Kartlar yatay kayar, etkin kart ortada durur (scroll-snap). initGallery (wellax.js) her
+   karta --d yazar: 0 ortada, 1 bir kart ötede; kart buna göre küçülür, kararır ve renksizleşir.
+   Masaüstünde yatay video geniş kartta, telefonda 9:16 kartta bulanık zeminin üstünde oynar.
+   ===================================================================== */
+.wx-gal {
+    overflow: hidden;      /* the light cone is wider than a phone */
+    --gal-h: clamp(420px, 62vh, 580px);
+    --gal-w: calc(var(--gal-h) * 9 / 16);
+    --gal-gap: clamp(14px, 1.7vw, 24px);
+    --gal-r: 18px;
+}
+.wx-gal .head { margin-bottom: clamp(28px, 3.6vw, 52px); }
+.wx-gal__arrows { display: flex; gap: 10px; }
+.wx-gal__arrows[hidden] { display: none; }
+.wx-gal__arrow {
+    display: grid; place-items: center; width: 54px; height: 54px;
+    border-radius: var(--r-btn); color: #fff;
+    border: 1px solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .03);
+    transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), opacity .25s var(--ease);
+}
+.wx-gal__arrow .wx-ico { width: 22px; height: 22px; }
+.wx-gal__arrow:disabled { opacity: .28; cursor: default; }
+@media (hover: hover) {
+    .wx-gal__arrow:not(:disabled):hover { background: #fff; color: #000; border-color: #fff; }
+}
+
+/* the stage: a cone of light from above and a pool on the floor, both on the centre line where
+   the active card always stands */
+.wx-gal__stage { position: relative; isolation: isolate; }
+.wx-gal__stage::before,
+.wx-gal__stage::after { content: ""; position: absolute; left: 50%; z-index: -1; pointer-events: none; transform: translateX(-50%); }
+.wx-gal__stage::before {
+    top: -14%; width: min(1100px, 120vw); height: 96%;
+    background: radial-gradient(38% 62% at 50% 6%, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 52%, rgba(255, 255, 255, 0) 76%);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%);
+    mask-image: linear-gradient(180deg, transparent, #000 24%);
+}
+.wx-gal__stage::after {
+    top: calc(var(--gal-h) - 34px); width: min(760px, 92vw); height: 84px;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0));
+}
+
+.wx-gal__track {
+    display: flex; align-items: center; gap: var(--gal-gap);
+    margin: -36px 0; padding: 36px 0;            /* room for the active card's glow (the scroller clips it) */
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.wx-gal__track::-webkit-scrollbar { display: none; }
+.wx-gal__track:focus-visible { outline-offset: -4px; }
+/* spacers: the first and the last card can reach the centre */
+.wx-gal__track::before,
+.wx-gal__track::after { content: ""; flex: 0 0 max(0px, calc(50% - var(--gal-w) / 2 - var(--gal-gap))); align-self: stretch; }
+.js .wx-gal__track { cursor: grab; }
+.wx-gal__track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
+
+.wx-gal__slide { flex: none; scroll-snap-align: center; scroll-snap-stop: always; }
+.wx-gal__card {
+    --dd: var(--d, 0);
+    position: relative; overflow: hidden; isolation: isolate;
+    width: var(--gal-w); height: var(--gal-h);
+    border-radius: var(--gal-r);
+    background: #0D0D0F;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .1);
+    transform: scale(calc(1 - .12 * var(--dd)));
+    transition: box-shadow .5s var(--ease);
+}
+.wx-gal__slide.is-active .wx-gal__card {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 36px 90px -36px rgba(255, 255, 255, .3), 0 24px 60px -20px rgba(0, 0, 0, .9);
+}
+@media (min-width: 760px) {
+    .wx-gal__card--wide { width: min(var(--gal-h) * 16 / 9, 86vw); }
+}
+
+.wx-gal__media {
+    position: absolute; inset: 0; z-index: -1; background: #0D0D0F;
+    overflow: hidden; border-radius: inherit;   /* the filtered layer is clipped on its own, or Chrome leaves its corners open */
+    filter: grayscale(var(--dd)) brightness(calc(1 - .5 * var(--dd)));
+}
+.wx-gal__media > video,
+.wx-gal__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* landscape video on a phone: the whole frame, over a blurred copy of it */
+.wx-gal__media > .wx-gal__bg { inset: -12%; width: 124%; height: 124%; filter: blur(26px) brightness(.5) saturate(1.2); }
+@media (max-width: 759px) {
+    .wx-gal__card--wide video { object-fit: contain; }
+}
+@media (min-width: 760px) {
+    .wx-gal__card--wide .wx-gal__bg { display: none; }
+}
+/* scrim: the progress bar and the tools on top, the caption at the bottom */
+.wx-gal__card::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, 0) 17%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .55) 72%, rgba(0, 0, 0, .9) 100%);
+}
+
+.wx-gal__cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: grid; justify-items: start; gap: 4px;
+    padding: 18px clamp(16px, 1.5vw, 20px) clamp(16px, 1.5vw, 20px);
+    color: #fff; opacity: calc(1 - 1.6 * var(--dd));
+}
+.wx-gal__card--wide .wx-gal__cap { max-width: 460px; }
+.wx-gal__meta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11.5px; font-weight: 800; font-stretch: 112%; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(255, 255, 255, .7);
+}
+.wx-gal__meta::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .8); }
+.wx-gal__title { font-size: clamp(19px, 1.5vw, 22px); font-weight: 800; font-stretch: 112%; letter-spacing: -.015em; line-height: 1.15; text-wrap: balance; }
+.wx-gal__links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.wx-gal__link {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px;
+    border-radius: 6px; font-size: 13.5px; font-weight: 700; line-height: 1.2;
+    color: #fff; background: rgba(20, 20, 23, .55); border: 1px solid rgba(255, 255, 255, .24);
+    transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.wx-gal__link .wx-ico { width: 15px; height: 15px; transition: transform .3s var(--ease); }
+@media (hover: hover) {
+    .wx-gal__link:hover { background: #fff; color: #000; border-color: #fff; }
+    .wx-gal__link:hover .wx-ico { transform: translateX(3px); }
+}
+
+/* video controls (built by initGallery): progress, sound, full screen and a play plate */
+.wx-gal__bar {
+    position: absolute; left: 14px; right: 14px; top: 14px; height: 3px;
+    border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, .26);
+}
+.wx-gal__bar > i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.wx-gal__tools { position: absolute; top: 28px; right: 14px; display: flex; gap: 8px; }
+.wx-gal__tool {
+    display: grid; place-items: center; width: 40px; height: 40px;
+    border-radius: var(--r-btn); color: #fff;
+    background: rgba(12, 12, 14, .55); border: 1px solid rgba(255, 255, 255, .24);
+    transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.wx-gal__tool .wx-ico { width: 18px; height: 18px; }
+@media (hover: hover) {
+    .wx-gal__tool:hover { background: #fff; color: #000; }
+}
+.wx-gal__play {
+    position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px;
+    display: grid; place-items: center; border-radius: 14px;
+    color: #000; background: rgba(255, 255, 255, .94);
+    box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .7);
+    transition: opacity .3s var(--ease), transform .4s var(--ease);
+}
+.wx-gal__play .wx-ico { width: 26px; height: 26px; }
+/* while it plays a click anywhere on the card pauses it, so the hidden plate lets clicks and drags through */
+.wx-gal__card.is-playing .wx-gal__play { opacity: 0; transform: scale(.82); pointer-events: none; }
+@media (hover: hover) {
+    .wx-gal__card.is-playing:hover .wx-gal__play { opacity: .9; transform: scale(.86); }
+}
+.wx-gal__card.is-playing .wx-gal__play:focus-visible { opacity: 1; transform: none; }
+.wx-gal__bar, .wx-gal__tools, .wx-gal__play { transition: opacity .35s var(--ease), visibility 0s linear 0s, transform .4s var(--ease); }
+.wx-gal__slide:not(.is-active) :is(.wx-gal__bar, .wx-gal__tools, .wx-gal__play) {
+    opacity: 0; visibility: hidden; transition: opacity .25s var(--ease), visibility 0s linear .25s;
+}
+
+/* pagination: a pill per slide, the active one fills as its video plays */
+.wx-gal__dots { display: flex; justify-content: center; gap: 4px; margin-top: clamp(24px, 3vw, 36px); }
+.wx-gal__dot { display: grid; place-items: center; height: 28px; padding: 0 4px; }
+.wx-gal__dot i {
+    position: relative; display: block; width: 8px; height: 8px; border-radius: 4px; overflow: hidden;
+    background: rgba(255, 255, 255, .3);
+    transition: width .5s var(--ease), background-color .3s var(--ease);
+}
+.wx-gal__dot i::after {
+    content: ""; position: absolute; inset: 0; background: #fff;
+    transform-origin: 0 50%; transform: scaleX(0);
+}
+.wx-gal__dot.is-active i { width: 46px; background: rgba(255, 255, 255, .26); }
+.wx-gal__dot.is-active i::after { transform: scaleX(var(--p, 0)); }
+@media (hover: hover) {
+    .wx-gal__dot:not(.is-active):hover i { background: rgba(255, 255, 255, .6); }
+}
+
+@media (max-width: 759px) {
+    .wx-gal { --gal-w: min(74vw, 330px); --gal-h: calc(var(--gal-w) * 16 / 9); --gal-r: 16px; }
+    .wx-gal__arrows { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wx-gal__card { transform: none; }
+}
+@media (forced-colors: active) {
+    .wx-gal__card { border: 1px solid CanvasText; }
+    .wx-gal__stage::before, .wx-gal__stage::after { display: none; }
+}
+/* without the script the videos keep the browser's own controls under the caption */
+html:not(.js) .wx-gal__cap { pointer-events: none; }
+html:not(.js) .wx-gal__cap a { pointer-events: auto; }
 
 /* =====================================================================
    REVEAL: one quiet entrance per block; off for reduced motion.

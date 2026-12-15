@@ -10,6 +10,14 @@ const PRODUCT_IMG_VERSION = '3';
 const PHONE_HREF = 'tel:+905324536023';
 const PHONE_LABEL = '0532 453 60 23';
 
+// The logo lockup: the shield emblem beside the script wordmark (assets/brand/). The font size of
+// .wx-logo sets the shield's height; alt text sits on the wordmark only.
+function logoHTML(alt = 'Wellax', lazy = false) {
+    const load = lazy ? ' loading="lazy"' : '';
+    return `<span class="wx-logo"><img class="wx-logo__shield" src="assets/brand/wellax-shield-144.png" alt="" width="125" height="144"${load}>`
+        + `<img class="wx-logo__script" src="assets/brand/wellax-script.svg" alt="${alt}" width="186" height="67"${load}></span>`;
+}
+
 /*
  * group    → ambalaj grubu: 'sivi' (bidon) | 'aerosol' (sprey kutu)
  * category → katalog sekmesi: 'sivi' | 'sprey' | 'klima' | 'koku'
@@ -435,6 +443,11 @@ const ICONS = {
     'arrow-right': '<path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>',
     'arrow-left': '<path d="M20 12H4"/><path d="m10 18-6-6 6-6"/>',
     'arrow-up': '<path d="M12 20V4"/><path d="m6 10 6-6 6 6"/>',
+    'play': '<path fill="currentColor" stroke="none" d="M8 5.3v13.4a.9.9 0 0 0 1.4.8l10.5-6.7a.9.9 0 0 0 0-1.6L9.4 4.5a.9.9 0 0 0-1.4.8z"/>',
+    'pause': '<rect x="6.5" y="5" width="3.8" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.7" y="5" width="3.8" height="14" rx="1" fill="currentColor" stroke="none"/>',
+    'volume': '<path d="M11 5 6.5 9H3.5v6h3l4.5 4z"/><path d="M15.5 8.7a4.8 4.8 0 0 1 0 6.6"/><path d="M18.4 5.9a8.8 8.8 0 0 1 0 12.2"/>',
+    'volume-off': '<path d="M11 5 6.5 9H3.5v6h3l4.5 4z"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/>',
+    'expand': '<path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M20 15v5h-5"/><path d="M9 20H4v-5"/>',
     'arrow-up-right': '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
     'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     'menu': '<path d="M5 7h15"/><path d="M4 12h16"/><path d="M4 17h11"/>',
@@ -569,7 +582,7 @@ function productCardHTML(item) {
         ${media}${badges ? `<div class="wx-card__badges">${badges}</div>` : ''}
     </div>
     <div class="wx-card__body">
-        <img class="wx-card__brand" src="assets/logo.png" alt="" width="2555" height="313" loading="lazy" decoding="async">
+        <img class="wx-card__brand" src="assets/brand/wellax-script.svg" alt="" width="186" height="67" loading="lazy" decoding="async">
         <h3 class="wx-card__title"><a class="wx-card__link" href="${href}">${escapeHTML(item.short || item.name)}<span class="sr-only">, ${escapeHTML(item.name)}, İncele</span></a></h3>
         <div class="wx-card__info">
             <p class="wx-card__tag"><span>${group}</span><span>${escapeHTML(item.type)}</span></p>
@@ -602,7 +615,7 @@ function navHTML(active) {
     return `
 <header class="wx-nav" id="wx-nav">
     <div class="wrap wx-nav__bar">
-        <a class="wx-nav__logo" href="index.html" aria-label="Wellax anasayfa"><img src="assets/logo-white.png" alt="Wellax" width="155" height="19"></a>
+        <a class="wx-nav__logo" href="index.html" aria-label="Wellax anasayfa">${logoHTML()}</a>
         <nav class="wx-nav__links" aria-label="Ana menü">
             ${link('index.html', 'anasayfa', 'Anasayfa')}
             <a href="urunler.html" id="wx-mega-trigger" class="wx-nav__link${active === 'urunler' ? ' is-active' : ''}" aria-expanded="false" aria-controls="wx-mega">Ürünlerimiz ${icon('chevron-down')}</a>
@@ -642,7 +655,7 @@ function drawerHTML(active) {
     return `
 <div class="wx-drawer on-ink" id="wx-drawer" role="dialog" aria-modal="true" aria-label="Menü">
     <div class="wx-drawer__top">
-        <img src="assets/logo-white.png" alt="Wellax" width="147" height="18">
+        ${logoHTML()}
         <button type="button" class="wx-drawer__close" id="wx-drawer-close" aria-label="Menüyü kapat">${icon('x')}</button>
     </div>
     <nav class="wx-drawer__nav" aria-label="Mobil menü">
@@ -664,7 +677,7 @@ function footerHTML() {
     <div class="wrap">
         <div class="wx-foot__top">
             <div class="wx-foot__brand">
-                <img src="assets/logo-white.png" alt="Wellax" width="196" height="24" loading="lazy">
+                ${logoHTML('Wellax', true)}
                 <p>%100 yerli üretim profesyonel araç yıkama, detay bakım ve aerosol çözümleri.</p>
                 <div class="wx-foot__actions">
                     <a class="wx-btn wx-btn--red wx-btn--sm" href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu</a>
@@ -696,15 +709,15 @@ function footerHTML() {
         <div class="wx-foot__bottom"><span>© 2026 Wellax. Tüm hakları saklıdır.</span><span>%100 yerli üretim</span></div>
     </div>
     <div class="wx-foot__mark" aria-hidden="true">
-        <svg viewBox="0 0 2450 313" focusable="false">
+        <svg viewBox="0 0 1857 665" focusable="false">
             <defs>
                 <pattern id="foot-hatch" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="5" height="20" fill="#fff"/></pattern>
                 <linearGradient id="foot-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
-                <mask id="foot-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2450" height="313"><image href="assets/logo-white.png" x="0" y="0" width="2555" height="313"/></mask>
+                <mask id="foot-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1857" height="665"><image href="assets/brand/wellax-script-letters.svg" x="0" y="0" width="1857" height="665"/></mask>
             </defs>
             <g mask="url(#foot-logo-mask)">
-                <rect width="2450" height="313" fill="url(#foot-fade)"/>
-                <rect width="2450" height="313" fill="url(#foot-hatch)" fill-opacity=".22"/>
+                <rect width="1857" height="665" fill="url(#foot-fade)"/>
+                <rect width="1857" height="665" fill="url(#foot-hatch)" fill-opacity=".22"/>
             </g>
         </svg>
     </div>
@@ -716,7 +729,7 @@ function modalHTML() {
 <div class="wx-modal" id="wx-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title" aria-hidden="true">
     <div class="wx-modal__panel">
         <button type="button" class="wx-modal__close" data-modal-close aria-label="Kapat">${icon('x')}</button>
-        <img src="assets/logo-white.png" alt="" width="131" height="16">
+        ${logoHTML('')}
         <h2 class="t-h3" id="cm-title">Genel iletişim talebi</h2>
         <p>Bilgilerinizi bırakın; Wellax ekibi en kısa sürede size dönüş yapsın.</p>
         <form class="wx-form on-ink" id="cm-form">
@@ -1054,7 +1067,7 @@ function initFaq() {
 }
 
 /* ---------------------------------------------------------------------
-   Aurora: siyah bölümlerin arkasında yavaşça kayan kırmızı ışık.
+   Aurora: siyah bölümlerin arkasında yavaşça kayan beyaz ve gümüş ışık.
    Ekranda olmayan bölümlerde animasyon durur.
    --------------------------------------------------------------------- */
 function initAurora() {
@@ -1299,7 +1312,7 @@ function initCatalogPage(alwaysExpand) {
    Seyreltme hesaplayıcı (anasayfa, "Wellax'ın farkı" bento)
    Katalogda seyreltmesi tam olarak "1:N" olan konsantreler listelenir;
    1:N = 1 ölçü ürüne N ölçü su. Oranlar ve ambalaj hacimleri yalnızca
-   katalog verisinden gelir. Oran çubuğu: 1 kırmızı (ürün) + N açık (su).
+   katalog verisinden gelir. Oran çubuğu: 1 beyaz (ürün) + N soluk (su).
    --------------------------------------------------------------------- */
 const TR_NUMBER = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
 
@@ -1351,7 +1364,7 @@ function initDoseCalc() {
     const yieldText = part('yield');
     const live = part('live');
 
-    // the ratio as hatch: one red bar, then one light bar per part of water (redrawn on a new product)
+    // the ratio as hatch: one white bar, then one faint bar per part of water (redrawn on a new product)
     const paintProduct = (animate) => {
         const n = current.n;
         bar.classList.toggle('is-fine', n > 24);
@@ -1437,7 +1450,293 @@ function calloutHTML(side, y, label, value) {
     return `<div class="wx-callout wx-callout--${side}" style="--y:${y}%"><span class="wx-callout__line" aria-hidden="true"></span><span class="wx-callout__text"><b>${escapeHTML(label)}</b><span>${escapeHTML(value)}</span></span></div>`;
 }
 
-// Bayilik bandı: üç avantaj ve kırmızı şerit üzerinde duran ürünler
+/* ---------------------------------------------------------------------
+   Uygulama galerisi (anasayfa). Kartlar yatay kayar, etkin kart ortada durur (CSS scroll-snap).
+   Etkin kartın videosu bölüm ekrandayken sessiz ve döngüde oynar, diğerleri durur. Her karta
+   --d yazılır (0 ortada, 1 bir kart ötede): CSS kartı buna göre küçültür, karartır, renksizleştirir.
+   Hareketi azalt ya da veri tasarrufu açıksa videolar kendiliğinden başlamaz (oynat düğmesi kalır).
+   Fareyle sürüklenir; oklar, noktalar ve klavye (← → Home End) de kartı ortaya getirir.
+   --------------------------------------------------------------------- */
+function initGallery() {
+    const track = document.querySelector('[data-gal-track]');
+    if (!track || track.dataset.ready) return;
+    track.dataset.ready = '1';
+    const section = track.closest('section') || document.body;
+    const slides = Array.from(track.children);
+    if (!slides.length) return;
+    const cards = slides.map((li) => li.querySelector('.wx-gal__card'));
+    const videos = slides.map((li) => li.querySelector('video'));
+    const prev = section.querySelector('[data-gal-prev]');
+    const next = section.querySelector('[data-gal-next]');
+    const arrows = section.querySelector('[data-gal-arrows]');
+    const dotsBox = section.querySelector('[data-gal-dots]');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    const autoplay = () => !still.matches && !saveData;
+    let active = -1;
+    let inView = false;
+    let soundOn = false;
+    let measureRaf = 0;
+    let tickRaf = 0;
+    let startTimer = 0;
+    let geom = null;
+
+    // video controls; the browser's own controls stay only without this script
+    slides.forEach((li, i) => {
+        const v = videos[i];
+        if (!v) { li.style.setProperty('--p', '1'); return; }
+        v.removeAttribute('controls');
+        v.defaultMuted = true;
+        v.muted = true;
+        v.setAttribute('tabindex', '-1');
+        cards[i].insertAdjacentHTML('beforeend',
+            '<span class="wx-gal__bar" aria-hidden="true"><i></i></span>'
+            + '<div class="wx-gal__tools">'
+            + `<button type="button" class="wx-gal__tool" data-gal-sound aria-pressed="false" aria-label="Sesi aç">${icon('volume-off')}</button>`
+            + `<button type="button" class="wx-gal__tool" data-gal-full aria-label="Tam ekran izle">${icon('expand')}</button>`
+            + '</div>'
+            + `<button type="button" class="wx-gal__play" data-gal-play aria-label="Videoyu oynat">${icon('play')}</button>`);
+        const playBtn = cards[i].querySelector('[data-gal-play]');
+        const mark = (playing) => {
+            cards[i].classList.toggle('is-playing', playing);
+            playBtn.innerHTML = icon(playing ? 'pause' : 'play');
+            playBtn.setAttribute('aria-label', playing ? 'Videoyu durdur' : 'Videoyu oynat');
+        };
+        v.addEventListener('play', () => { mark(true); if (i === active) startTick(); });
+        v.addEventListener('pause', () => mark(false));
+        // the native controls of the full-screen player can change the sound: follow them
+        v.addEventListener('volumechange', () => { if (i === active && v.muted === soundOn) syncSound(!v.muted); });
+    });
+
+    if (dotsBox) {
+        dotsBox.innerHTML = slides.map((li, i) => {
+            const title = (li.querySelector('.wx-gal__title') || {}).textContent || '';
+            return `<button type="button" class="wx-gal__dot" aria-label="${i + 1}. içerik: ${escapeHTML(title.trim())}"><i></i></button>`;
+        }).join('');
+    }
+    const dots = dotsBox ? Array.from(dotsBox.children) : [];
+    dots.forEach((dot, i) => {
+        if (!videos[i]) dot.style.setProperty('--p', '1');
+        dot.addEventListener('click', () => goTo(i));
+    });
+    if (arrows) arrows.hidden = false;
+    if (prev) prev.addEventListener('click', () => goTo(active - 1));
+    if (next) next.addEventListener('click', () => goTo(active + 1));
+
+    function readGeom() {
+        const widths = slides.map((li) => li.offsetWidth);
+        geom = { gap: parseFloat(getComputedStyle(track).columnGap) || 0, min: Math.min(...widths) };
+    }
+
+    // distance of every card from the centre line → --d, and the nearest card becomes active
+    function measure() {
+        measureRaf = 0;
+        if (!geom) readGeom();
+        const r = track.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        let best = 0;
+        let bestDist = Infinity;
+        slides.forEach((li, i) => {
+            const b = li.getBoundingClientRect();
+            const dist = Math.abs(b.left + b.width / 2 - cx);
+            const d = Math.min(1, dist / (b.width / 2 + geom.gap + geom.min / 2));
+            li.style.setProperty('--d', d < 0.005 ? '0' : d.toFixed(3));
+            if (dist < bestDist) { bestDist = dist; best = i; }
+        });
+        setActive(best);
+    }
+    const queueMeasure = () => { if (!measureRaf) measureRaf = requestAnimationFrame(measure); };
+
+    function setActive(i) {
+        if (i === active) return;
+        const old = active;
+        active = i;
+        slides.forEach((li, k) => li.classList.toggle('is-active', k === i));
+        dots.forEach((dot, k) => {
+            dot.classList.toggle('is-active', k === i);
+            if (k === i) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
+        });
+        if (prev) prev.disabled = i === 0;
+        if (next) next.disabled = i === slides.length - 1;
+        // the card that left stops at once and autoplays again when it comes back; the new one
+        // starts once the scroll settles (a fling passes several cards)
+        const left = videos[old];
+        if (left) { left.dataset.state = ''; if (!left.paused) left.pause(); }
+        clearTimeout(startTimer);
+        startTimer = setTimeout(syncPlayback, old < 0 ? 0 : 160);
+    }
+
+    function goTo(i, smooth = true) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        const r = track.getBoundingClientRect();
+        const b = slides[i].getBoundingClientRect();
+        const delta = b.left + b.width / 2 - (r.left + r.width / 2);
+        if (Math.abs(delta) < 1) { queueMeasure(); return; }
+        track.scrollTo({ left: track.scrollLeft + delta, behavior: smooth && !still.matches ? 'smooth' : 'auto' });
+    }
+
+    // playback: state '' follows autoplay, 'play' was started by hand, 'hold' was paused by hand
+    function play(i, byHand) {
+        const v = videos[i];
+        if (!v) return;
+        if (byHand) v.dataset.state = 'play';
+        v.muted = !soundOn;
+        const run = v.play();
+        if (run && run.catch) {
+            run.catch(() => {
+                // sound refused before any gesture: retry silently; refused again (power saving): the play plate stays
+                if (!v.muted) { syncSound(false); v.muted = true; v.play().catch(() => {}); }
+            });
+        }
+    }
+
+    function syncPlayback() {
+        videos.forEach((v, i) => {
+            if (!v) return;
+            const state = v.dataset.state || '';
+            const want = i === active && inView && !document.hidden && (state === 'play' || (state === '' && autoplay()));
+            if (want) { if (v.paused) play(i); } else if (!v.paused) v.pause();
+        });
+    }
+
+    function syncSound(on) {
+        soundOn = on;
+        section.querySelectorAll('[data-gal-sound]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.setAttribute('aria-label', on ? 'Sesi kapat' : 'Sesi aç');
+            btn.innerHTML = icon(on ? 'volume' : 'volume-off');
+        });
+    }
+
+    function toggleSound() {
+        syncSound(!soundOn);
+        const v = videos[active];
+        if (!v) return;
+        v.muted = !soundOn;
+        if (soundOn && v.paused) play(active, true);
+    }
+
+    function fullScreen(i) {
+        const v = videos[i];
+        if (!v) return;
+        // watching full screen is a choice to listen too
+        syncSound(true);
+        play(i, true);
+        if (v.requestFullscreen) {
+            v.requestFullscreen().catch(() => {});
+        } else if (v.webkitRequestFullscreen) {
+            v.webkitRequestFullscreen();
+        } else if (v.webkitEnterFullscreen) {
+            try { v.webkitEnterFullscreen(); } catch (err) { /* not ready yet: it keeps playing in the card */ }
+        }
+    }
+    const onFullScreen = () => {
+        const el = document.fullscreenElement || document.webkitFullscreenElement;
+        videos.forEach((v) => { if (v) v.controls = v === el; });
+    };
+    document.addEventListener('fullscreenchange', onFullScreen);
+    document.addEventListener('webkitfullscreenchange', onFullScreen);
+    videos.forEach((v) => {
+        if (!v) return;
+        v.addEventListener('webkitbeginfullscreen', () => { v.controls = true; });
+        v.addEventListener('webkitendfullscreen', () => { v.controls = false; syncPlayback(); });
+    });
+
+    // progress of the active video: the bar in the card and its pill
+    function tick() {
+        tickRaf = 0;
+        const v = videos[active];
+        if (!v) return;
+        const p = v.duration ? (v.currentTime / v.duration).toFixed(4) : '0';
+        slides[active].style.setProperty('--p', p);
+        if (dots[active]) dots[active].style.setProperty('--p', p);
+        if (!v.paused) tickRaf = requestAnimationFrame(tick);
+    }
+    function startTick() { if (!tickRaf) tickRaf = requestAnimationFrame(tick); }
+
+    track.addEventListener('click', (e) => {
+        const li = e.target.closest('.wx-gal__slide');
+        if (!li) return;
+        const i = slides.indexOf(li);
+        if (e.target.closest('a')) return;
+        if (i !== active) { goTo(i); return; }
+        if (e.target.closest('[data-gal-sound]')) { toggleSound(); return; }
+        if (e.target.closest('[data-gal-full]')) { fullScreen(i); return; }
+        const v = videos[i];
+        if (!v) return;
+        if (v.paused) play(i, true);
+        else { v.dataset.state = 'hold'; v.pause(); }
+    });
+    track.addEventListener('focusin', (e) => {
+        const li = e.target.closest('.wx-gal__slide');
+        if (li && slides.indexOf(li) !== active) goTo(slides.indexOf(li));
+    });
+    track.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (step) { e.preventDefault(); goTo(active + step); }
+        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); goTo(e.key === 'Home' ? 0 : slides.length - 1); }
+    });
+
+    // mouse drag (touch and trackpads scroll natively); snapping waits until the card settles
+    let drag = null;
+    let swallowClick = false;
+    track.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a, .wx-gal__tools')) return;
+        drag = { id: e.pointerId, x: e.clientX, left: track.scrollLeft, from: active, moved: false };
+    });
+    track.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x;
+        if (!drag.moved) {
+            if (Math.abs(dx) < 6) return;
+            drag.moved = true;
+            track.classList.add('is-dragging');
+            try { track.setPointerCapture(drag.id); } catch (err) { /* the pointer is gone */ }
+        }
+        track.scrollLeft = drag.left - dx;
+    });
+    const endDrag = (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const { moved, from, x } = drag;
+        drag = null;
+        if (!moved) return;
+        swallowClick = true;
+        setTimeout(() => { swallowClick = false; }, 0);
+        measure();
+        const dx = e.clientX - x;
+        // a short flick still moves one card in its direction
+        goTo(active === from && Math.abs(dx) > 48 ? active + (dx < 0 ? 1 : -1) : active);
+        let done = false;
+        const release = () => { if (!done) { done = true; track.classList.remove('is-dragging'); } };
+        track.addEventListener('scrollend', release, { once: true });
+        setTimeout(release, 700);
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', (e) => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+
+    track.addEventListener('scroll', queueMeasure, { passive: true });
+    let resizeRaf = 0;
+    window.addEventListener('resize', () => {
+        cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => { geom = null; goTo(active, false); measure(); });
+    });
+    document.addEventListener('visibilitychange', syncPlayback);
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            entries.forEach((entry) => { inView = entry.isIntersecting && entry.intersectionRatio >= 0.35; });
+            syncPlayback();
+        }, { threshold: [0, 0.35, 0.6] }).observe(track);
+    } else {
+        inView = true;
+    }
+    measure();
+}
+
+// Bayilik bandı: üç avantaj ve çelik şerit üzerinde duran ürünler
 const CTA_DEFAULT_IDS = [2, 17, 14];
 const CTA_PERKS = [
     ['Toptan sipariş', '23 L konsantrelerden 150 ml klima bombalarına'],

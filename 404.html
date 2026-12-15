@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/wellax.css?v=10">
+    <link rel="stylesheet" href="assets/wellax.css?v=11">
     <style>
         .wx-404 { min-height: min(100svh, 1000px); display: flex; flex-direction: column; justify-content: flex-end; }
         .wx-404__code {
@@ -32,7 +32,7 @@
             margin: 0 0 clamp(14px, 1.6vw, 22px) -.04em;
             user-select: none;
         }
-        .wx-404__code b { color: var(--red); -webkit-text-stroke: 0; font-weight: inherit; }
+        .wx-404__code b { color: #fff; -webkit-text-stroke: 0; font-weight: inherit; }
         /* geniş ekranda başlık tek satır: butonlar ilk ekranda kalsın */
         .wx-404 .wx-phead__title { --fit: 9.6; }
         @media (min-width: 760px) { .wx-404 .wx-phead__title { --fit: 16; } }
@@ -40,8 +40,8 @@
         .wx-404__cats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 4px; margin-top: clamp(30px, 3.6vw, 48px); }
         .wx-404__cats .t-label { color: var(--steel); margin-right: 10px; }
         .wx-404__cats a.wx-chip { transition: color .2s; }
-        .wx-404__cats a.wx-chip:hover { color: #fff; }
-        .wx-404__cats a.wx-chip:hover::before { background: var(--red); }
+        .wx-404__cats a.wx-chip:hover { color: var(--ink); }
+        .wx-404__cats a.wx-chip:hover::before { background: #fff; }
     </style>
     <script>(function(h){h.classList.add('js');try{var t=+sessionStorage.getItem('wx-shift');sessionStorage.removeItem('wx-shift');if(t&&Date.now()-t<6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('wx-shifting');}catch(e){}})(document.documentElement);</script>
 </head>
@@ -82,8 +82,8 @@
     // <base href="/"> yüzünden "#main" anasayfaya gitmesin: atlama bağlantısı bu adreste kalsın
     document.querySelector('.skip-link').setAttribute('href', location.pathname + location.search + '#main');
 </script>
-<script src="assets/wellax.js?v=10"></script>
-<script src="assets/wellax-motion.js?v=10"></script>
+<script src="assets/wellax.js?v=11"></script>
+<script src="assets/wellax-motion.js?v=11"></script>
 <script>initWellaxShell(''); loadWellaxMotion();</script>
 </body>
 </html>

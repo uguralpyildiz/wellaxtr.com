@@ -101,7 +101,7 @@
     const pageParts = () => [$('main'), $('.wx-foot')].filter(Boolean);
 
     /* ---------------------------------------------------------------
-       Page shift: a skewed black panel crosses the screen like a car
+       Page shift: a slanted black panel crosses the screen like a car
        pulling away; the page is dragged along with a light blur.
        --------------------------------------------------------------- */
     function buildShift() {
@@ -109,7 +109,7 @@
         el.className = 'wx-shift';
         el.setAttribute('aria-hidden', 'true');
         el.innerHTML = '<div class="wx-shift__panel"></div><div class="wx-shift__streaks">' + '<i></i>'.repeat(14)
-            + '</div><div class="wx-shift__brand"><img src="assets/logo-white.png" alt="" width="2555" height="313"></div>';
+            + '</div><div class="wx-shift__brand"><img src="assets/brand/wellax-shield.png" alt="" width="439" height="504"></div>';
         document.body.appendChild(el);
         const streaks = $$('.wx-shift__streaks i', el);
         streaks.forEach((s, i) => {
