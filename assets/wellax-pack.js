@@ -16,7 +16,7 @@
                  'cover' (etiket alanının etiketsiz hâli; etiket animasyonu için)
      cap         kapak / tetik rengi
      finish      'gloss' | 'matte' | 'metal'
-     env         ortam: 'light' (stüdyo) | 'dark' (siyah) | 'red' (kırmızı bant)
+     env         ortam: 'light' (açık stüdyo) | 'dark' (siyah: site artık koyu tema) | 'red' (eski kırmızı bant)
      reflect     zeminde yansıma (koyu ortamlar için)
      title       verilirse role="img" + aria-label; yoksa aria-hidden
    wxPack.labelBox(type): etiket alanının geometrisi, SVG kutusunun oranı olarak.
@@ -764,7 +764,7 @@
             if (brand === shown) return;
             shown = brand;
             stage.innerHTML = BAND_SET.map(([t, o]) => `<span class="wx-mk__item wx-mk__item--${t}">`
-                + svg(t, Object.assign({ env: 'red' }, brand ? { brand, label: '#141416' } : { blank: true }, o)) + '</span>').join('');
+                + svg(t, Object.assign({ env: 'dark' }, brand ? { brand, label: '#141416' } : { blank: true }, o)) + '</span>').join('');
             fit(stage);
             stage.setAttribute('aria-label', brand ? `${brand} etiketli ambalaj önizlemesi` : 'Etiketsiz ambalaj önizlemesi');
         };

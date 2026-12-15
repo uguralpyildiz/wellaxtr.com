@@ -44,7 +44,7 @@ ORGANIZATION = {
     '@id': ORG_ID,
     'name': 'Wellax',
     'url': SITE,
-    'logo': {'@type': 'ImageObject', 'url': SITE + 'logo.jpg', 'width': 2752, 'height': 1536},
+    'logo': {'@type': 'ImageObject', 'url': SITE + 'assets/brand/wellax-shield.png', 'width': 439, 'height': 504},
     'image': OG_IMAGE['url'],
     'description': '%100 yerli üretim profesyonel araç yıkama, detay bakım ve aerosol çözümleri.',
     'telephone': '+90 532 453 60 23',
@@ -163,17 +163,48 @@ def lastmod(path):
         return TODAY
 
 
+def first_added(path):
+    """Dosyanın repoya ilk girdiği gün (videonun yayın tarihi); henüz girmediyse bugün."""
+    try:
+        out = subprocess.run(['git', 'log', '--diff-filter=A', '--follow', '--format=%cs', '--', path], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.split()
+        return out[-1] if out else TODAY
+    except (OSError, subprocess.CalledProcessError):
+        return TODAY
+
+
+def mp4_duration(path):
+    """MP4 süresi ISO 8601 biçiminde (PT1M2S), dosyanın mvhd kutusundan okunur; ffprobe gerekmez."""
+    try:
+        with open(os.path.join(ROOT, path), 'rb') as f:
+            data = f.read()
+    except OSError:
+        return None
+    i = data.find(b'mvhd')
+    if i < 4 or len(data) < i + 36:
+        return None
+    if data[i + 4] == 1:
+        scale, length = int.from_bytes(data[i + 24:i + 28], 'big'), int.from_bytes(data[i + 28:i + 36], 'big')
+    else:
+        scale, length = int.from_bytes(data[i + 16:i + 20], 'big'), int.from_bytes(data[i + 20:i + 24], 'big')
+    if not scale:
+        return None
+    m, s = divmod(round(length / scale), 60)
+    return f'PT{m}M{s}S' if m else f'PT{s}S'
+
+
 def text_of(fragment):
     text = re.sub(r'<[^>]+>', ' ', fragment)
     return re.sub(r'\s+', ' ', html.unescape(text)).strip()
 
 
 class PageParser(HTMLParser):
-    """Sayfa yolu (.wx-crumbs) ve SSS (<details>) bilgilerini toplar."""
+    """Sayfa yolu (.wx-crumbs), SSS (<details>) ve videoları (<figure> içinde <video>) toplar."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.crumbs, self.faq = [], []
+        self.crumbs, self.faq, self.videos = [], [], []
+        self._fig, self._fig_depth, self._title_tag = None, 0, None
         self._in_crumbs = self._in_li = False
         self._li_text, self._li_href = [], None
         self._details = 0
@@ -194,6 +225,14 @@ class PageParser(HTMLParser):
                 self._q, self._a = [], []
         elif self._details and tag == 'summary':
             self._in_summary = True
+        elif tag == 'figure':
+            self._fig_depth += 1
+            if self._fig_depth == 1:
+                self._fig = {'video': None, 'title': []}
+        elif self._fig is not None and tag == 'video' and a.get('src'):
+            self._fig['video'] = a
+        elif self._fig is not None and 'wx-gal__title' in (a.get('class') or '').split():
+            self._title_tag = tag
 
     def handle_endtag(self, tag):
         if tag == 'ol' and self._in_crumbs:
@@ -212,12 +251,22 @@ class PageParser(HTMLParser):
                 a = re.sub(r'\s+', ' ', ''.join(self._a)).strip()
                 if q and a:
                     self.faq.append((q, a))
+        elif tag == 'figure' and self._fig_depth:
+            self._fig_depth -= 1
+            if not self._fig_depth:
+                if self._fig['video']:
+                    self.videos.append((self._fig['video'], re.sub(r'\s+', ' ', ''.join(self._fig['title'])).strip()))
+                self._fig = None
+        elif tag == self._title_tag:
+            self._title_tag = None
 
     def handle_data(self, data):
         if self._in_li:
             self._li_text.append(data)
         if self._details:
             (self._q if self._in_summary else self._a).append(data)
+        if self._title_tag and self._fig is not None:
+            self._fig['title'].append(data)
 
 
 def head_end_of(doc):
@@ -356,6 +405,29 @@ def build_block(page, doc, products, faq_seen):
                 webpage['mainEntity'] = {'@id': url + '#service'}
             if webpage['@type'] in ('AboutPage', 'ContactPage'):
                 webpage['mainEntity'] = {'@id': ORG_ID}
+            # galeri videoları (anasayfa): başlık figcaption'dan, açıklama aria-label'dan, kapak poster'dan
+            videos = []
+            for v, name in p.videos:
+                if not v.get('poster'):
+                    continue  # Google kapak görseli ister
+                video = {
+                    '@type': 'VideoObject',
+                    '@id': f'{url}#video-{len(videos) + 1}',
+                    'name': name or v.get('aria-label') or 'Wellax uygulama videosu',
+                    'description': v.get('aria-label') or name,
+                    'thumbnailUrl': abs_url(v['poster']),
+                    'contentUrl': abs_url(v['src']),
+                    'uploadDate': first_added(v['src']),
+                    'inLanguage': 'tr-TR',
+                    'publisher': {'@id': ORG_ID},
+                }
+                duration = mp4_duration(v['src'])
+                if duration:
+                    video['duration'] = duration
+                videos.append(video)
+            if videos:
+                graph += videos
+                webpage['video'] = [{'@id': v['@id']} for v in videos]
             questions = []
             for q, a in p.faq:
                 key = q.casefold()

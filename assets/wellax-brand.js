@@ -32,7 +32,7 @@
     const FAMILY = ['jerry5', 'aerosol', 'trigger', 'klima'];
     const TYPE_TO_PACK = { aerosol: 'uzun', klima: 'kisa', trigger: 'tetikli', jerry5: 'bidon', jerry23: 'bidon' };
     const TYPE_TO_GROUP = { aerosol: 'sprey', klima: 'klima', jerry5: 'sivi', jerry23: 'sivi' };
-    const STUDIO_DEFAULT = { brand: '', line: '', label: '#E10600', labelName: 'Kırmızı', cap: '#141416', capName: 'Siyah', finish: 'gloss', finishName: 'Parlak', type: 'aerosol' };
+    const STUDIO_DEFAULT = { brand: '', line: '', label: '#F4F4F2', labelName: 'Beyaz', cap: '#141416', capName: 'Siyah', finish: 'gloss', finishName: 'Parlak', type: 'aerosol' };
 
     const studio = Object.assign({}, STUDIO_DEFAULT);
     let applied = null;   // the studio design carried into the application
@@ -97,7 +97,7 @@
        At the end the extra layers are removed: what stays is exactly the
        static family that reduced motion shows at once.
        --------------------------------------------------------------- */
-    const SHELF_LOOK = { brand: PLACEHOLDER, label: '#E10600', cap: '#141416', env: 'dark' };
+    const SHELF_LOOK = { brand: PLACEHOLDER, label: '#F4F4F2', cap: '#141416', env: 'dark' };
     const forced = window.matchMedia('(forced-colors: active)');
     const pc = (v) => `${Math.round(v * 1e5) / 1e3}%`;
     const later = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
@@ -307,7 +307,7 @@
         }
         function draw() {
             raf = 0;
-            const look = Object.assign({ env: 'light' }, lookOf(studio));
+            const look = Object.assign({ env: 'dark' }, lookOf(studio));
             art.style.setProperty('--k', STAGE_K[studio.type]);
             wxPack.render(art, studio.type, look);
             stage.setAttribute('aria-label', wxPack.alt(studio.type, studio.brand));
@@ -585,7 +585,7 @@
             if (applied && window.wxPack) {
                 box.hidden = false;
                 byId('own-design-text').textContent = designText(applied);
-                wxPack.render(byId('own-design-art'), applied.type, Object.assign({ env: 'light' }, lookOf(applied), { brand: brand || applied.brand }));
+                wxPack.render(byId('own-design-art'), applied.type, Object.assign({ env: 'dark' }, lookOf(applied), { brand: brand || applied.brand }));
             } else {
                 box.hidden = true;
             }
@@ -595,8 +595,8 @@
             if (mini && window.wxPack) {
                 const d = applied || studio;
                 const look = ownDesign && !applied
-                    ? { env: 'light', label: '#F4F4F2', bare: true, cap: '#141416' }
-                    : Object.assign({ env: 'light' }, lookOf(d), { brand: brand || d.brand });
+                    ? { env: 'dark', label: '#F4F4F2', bare: true, cap: '#141416' }
+                    : Object.assign({ env: 'dark' }, lookOf(d), { brand: brand || d.brand });
                 mini.innerHTML = FAMILY.map((t) => `<span class="wx-own-mini__item wx-own-mini__item--${t}">${wxPack.svg(t, look)}</span>`).join('');
                 wxPack.fit(mini);
             }
@@ -835,7 +835,7 @@
             $$('.wx-own-opt__art[data-pack]', form).forEach((el) => {
                 const t = el.getAttribute('data-pack');
                 el.style.setProperty('--k', THUMB_K[t]);
-                wxPack.render(el, t, { blank: true, env: 'light' });
+                wxPack.render(el, t, { blank: true, env: 'dark' });
             });
         }
 
