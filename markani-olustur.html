@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kendi markanı oluştur | Wellax fason üretim ve dolum</title>
+    <meta name="description" content="Araç bakım ürünlerinizi kendi markanızla üretin: Wellax aerosol üretim ve fason dolum hattı. Etiketinizi deneyin, süreci öğrenin, başvurunuzu gönderin.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/wellax.css?v=10">
+    <link rel="stylesheet" href="assets/wellax-brand.css?v=10">
+    <script>(function(h){h.classList.add('js');try{var t=+sessionStorage.getItem('wx-shift');sessionStorage.removeItem('wx-shift');if(t&&Date.now()-t<6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('wx-shifting');}catch(e){}})(document.documentElement);</script>
+</head>
+<body data-nav="overlay">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<div id="wx-nav-mount"></div>
+
+<main id="main">
+    <!-- HERO: etiketsiz ambalajlar zemine oturur, etiketleri sırayla sarılır (bir kez) -->
+    <section class="wx-phead wx-own-hero" aria-labelledby="own-title">
+        <div class="wrap wx-own-hero__grid">
+            <div class="wx-own-hero__text">
+                <ol class="wx-crumbs" aria-label="Sayfa yolu" data-intro>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li aria-current="page">Kendi markanı oluştur</li>
+                </ol>
+                <h1 class="wx-phead__title t-poster" id="own-title" data-intro><span class="wx-phead__line">Kendi markanı</span> <span class="wx-phead__line">oluştur</span></h1>
+                <p class="wx-phead__lead" data-intro>Ambalajın üzerinde sizin markanız, içinde 20 yıllık sektör tecrübesi. Aerosol üretim ve fason dolum hattımızda araç bakım ürünlerinizi kendi markanızla üretiyoruz.</p>
+                <div class="wx-btns wx-own-hero__ctas">
+                    <a class="wx-btn wx-btn--red wx-btn--lg" href="#basvuru">Başvuruya başla</a>
+                    <a class="wx-btn wx-btn--ghost-w" href="#surec">Nasıl çalışır?</a>
+                </div>
+            </div>
+            <div class="wx-own-shelf" id="own-shelf" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- ETİKET STÜDYOSU -->
+    <section class="sec wx-own-studio" aria-labelledby="studio-title">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="head__text">
+                    <h2 class="t-h2" id="studio-title">Etiket stüdyosu</h2>
+                    <p class="t-lead">Markanızın adını yazın, ambalajı ve renkleri seçin. Etiketiniz anında ambalajın üzerinde görünür.</p>
+                </div>
+            </div>
+
+            <!-- #studyo is on the tool itself: a link to it shows the whole studio, preview included -->
+            <form class="wx-own-studio__grid" id="studyo" aria-label="Etiket stüdyosu">
+                <span class="wx-own-studio__panel" aria-hidden="true"></span>
+
+                <div class="wx-own-names">
+                    <div class="wx-field">
+                        <label for="st-brand">Marka adı</label>
+                        <input id="st-brand" name="st-brand" type="text" maxlength="24" autocomplete="organization" spellcheck="false" placeholder="Markanız">
+                    </div>
+                    <div class="wx-field">
+                        <label for="st-line">Ürün adı <span class="wx-own-tag">isteğe bağlı</span></label>
+                        <input id="st-line" name="st-line" type="text" maxlength="28" placeholder="Örneğin lastik parlatıcı">
+                    </div>
+                </div>
+
+                <figure class="wx-own-stage" id="st-stage" role="img" aria-label="Etiketsiz 500 ml aerosol kutu önizlemesi">
+                    <div class="wx-own-stage__art" id="st-art"></div>
+                    <figcaption class="wx-own-stage__cap" id="st-cap">Uzun aerosol kutu, 500 ml</figcaption>
+                </figure>
+
+                <fieldset class="wx-own-pick">
+                    <legend class="wx-own-legend">Ambalaj</legend>
+                    <div class="wx-own-pick__list">
+                        <label class="wx-own-pick__item"><input type="radio" name="st-type" value="aerosol" checked><span class="wx-own-pick__art" data-type="aerosol"></span> <span class="wx-own-pick__name">Uzun aerosol kutu</span> <span class="wx-own-pick__vol">500 ml</span></label>
+                        <label class="wx-own-pick__item"><input type="radio" name="st-type" value="klima"><span class="wx-own-pick__art" data-type="klima"></span> <span class="wx-own-pick__name">Kısa aerosol kutu</span> <span class="wx-own-pick__vol">150 ml</span></label>
+                        <label class="wx-own-pick__item"><input type="radio" name="st-type" value="trigger"><span class="wx-own-pick__art" data-type="trigger"></span> <span class="wx-own-pick__name">Tetikli sprey şişe</span> <span class="wx-own-pick__vol" aria-hidden="true">&nbsp;</span></label>
+                        <label class="wx-own-pick__item"><input type="radio" name="st-type" value="jerry5"><span class="wx-own-pick__art" data-type="jerry5"></span> <span class="wx-own-pick__name">Bidon</span> <span class="wx-own-pick__vol">5 L</span></label>
+                        <label class="wx-own-pick__item"><input type="radio" name="st-type" value="jerry23"><span class="wx-own-pick__art" data-type="jerry23"></span> <span class="wx-own-pick__name">Bidon</span> <span class="wx-own-pick__vol">23 L</span></label>
+                    </div>
+                </fieldset>
+
+                <div class="wx-own-looks">
+                    <fieldset class="wx-own-sw">
+                        <legend class="wx-own-legend">Etiket rengi <span class="wx-own-legend__now" id="st-label-now" aria-hidden="true">Kırmızı</span></legend>
+                        <div class="wx-own-sw__list">
+                            <label class="wx-own-sw__item"><input type="radio" name="st-label" value="#E10600" data-name="Kırmızı" checked><span class="wx-own-sw__chip" style="--c:#E10600"></span><span class="sr-only">Kırmızı</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-label" value="#141416" data-name="Siyah"><span class="wx-own-sw__chip" style="--c:#141416"></span><span class="sr-only">Siyah</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-label" value="#F4F4F2" data-name="Beyaz"><span class="wx-own-sw__chip" style="--c:#F4F4F2"></span><span class="sr-only">Beyaz</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-label" value="#142B57" data-name="Lacivert"><span class="wx-own-sw__chip" style="--c:#142B57"></span><span class="sr-only">Lacivert</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-label" value="#0F5E63" data-name="Petrol"><span class="wx-own-sw__chip" style="--c:#0F5E63"></span><span class="sr-only">Petrol</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-label" value="#1F6B3A" data-name="Yeşil"><span class="wx-own-sw__chip" style="--c:#1F6B3A"></span><span class="sr-only">Yeşil</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-label" value="#F2C12E" data-name="Sarı"><span class="wx-own-sw__chip" style="--c:#F2C12E"></span><span class="sr-only">Sarı</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-label" value="#EE6A1F" data-name="Turuncu"><span class="wx-own-sw__chip" style="--c:#EE6A1F"></span><span class="sr-only">Turuncu</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="wx-own-sw">
+                        <legend class="wx-own-legend">Kapak rengi <span class="wx-own-legend__now" id="st-cap-now" aria-hidden="true">Siyah</span></legend>
+                        <div class="wx-own-sw__list">
+                            <label class="wx-own-sw__item"><input type="radio" name="st-capc" value="#141416" data-name="Siyah" checked><span class="wx-own-sw__chip" style="--c:#141416"></span><span class="sr-only">Siyah</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-capc" value="#E10600" data-name="Kırmızı"><span class="wx-own-sw__chip" style="--c:#E10600"></span><span class="sr-only">Kırmızı</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-capc" value="#F4F4F2" data-name="Beyaz"><span class="wx-own-sw__chip" style="--c:#F4F4F2"></span><span class="sr-only">Beyaz</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-capc" value="#C3C6CC" data-name="Gümüş"><span class="wx-own-sw__chip" style="--c:#C3C6CC"></span><span class="sr-only">Gümüş</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-capc" value="#142B57" data-name="Lacivert"><span class="wx-own-sw__chip" style="--c:#142B57"></span><span class="sr-only">Lacivert</span></label>
+                            <label class="wx-own-sw__item"><input type="radio" name="st-capc" value="#F2C12E" data-name="Sarı"><span class="wx-own-sw__chip" style="--c:#F2C12E"></span><span class="sr-only">Sarı</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="wx-own-seg" id="st-finish" aria-describedby="st-finish-note">
+                        <legend class="wx-own-legend">Kutu yüzeyi</legend>
+                        <div class="wx-own-seg__list">
+                            <label class="wx-own-seg__item"><input type="radio" name="st-finish" value="gloss" data-name="Parlak" checked><span>Parlak</span></label>
+                            <label class="wx-own-seg__item"><input type="radio" name="st-finish" value="matte" data-name="Mat"><span>Mat</span></label>
+                            <label class="wx-own-seg__item"><input type="radio" name="st-finish" value="metal" data-name="Metalik"><span>Metalik</span></label>
+                        </div>
+                        <p class="wx-own-hint" id="st-finish-note" hidden>Yüzey seçeneği aerosol kutular içindir.</p>
+                    </fieldset>
+                </div>
+
+                <div class="wx-own-studio__go">
+                    <div class="wx-btns">
+                        <button type="button" class="wx-btn wx-btn--red wx-btn--lg" id="st-apply">Bu tasarımla başvur <i data-icon="arrow-right" class="wx-ico--move"></i></button>
+                        <button type="button" class="wx-btn wx-btn--ghost" id="st-own">Kendi tasarımınla başvur</button>
+                    </div>
+                    <p class="wx-own-hint">Önizleme fikir vermek içindir. Etiket tasarımı, ambalaj ve renk seçenekleri ilk görüşmede netleşir.</p>
+                </div>
+                <p class="sr-only" id="st-live" aria-live="polite" aria-atomic="true"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FASON ÜRETİM SÜRECİ -->
+    <section class="sec wx-own-proc" id="surec" aria-labelledby="proc-title">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="head__text">
+                    <h2 class="t-h2" id="proc-title">Fason üretim nasıl işler?</h2>
+                    <p class="t-lead">İlk görüşmeden teslimata altı adım. Bir adım seçin; o aşamada neler olduğunu, sizden ve bizden beklenenleri görün.</p>
+                </div>
+            </div>
+
+            <div class="wx-own-rail" id="own-rail">
+                <div class="wx-own-rail__item">
+                    <h3 class="wx-own-rail__h"><button type="button" class="wx-own-rail__btn" id="rail-b1" aria-expanded="true" aria-controls="rail-p1"><span class="wx-own-rail__no"><span class="sr-only">Adım </span>1<span class="sr-only">:</span></span> <span class="wx-own-rail__name">Ön görüşme ve ihtiyaç analizi</span></button></h3>
+                    <div class="wx-own-rail__panel" id="rail-p1" role="region" aria-labelledby="rail-b1">
+                        <p class="wx-own-rail__desc">Hangi ürünü, hangi kanalda ve kime satmak istediğinizi konuşuruz. Ürün grubu, ambalaj, adet ve takvim bu görüşmede netleşir.</p>
+                        <dl class="wx-own-rail__duty">
+                            <div><dt>Sizden</dt><dd>Ürün fikriniz, hedef müşteriniz ve satış kanalınız.</dd></div>
+                            <div><dt>Bizden</dt><dd>Ürün grubu ve ambalaj önerisi, projenin yol haritası.</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="wx-own-rail__item">
+                    <h3 class="wx-own-rail__h"><button type="button" class="wx-own-rail__btn" id="rail-b2" aria-expanded="false" aria-controls="rail-p2"><span class="wx-own-rail__no"><span class="sr-only">Adım </span>2<span class="sr-only">:</span></span> <span class="wx-own-rail__name">Formül seçimi</span></button></h3>
+                    <div class="wx-own-rail__panel" id="rail-p2" role="region" aria-labelledby="rail-b2">
+                        <p class="wx-own-rail__desc">Katalogdaki Wellax formüllerinden biriyle başlayabilir ya da projenize özel bir formül üzerinde çalışabiliriz.</p>
+                        <dl class="wx-own-rail__duty">
+                            <div><dt>Sizden</dt><dd>Ürünün kullanım alanı ve beklentileriniz; varsa koku ve renk tercihiniz.</dd></div>
+                            <div><dt>Bizden</dt><dd>Kullanım alanına uygun formül önerisi ve teknik bilgi.</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="wx-own-rail__item">
+                    <h3 class="wx-own-rail__h"><button type="button" class="wx-own-rail__btn" id="rail-b3" aria-expanded="false" aria-controls="rail-p3"><span class="wx-own-rail__no"><span class="sr-only">Adım </span>3<span class="sr-only">:</span></span> <span class="wx-own-rail__name">Ambalaj ve etiket</span></button></h3>
+                    <div class="wx-own-rail__panel" id="rail-p3" role="region" aria-labelledby="rail-b3">
+                        <p class="wx-own-rail__desc">Ambalaj tipini seçer, etiketin içeriğini birlikte belirleriz. Hazır tasarımınızla ilerleyebilir ya da tasarım desteği isteyebilirsiniz.</p>
+                        <dl class="wx-own-rail__duty">
+                            <div><dt>Sizden</dt><dd>Logonuz ve etiket tasarımınız ya da tasarım desteği talebiniz.</dd></div>
+                            <div><dt>Bizden</dt><dd>Ambalaj seçenekleri ve etiket için gereken teknik bilgiler.</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="wx-own-rail__item">
+                    <h3 class="wx-own-rail__h"><button type="button" class="wx-own-rail__btn" id="rail-b4" aria-expanded="false" aria-controls="rail-p4"><span class="wx-own-rail__no"><span class="sr-only">Adım </span>4<span class="sr-only">:</span></span> <span class="wx-own-rail__name">Numune ve onay</span></button></h3>
+                    <div class="wx-own-rail__panel" id="rail-p4" role="region" aria-labelledby="rail-b4">
+                        <p class="wx-own-rail__desc">Üretimden önce numune üzerinden formülü ve görünümü birlikte kontrol ederiz. Üretim, onayınızla başlar.</p>
+                        <dl class="wx-own-rail__duty">
+                            <div><dt>Sizden</dt><dd>Numune hakkında geri bildiriminiz ve onayınız.</dd></div>
+                            <div><dt>Bizden</dt><dd>Geri bildiriminize göre düzenleme.</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="wx-own-rail__item">
+                    <h3 class="wx-own-rail__h"><button type="button" class="wx-own-rail__btn" id="rail-b5" aria-expanded="false" aria-controls="rail-p5"><span class="wx-own-rail__no"><span class="sr-only">Adım </span>5<span class="sr-only">:</span></span> <span class="wx-own-rail__name">Üretim ve dolum</span></button></h3>
+                    <div class="wx-own-rail__panel" id="rail-p5" role="region" aria-labelledby="rail-b5">
+                        <p class="wx-own-rail__desc">Onaylanan ürün, aerosol üretim ve fason dolum hattımızda markanızın ambalajıyla üretilir ve doldurulur.</p>
+                        <dl class="wx-own-rail__duty">
+                            <div><dt>Sizden</dt><dd>Sipariş onayı.</dd></div>
+                            <div><dt>Bizden</dt><dd>Üretim ve dolum, kendi hattımızda.</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="wx-own-rail__item">
+                    <h3 class="wx-own-rail__h"><button type="button" class="wx-own-rail__btn" id="rail-b6" aria-expanded="false" aria-controls="rail-p6"><span class="wx-own-rail__no"><span class="sr-only">Adım </span>6<span class="sr-only">:</span></span> <span class="wx-own-rail__name">Paketleme ve teslim</span></button></h3>
+                    <div class="wx-own-rail__panel" id="rail-p6" role="region" aria-labelledby="rail-b6">
+                        <p class="wx-own-rail__desc">Ürünleriniz paketlenir ve planlanan şekilde teslim edilir. Teslim şekli ve süresi proje bazında, ilk görüşmede netleşir.</p>
+                        <dl class="wx-own-rail__duty">
+                            <div><dt>Sizden</dt><dd>Teslimat adresi ve planı.</dd></div>
+                            <div><dt>Bizden</dt><dd>Paketleme ve teslimata hazırlık.</dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NELER ÜRETEBİLİRİZ? -->
+    <section class="sec sec--fog wx-own-range" aria-labelledby="range-title">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="head__text">
+                    <h2 class="t-h2" id="range-title">Neler üretebiliriz?</h2>
+                    <p class="t-lead">Katalogdaki dört ürün grubunda kendi markanızla üretim yapabilirsiniz. Aşağıdaki formüllerden biriyle başlayabilir ya da projenize özel formül isteyebilirsiniz.</p>
+                </div>
+            </div>
+            <ul class="wx-own-range__list">
+                <li class="wx-own-fam">
+                    <div class="wx-own-fam__stage" aria-hidden="true">
+                        <div class="wx-cutbox wx-own-fam__back" data-cut="2" data-cut-decorative></div>
+                        <div class="wx-cutbox wx-own-fam__front" data-cut="6" data-cut-decorative></div>
+                    </div>
+                    <div class="wx-own-fam__body">
+                        <h3>Sıvı ürünler</h3>
+                        <p>Yıkama köpükleri, şampuan, hızlı cila, jant ve iç temizlik ürünleri; 23 L, 5 L ve 1 L ambalajlarda.</p>
+                        <ul class="wx-own-fam__chips" aria-label="Sıvı ürünlerden örnek formüller">
+                            <li><a class="wx-chip" href="urun.html?id=2">Extra Pink</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=20">Ultra Shampoo</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=6">Hızlı Cila</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=21">Iron Remover</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=4">Premium Detailing</a></li>
+                        </ul>
+                        <a class="wx-arrowlink" href="urunler.html?cat=sivi"><span><span class="sr-only">Sıvı gruptaki </span><span data-wx-count="sivi">10</span> ürünü gör</span> <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                    </div>
+                </li>
+                <li class="wx-own-fam">
+                    <div class="wx-own-fam__stage" aria-hidden="true">
+                        <div class="wx-cutbox wx-own-fam__back" data-cut="15" data-cut-decorative></div>
+                        <div class="wx-cutbox wx-own-fam__front" data-cut="17" data-cut-decorative></div>
+                    </div>
+                    <div class="wx-own-fam__body">
+                        <h3>Bakım spreyleri</h3>
+                        <p>Lastik parlatıcı, torpido, susuz motor, fren balata temizleyici, yapışkan sökücü ve yağlayıcı spreyler.</p>
+                        <ul class="wx-own-fam__chips" aria-label="Bakım spreylerinden örnek formüller">
+                            <li><a class="wx-chip" href="urun.html?id=15">Tyre Shine</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=16">Radiant</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=17">Susuz Motor</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=18">Fren Balata</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=30">Force</a></li>
+                        </ul>
+                        <a class="wx-arrowlink" href="urunler.html?cat=sprey"><span><span class="sr-only">Bakım spreylerindeki </span><span data-wx-count="sprey">8</span> ürünü gör</span> <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                    </div>
+                </li>
+                <li class="wx-own-fam">
+                    <div class="wx-own-fam__stage" aria-hidden="true">
+                        <div class="wx-cutbox wx-own-fam__back" data-cut="11" data-cut-decorative></div>
+                        <div class="wx-cutbox wx-own-fam__front" data-cut="13" data-cut-decorative></div>
+                    </div>
+                    <div class="wx-own-fam__body">
+                        <h3>Klima bombaları</h3>
+                        <p>150 ml kutuda, klima ve kabin için ortam tazeleme spreyleri.</p>
+                        <ul class="wx-own-fam__chips" aria-label="Klima bombalarından örnek formüller">
+                            <li><a class="wx-chip" href="urun.html?id=11">Strong Desire</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=13">Ocean Impact</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=14">Casino Royale</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=24">Black Diamond</a></li>
+                        </ul>
+                        <a class="wx-arrowlink" href="urunler.html?cat=klima"><span><span class="sr-only">Klima bombalarındaki </span><span data-wx-count="klima">5</span> ürünü gör</span> <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                    </div>
+                </li>
+                <li class="wx-own-fam">
+                    <div class="wx-own-fam__stage" aria-hidden="true">
+                        <div class="wx-cutbox wx-own-fam__back" data-cut="28" data-cut-decorative></div>
+                        <div class="wx-cutbox wx-own-fam__front" data-cut="27" data-cut-decorative></div>
+                    </div>
+                    <div class="wx-own-fam__body">
+                        <h3>Ortam kokuları</h3>
+                        <p>Showroom, servis, ofis ve otoparklar için geniş alan ve ortam kokuları.</p>
+                        <ul class="wx-own-fam__chips" aria-label="Ortam kokularından örnek formüller">
+                            <li><a class="wx-chip" href="urun.html?id=27">Large Area</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=28">Cherry</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=25">Islambol</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=22">Exclusive</a></li>
+                        </ul>
+                        <a class="wx-arrowlink" href="urunler.html?cat=koku"><span><span class="sr-only">Ortam kokularındaki </span><span data-wx-count="koku">5</span> ürünü gör</span> <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- NEDEN WELLAX? -->
+    <section class="sec sec--ink wx-own-why" aria-labelledby="why-title">
+        <div class="wrap wx-split">
+            <figure class="wx-split__media">
+                <img src="assets/about-production.jpg" alt="Wellax aerosol üretim ve dolum hattı" width="1264" height="848" loading="lazy" decoding="async">
+                <figcaption>Aerosol üretim ve fason dolum hattı<em>%100 yerli</em></figcaption>
+            </figure>
+            <div class="wx-split__text">
+                <h2 class="t-h2" id="why-title">Neden Wellax?</h2>
+                <ul class="wx-own-why__list">
+                    <li>
+                        <h3>%100 yerli üretim</h3>
+                        <p>Markanızın ürünleri, Wellax ürünleri gibi yerli olarak üretilir.</p>
+                    </li>
+                    <li>
+                        <h3>Kendi dolum hattımız</h3>
+                        <p>Markalara ve işletmelere özel, yüksek standartlarda aerosol üretim ve fason dolum kendi hattımızda yapılır.</p>
+                    </li>
+                    <li>
+                        <h3><span data-wx-count="all">27</span> ürünlük formül deneyimi</h3>
+                        <p>Yıkama köpüklerinden klima bombalarına, katalogdaki her formül markanız için bir başlangıç noktası olabilir.</p>
+                    </li>
+                    <li>
+                        <h3>20 yıllık tecrübe, teknik destek</h3>
+                        <p>Ürün seçiminden kullanım oranlarına kadar teknik sorularınızda ekibimiz yanınızda.</p>
+                    </li>
+                </ul>
+                <a class="wx-arrowlink" href="hakkimizda.html">Wellax’ı tanıyın <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SSS -->
+    <section class="sec wx-own-faq" aria-labelledby="faq-title">
+        <div class="wrap--narrow">
+            <div class="head reveal">
+                <div class="head__text">
+                    <h2 class="t-h2" id="faq-title">Sık sorulan sorular</h2>
+                </div>
+            </div>
+            <div class="wx-faq">
+                <details>
+                    <summary>Minimum sipariş adedi nedir? <i data-icon="plus"></i></summary>
+                    <p>Minimum adet ürüne, ambalaja ve formüle göre değişir. Proje bazında, ilk görüşmede netleşir.</p>
+                </details>
+                <details>
+                    <summary>Numune alabilir miyim? <i data-icon="plus"></i></summary>
+                    <p>Süreçte üretimden önce bir numune ve onay adımı vardır. Numunenin kapsamı ve zamanı proje bazında, ilk görüşmede netleşir.</p>
+                </details>
+                <details>
+                    <summary>Etiket tasarımını kim yapıyor? <i data-icon="plus"></i></summary>
+                    <p>Hazır tasarımınız varsa onunla ilerleriz. Tasarım desteğine ihtiyacınız varsa başvuru formunda belirtin; nasıl ilerleyeceğimizi ilk görüşmede konuşuruz.</p>
+                </details>
+                <details>
+                    <summary>Formülü nasıl seçiyoruz? <i data-icon="plus"></i></summary>
+                    <p>Katalogdaki Wellax formüllerinden biriyle başlayabilir ya da projenize özel bir formül için görüşebiliriz. Hangisinin uygun olduğu ilk görüşmede netleşir.</p>
+                </details>
+                <details>
+                    <summary>Teslim süresi ne kadar? <i data-icon="plus"></i></summary>
+                    <p>Teslim süresi ürüne, ambalaja ve adede göre değişir. Proje bazında, ilk görüşmede netleşir.</p>
+                </details>
+                <details>
+                    <summary>Süreç nasıl başlıyor? <i data-icon="plus"></i></summary>
+                    <p>Bu sayfadaki başvuru formunu doldurun ya da 0532 453 60 23 numarasından bizi arayın. Başvurunuzu inceleyip ön görüşme için sizinle iletişime geçeriz.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAŞVURU -->
+    <section class="sec sec--fog wx-own-apply" id="basvuru" aria-labelledby="apply-title">
+        <div class="wrap wx-own-apply__grid">
+            <div class="wx-own-apply__side">
+                <h2 class="t-h2" id="apply-title">Başvuru</h2>
+                <p class="t-lead">Beş kısa adım. Yanıtlarınız bu tarayıcıda taslak olarak saklanır; sayfadan ayrılsanız da kaldığınız yerden devam edersiniz.</p>
+                <div class="wx-own-mini" id="own-mini" aria-hidden="true"></div>
+            </div>
+
+            <div class="wx-form__card wx-own-card" id="own-card">
+                <form class="wx-own-form" id="own-form" novalidate aria-label="Kendi markanı oluştur başvurusu">
+                    <div class="wx-own-form__top">
+                        <p class="wx-own-form__count"><span id="own-count">Adım 1/5</span> <span class="wx-own-form__countname" id="own-count-name">Ürün</span></p>
+                        <ol class="wx-own-steps" id="own-steps" aria-label="Başvuru adımları">
+                            <li class="is-current" aria-current="step"><span class="wx-own-steps__name">Ürün</span></li>
+                            <li><span class="wx-own-steps__name">Ambalaj ve adet</span></li>
+                            <li><span class="wx-own-steps__name">Marka</span></li>
+                            <li><span class="wx-own-steps__name">İletişim</span></li>
+                            <li><span class="wx-own-steps__name">Özet</span></li>
+                        </ol>
+                    </div>
+
+                    <div class="wx-own-draft" id="own-draft" hidden>
+                        <p>Kaldığınız yerden devam ediyorsunuz.</p>
+                        <button type="button" class="wx-own-textbtn" id="own-draft-clear">Taslağı sil, baştan başla</button>
+                    </div>
+
+                    <!-- 1. Ürün -->
+                    <section class="wx-own-step" data-step="1" aria-labelledby="s1-h">
+                        <h3 class="wx-own-step__h" id="s1-h" tabindex="-1">Hangi ürünleri üretelim?</h3>
+                        <fieldset class="wx-own-group" id="g-urun" aria-labelledby="s1-h" aria-describedby="s1-hint g-urun-err">
+                            <p class="wx-own-hint" id="s1-hint">Birden fazla seçebilirsiniz.</p>
+                            <div class="wx-own-opts">
+                                <label class="wx-own-opt"><input type="checkbox" name="urun" value="sprey"><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Aerosol bakım spreyi</span> <span class="wx-own-opt__d">Lastik parlatıcı, torpido, susuz motor, fren balata temizleyici</span></label>
+                                <label class="wx-own-opt"><input type="checkbox" name="urun" value="klima"><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Klima bombası</span> <span class="wx-own-opt__d">150 ml kutuda klima ve kabin tazeleyici</span></label>
+                                <label class="wx-own-opt"><input type="checkbox" name="urun" value="koku"><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Ortam kokusu</span> <span class="wx-own-opt__d">Showroom, servis ve ofis için geniş alan kokuları</span></label>
+                                <label class="wx-own-opt"><input type="checkbox" name="urun" value="sivi"><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Sıvı bakım ürünü</span> <span class="wx-own-opt__d">Yıkama köpüğü, şampuan, cila; 23 L, 5 L ve 1 L</span></label>
+                                <label class="wx-own-opt wx-own-opt--wide"><input type="checkbox" name="urun" value="emin-degil" data-exclusive><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Emin değilim</span> <span class="wx-own-opt__d">Ürün grubuna ilk görüşmede birlikte karar verelim</span></label>
+                            </div>
+                            <p class="wx-own-err" id="g-urun-err" hidden></p>
+                        </fieldset>
+                    </section>
+
+                    <!-- 2. Ambalaj ve adet -->
+                    <section class="wx-own-step" data-step="2" aria-labelledby="s2-h">
+                        <h3 class="wx-own-step__h" id="s2-h" tabindex="-1">Ambalaj ve adet</h3>
+                        <fieldset class="wx-own-group" id="g-ambalaj" aria-describedby="g-ambalaj-err">
+                            <legend class="wx-own-legend">Öncelikli ambalajınız</legend>
+                            <div class="wx-own-opts wx-own-opts--pack">
+                                <label class="wx-own-opt wx-own-opt--pack"><input type="radio" name="ambalaj" value="uzun" required><span class="wx-own-opt__box" aria-hidden="true"></span><span class="wx-own-opt__art" data-pack="aerosol"></span> <span class="wx-own-opt__t">Uzun aerosol kutu</span></label>
+                                <label class="wx-own-opt wx-own-opt--pack"><input type="radio" name="ambalaj" value="kisa" required><span class="wx-own-opt__box" aria-hidden="true"></span><span class="wx-own-opt__art" data-pack="klima"></span> <span class="wx-own-opt__t">Kısa aerosol kutu</span></label>
+                                <label class="wx-own-opt wx-own-opt--pack"><input type="radio" name="ambalaj" value="tetikli" required><span class="wx-own-opt__box" aria-hidden="true"></span><span class="wx-own-opt__art" data-pack="trigger"></span> <span class="wx-own-opt__t">Tetikli sprey şişe</span></label>
+                                <label class="wx-own-opt wx-own-opt--pack"><input type="radio" name="ambalaj" value="bidon" required><span class="wx-own-opt__box" aria-hidden="true"></span><span class="wx-own-opt__art" data-pack="jerry5"></span> <span class="wx-own-opt__t">Bidon</span></label>
+                                <label class="wx-own-opt wx-own-opt--pack"><input type="radio" name="ambalaj" value="karar-yok" required><span class="wx-own-opt__box" aria-hidden="true"></span><span class="wx-own-opt__art wx-own-opt__art--none"></span> <span class="wx-own-opt__t">Henüz karar vermedim</span></label>
+                            </div>
+                            <p class="wx-own-err" id="g-ambalaj-err" hidden></p>
+                        </fieldset>
+                        <fieldset class="wx-own-group" id="g-adet" aria-describedby="g-adet-hint g-adet-err">
+                            <legend class="wx-own-legend">Başlangıç adedi</legend>
+                            <p class="wx-own-hint" id="g-adet-hint">Kesin bir sayı gerekmez; adetler proje bazında, ilk görüşmede netleşir.</p>
+                            <div class="wx-own-opts">
+                                <label class="wx-own-opt wx-own-opt--radio"><input type="radio" name="adet" value="deneme" required><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Deneme üretimi</span> <span class="wx-own-opt__d">Pazarı denemek için ilk parti</span></label>
+                                <label class="wx-own-opt wx-own-opt--radio"><input type="radio" name="adet" value="kucuk-parti" required><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Küçük parti</span> <span class="wx-own-opt__d">Sınırlı bir ilk sipariş</span></label>
+                                <label class="wx-own-opt wx-own-opt--radio"><input type="radio" name="adet" value="duzenli" required><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Düzenli üretim</span> <span class="wx-own-opt__d">Sürekli tedarik planı</span></label>
+                                <label class="wx-own-opt wx-own-opt--radio"><input type="radio" name="adet" value="bilmiyorum" required><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Bilmiyorum</span> <span class="wx-own-opt__d">İlk görüşmede birlikte belirleyelim</span></label>
+                            </div>
+                            <p class="wx-own-err" id="g-adet-err" hidden></p>
+                        </fieldset>
+                        <fieldset class="wx-own-group" id="g-tasarim" aria-describedby="g-tasarim-err">
+                            <legend class="wx-own-legend">Etiket tasarımı</legend>
+                            <div class="wx-own-opts">
+                                <label class="wx-own-opt wx-own-opt--radio"><input type="radio" name="tasarim" value="hazir" required><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Hazır tasarımım var</span></label>
+                                <label class="wx-own-opt wx-own-opt--radio"><input type="radio" name="tasarim" value="destek" required><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Tasarım desteği istiyorum</span></label>
+                            </div>
+                            <p class="wx-own-err" id="g-tasarim-err" hidden></p>
+                        </fieldset>
+                    </section>
+
+                    <!-- 3. Marka -->
+                    <section class="wx-own-step" data-step="3" aria-labelledby="s3-h">
+                        <h3 class="wx-own-step__h" id="s3-h" tabindex="-1">Markanız</h3>
+                        <div class="wx-own-design" id="own-design" hidden>
+                            <span class="wx-own-design__art" id="own-design-art" aria-hidden="true"></span>
+                            <p><strong>Etiket stüdyosundaki tasarımınız eklendi.</strong> <span id="own-design-text"></span></p>
+                            <button type="button" class="wx-own-textbtn" id="own-design-remove">Tasarımı çıkar</button>
+                        </div>
+                        <div class="wx-field">
+                            <label for="f-marka">Marka adı <span class="wx-own-tag">isteğe bağlı</span></label>
+                            <input id="f-marka" name="marka" type="text" maxlength="40" autocomplete="organization" spellcheck="false" aria-describedby="f-marka-hint">
+                            <p class="wx-own-hint" id="f-marka-hint">Henüz karar vermediyseniz boş bırakabilirsiniz.</p>
+                        </div>
+                        <fieldset class="wx-own-group" id="g-durum" aria-describedby="g-durum-err">
+                            <legend class="wx-own-legend">Marka durumu</legend>
+                            <div class="wx-own-opts">
+                                <label class="wx-own-opt wx-own-opt--radio"><input type="radio" name="durum" value="yeni" required><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Yeni bir marka kuruyorum</span></label>
+                                <label class="wx-own-opt wx-own-opt--radio"><input type="radio" name="durum" value="mevcut" required><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Mevcut markam var</span></label>
+                            </div>
+                            <p class="wx-own-err" id="g-durum-err" hidden></p>
+                        </fieldset>
+                        <fieldset class="wx-own-group" id="g-kanal">
+                            <legend class="wx-own-legend">Satış kanallarınız <span class="wx-own-tag">isteğe bağlı</span></legend>
+                            <div class="wx-own-opts">
+                                <label class="wx-own-opt"><input type="checkbox" name="kanal" value="isletme"><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Kendi işletmem</span> <span class="wx-own-opt__d">Oto yıkama, detay merkezi ya da servis</span></label>
+                                <label class="wx-own-opt"><input type="checkbox" name="kanal" value="bayi"><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Bayi ve toptan satış</span></label>
+                                <label class="wx-own-opt"><input type="checkbox" name="kanal" value="online"><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Online satış</span></label>
+                                <label class="wx-own-opt"><input type="checkbox" name="kanal" value="magaza"><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Mağaza ve market</span></label>
+                                <label class="wx-own-opt"><input type="checkbox" name="kanal" value="diger"><span class="wx-own-opt__box" aria-hidden="true"></span> <span class="wx-own-opt__t">Diğer</span></label>
+                            </div>
+                        </fieldset>
+                        <div class="wx-field">
+                            <label for="f-zaman">Ne zaman başlamak istersiniz? <span class="wx-own-tag">isteğe bağlı</span></label>
+                            <select id="f-zaman" name="zaman">
+                                <option value="">Seçin</option>
+                                <option value="hemen">En kısa sürede</option>
+                                <option value="1-3-ay">1–3 ay içinde</option>
+                                <option value="3-6-ay">3–6 ay içinde</option>
+                                <option value="6-ay-sonra">6 aydan sonra</option>
+                                <option value="belli-degil">Henüz belli değil</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <!-- 4. İletişim -->
+                    <section class="wx-own-step" data-step="4" aria-labelledby="s4-h">
+                        <h3 class="wx-own-step__h" id="s4-h" tabindex="-1">İletişim bilgileriniz</h3>
+                        <p class="wx-own-hint"><span aria-hidden="true">*</span> ile işaretli alanlar zorunludur.</p>
+                        <div class="wx-form__row">
+                            <div class="wx-field">
+                                <label for="f-ad">Ad soyad <span class="wx-own-req" aria-hidden="true">*</span></label>
+                                <input id="f-ad" name="ad" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-ad-err">
+                                <p class="wx-own-err" id="f-ad-err" hidden></p>
+                            </div>
+                            <div class="wx-field">
+                                <label for="f-firma">Firma <span class="wx-own-tag">isteğe bağlı</span></label>
+                                <input id="f-firma" name="firma" type="text" autocomplete="organization" maxlength="80">
+                            </div>
+                        </div>
+                        <div class="wx-form__row">
+                            <div class="wx-field">
+                                <label for="f-tel">Telefon <span class="wx-own-req" aria-hidden="true">*</span></label>
+                                <input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="f-tel-hint f-tel-err">
+                                <p class="wx-own-hint" id="f-tel-hint">Örneğin 0532 123 45 67</p>
+                                <p class="wx-own-err" id="f-tel-err" hidden></p>
+                            </div>
+                            <div class="wx-field">
+                                <label for="f-eposta">E-posta <span class="wx-own-tag">isteğe bağlı</span></label>
+                                <input id="f-eposta" name="eposta" type="email" autocomplete="email" maxlength="120" aria-describedby="f-eposta-err">
+                                <p class="wx-own-err" id="f-eposta-err" hidden></p>
+                            </div>
+                        </div>
+                        <div class="wx-field">
+                            <label for="f-sehir">Şehir <span class="wx-own-tag">isteğe bağlı</span></label>
+                            <input id="f-sehir" name="sehir" type="text" autocomplete="address-level1" maxlength="60">
+                        </div>
+                        <div class="wx-field">
+                            <label for="f-not">Eklemek istedikleriniz <span class="wx-own-tag">isteğe bağlı</span></label>
+                            <textarea id="f-not" name="not" rows="4" maxlength="800"></textarea>
+                        </div>
+                        <div class="wx-own-consent">
+                            <label class="wx-own-check"><input type="checkbox" name="kvkk" id="f-kvkk" required aria-describedby="f-kvkk-err"><span class="wx-own-opt__box" aria-hidden="true"></span><span>Kişisel verilerimin bu başvuru için kullanılmasını kabul ediyorum. <span class="wx-own-check__note">Bilgileriniz yalnızca başvurunuzu değerlendirmek ve sizinle iletişime geçmek için kullanılır.</span></span></label>
+                            <p class="wx-own-err" id="f-kvkk-err" hidden></p>
+                        </div>
+                    </section>
+
+                    <!-- 5. Özet -->
+                    <section class="wx-own-step" data-step="5" aria-labelledby="s5-h">
+                        <h3 class="wx-own-step__h" id="s5-h" tabindex="-1">Başvurunuzu kontrol edin</h3>
+                        <div class="wx-own-sum" id="own-sum"></div>
+                    </section>
+
+                    <div class="wx-own-form__nav">
+                        <div class="wx-btns">
+                            <button type="button" class="wx-btn wx-btn--ghost" id="own-back" hidden><i data-icon="arrow-left"></i> Geri</button>
+                            <button type="submit" class="wx-btn wx-btn--red wx-btn--lg" id="own-next">Devam et</button>
+                        </div>
+                    </div>
+                    <p class="sr-only" id="own-live" aria-live="polite" aria-atomic="true"></p>
+                </form>
+
+                <div class="wx-own-done" id="own-done" hidden>
+                    <h3 class="wx-own-step__h" id="own-done-h" tabindex="-1">Teşekkürler, başvurunuz alındı.</h3>
+                    <p>Ekibimiz başvurunuzu inceleyip ön görüşme için sizinle iletişime geçecek. Dilerseniz başvurunuzu WhatsApp’tan da iletebilirsiniz.</p>
+                    <div class="wx-own-sum" id="own-done-sum"></div>
+                    <div class="wx-btns">
+                        <a class="wx-btn wx-btn--green" id="own-wa" href="https://wa.me/905324536023" target="_blank" rel="noopener noreferrer"><i data-icon="whatsapp"></i> WhatsApp’tan da gönder<span class="sr-only"> (yeni sekmede açılır)</span></a>
+                        <button type="button" class="wx-btn wx-btn--ghost" id="own-new">Yeni başvuru</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wx-own-talk">
+                <h3>Konuşarak başlamak isterseniz</h3>
+                <a class="wx-own-talk__phone" href="tel:+905324536023"><i data-icon="phone"></i><span>0532 453 60 23</span></a>
+                <p>Pazartesi – Cuma 09:00–18:00, Cumartesi ve Pazar kapalı</p>
+                <div class="wx-btns">
+                    <a class="wx-btn wx-btn--green" href="https://wa.me/905324536023?text=Merhaba%20Wellax%2C%20kendi%20markam%C4%B1%20olu%C5%9Fturmak%20istiyorum." target="_blank" rel="noopener noreferrer"><i data-icon="whatsapp"></i> WhatsApp’tan yazın<span class="sr-only"> (yeni sekmede açılır)</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="wx-footer-mount"></div>
+<script src="assets/wellax.js?v=10"></script>
+<script src="assets/wellax-motion.js?v=10"></script>
+<script src="assets/wellax-pack.js?v=10"></script>
+<script src="assets/wellax-brand.js?v=10"></script>
+<script>initWellaxShell('markani'); loadWellaxMotion();</script>
+</body>
+</html>
