@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- GitHub Pages bu sayfayı her eksik adreste (ör. /eski/sayfa) gösterir: tüm göreli
+         bağlantılar ve menünün ürettiği yollar sitenin köküne göre çözülsün -->
+    <base href="/">
+    <title>Sayfa bulunamadı (404) | Wellax</title>
+    <meta name="description" content="Aradığınız sayfa bulunamadı. Wellax profesyonel araç bakım ürünleri için anasayfaya, ürün kataloğuna ya da iletişim sayfasına göz atın.">
+    <meta name="theme-color" content="#000000">
+    <!-- SEO:START (bu blok _seo/build.py ile üretilir; elle değiştirmeyin, betiği yeniden çalıştırın) -->
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- SEO:END -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/wellax.css?v=10">
+    <style>
+        .wx-404 { min-height: min(100svh, 1000px); display: flex; flex-direction: column; justify-content: flex-end; }
+        .wx-404__code {
+            display: block;
+            font-size: clamp(110px, 15vw, 220px);
+            line-height: .78;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, .26);
+            margin: 0 0 clamp(14px, 1.6vw, 22px) -.04em;
+            user-select: none;
+        }
+        .wx-404__code b { color: var(--red); -webkit-text-stroke: 0; font-weight: inherit; }
+        /* geniş ekranda başlık tek satır: butonlar ilk ekranda kalsın */
+        .wx-404 .wx-phead__title { --fit: 9.6; }
+        @media (min-width: 760px) { .wx-404 .wx-phead__title { --fit: 16; } }
+        .wx-404__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 3.4vw, 44px); }
+        .wx-404__cats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 4px; margin-top: clamp(30px, 3.6vw, 48px); }
+        .wx-404__cats .t-label { color: var(--steel); margin-right: 10px; }
+        .wx-404__cats a.wx-chip { transition: color .2s; }
+        .wx-404__cats a.wx-chip:hover { color: #fff; }
+        .wx-404__cats a.wx-chip:hover::before { background: var(--red); }
+    </style>
+    <script>(function(h){h.classList.add('js');try{var t=+sessionStorage.getItem('wx-shift');sessionStorage.removeItem('wx-shift');if(t&&Date.now()-t<6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('wx-shifting');}catch(e){}})(document.documentElement);</script>
+</head>
+<body data-nav="overlay">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<div id="wx-nav-mount"></div>
+
+<main id="main">
+    <section class="wx-phead wx-404 on-ink" aria-labelledby="nf-title">
+        <div class="wrap">
+            <ol class="wx-crumbs" aria-label="Sayfa yolu" data-intro>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li aria-current="page">Sayfa bulunamadı</li>
+            </ol>
+            <p class="wx-404__code t-poster" aria-hidden="true" data-fit="off" data-intro>4<b>0</b>4</p>
+            <h1 class="wx-phead__title t-poster" id="nf-title" data-intro>Sayfa bulunamadı</h1>
+            <p class="wx-phead__lead" data-intro>Aradığınız sayfa taşınmış, adı değişmiş ya da hiç var olmamış olabilir. Aşağıdaki bağlantılarla devam edebilir ya da bize doğrudan ulaşabilirsiniz.</p>
+            <div class="wx-404__actions" data-intro>
+                <a class="wx-btn wx-btn--red wx-btn--lg" href="index.html">Anasayfaya dön</a>
+                <a class="wx-btn wx-btn--ghost-w wx-btn--lg" href="urunler.html">Tüm ürünler</a>
+                <a class="wx-btn wx-btn--ghost-w wx-btn--lg" href="iletisim.html">İletişim</a>
+            </div>
+            <nav class="wx-404__cats" aria-label="Ürün grupları" data-intro>
+                <span class="t-label">Ürün grupları</span>
+                <a class="wx-chip" href="urunler.html?cat=sivi">Sıvı grubu</a>
+                <a class="wx-chip" href="urunler.html?cat=sprey">Bakım spreyleri</a>
+                <a class="wx-chip" href="urunler.html?cat=klima">Klima bombaları</a>
+                <a class="wx-chip" href="urunler.html?cat=koku">Ortam kokuları</a>
+                <a class="wx-chip" href="destek.html">Destek ve teknik bilgi</a>
+                <a class="wx-chip" href="markani-olustur.html">Kendi markanı oluştur</a>
+            </nav>
+        </div>
+    </section>
+</main>
+
+<div id="wx-footer-mount"></div>
+<script>
+    // <base href="/"> yüzünden "#main" anasayfaya gitmesin: atlama bağlantısı bu adreste kalsın
+    document.querySelector('.skip-link').setAttribute('href', location.pathname + location.search + '#main');
+</script>
+<script src="assets/wellax.js?v=10"></script>
+<script src="assets/wellax-motion.js?v=10"></script>
+<script>initWellaxShell(''); loadWellaxMotion();</script>
+</body>
+</html>
