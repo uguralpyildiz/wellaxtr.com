@@ -428,6 +428,8 @@
         });
         // home page shelves: one row each; the cards off to the side rise with the visible ones
         $$('.wx-shelf__rail').forEach((rail) => rise($$('.wx-card', rail), 'top 92%', 0.06));
+        // home page gallery: the cards of the row rise one after another
+        $$('[data-gal-grid]').forEach((grid) => rise(Array.from(grid.children), 'top 92%', 0.08));
         // filters, search, "show all" and the shelf tabs swap the cards: bring the new ones in quickly
         document.addEventListener('wx:render', (e) => {
             if (!live()) return;

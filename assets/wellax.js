@@ -1692,177 +1692,125 @@ function calloutHTML(side, y, label, value) {
 }
 
 /* ---------------------------------------------------------------------
-   Uygulama galerisi (anasayfa). Kartlar yatay kayar, etkin kart ortada durur (CSS scroll-snap).
-   Etkin kartın videosu bölüm ekrandayken sessiz ve döngüde oynar, diğerleri durur. Her karta
-   --d yazılır (0 ortada, 1 bir kart ötede): CSS kartı buna göre küçültür, karartır, renksizleştirir.
-   Hareketi azalt ya da veri tasarrufu açıksa videolar kendiliğinden başlamaz (oynat düğmesi kalır).
-   Fareyle sürüklenir; oklar, noktalar ve klavye (← → Home End) de kartı ortaya getirir.
+   Uygulama galerisi (anasayfa, heronun hemen altı). Kartlar yan yana durur, kaydırma yok.
+   Fareyle bir kartın üzerine gelince videosu sessiz ve döngüde oynar, çıkınca durur. Dokunmatik
+   ekranda karta dokunmak, klavyede oynat düğmesi oynatır ve durdurur. Aynı anda tek video oynar;
+   bölüm ekrandan çıkınca ya da sekme gizlenince hepsi durur. Hareketi azalt ya da veri tasarrufu
+   açıksa üzerine gelmek oynatmaz (oynat düğmesi kalır). Ses ve tam ekran düğmeleri karttadır.
    --------------------------------------------------------------------- */
 function initGallery() {
-    const track = document.querySelector('[data-gal-track]');
-    if (!track || track.dataset.ready) return;
-    track.dataset.ready = '1';
-    const section = track.closest('section') || document.body;
-    const slides = Array.from(track.children);
-    if (!slides.length) return;
-    const cards = slides.map((li) => li.querySelector('.wx-gal__card'));
-    const videos = slides.map((li) => li.querySelector('video'));
-    const prev = section.querySelector('[data-gal-prev]');
-    const next = section.querySelector('[data-gal-next]');
-    const arrows = section.querySelector('[data-gal-arrows]');
-    const dotsBox = section.querySelector('[data-gal-dots]');
+    const grid = document.querySelector('[data-gal-grid]');
+    if (!grid || grid.dataset.ready) return;
+    grid.dataset.ready = '1';
+    const items = Array.from(grid.children);
+    const cards = items.map((li) => li.querySelector('.wx-gal__card'));
+    const videos = cards.map((card) => (card ? card.querySelector('video') : null));
+    if (!cards.length || cards.includes(null)) return;
+    // how many cards wide the row is (a wide card counts two): CSS sizes the cards from it
+    grid.style.setProperty('--gal-row', String(items.reduce((n, li) => n + (li.classList.contains('wx-gal__item--wide') ? 2 : 1), 0)));
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const saveData = !!(navigator.connection && navigator.connection.saveData);
-    const autoplay = () => !still.matches && !saveData;
-    let active = -1;
-    let inView = false;
+    const hoverPlay = () => !still.matches && !saveData;
+    const isFull = (v) => v === (document.fullscreenElement || document.webkitFullscreenElement) || !!v.webkitDisplayingFullscreen;
     let soundOn = false;
-    let measureRaf = 0;
     let tickRaf = 0;
-    let startTimer = 0;
-    let geom = null;
+    let hoverTimer = 0;
 
     // video controls; the browser's own controls stay only without this script
-    slides.forEach((li, i) => {
+    cards.forEach((card, i) => {
         const v = videos[i];
-        if (!v) { li.style.setProperty('--p', '1'); return; }
+        if (!v) return;
+        const title = ((card.querySelector('.wx-gal__title') || {}).textContent || '').trim();
         v.removeAttribute('controls');
         v.defaultMuted = true;
         v.muted = true;
         v.setAttribute('tabindex', '-1');
-        cards[i].insertAdjacentHTML('beforeend',
+        card.insertAdjacentHTML('beforeend',
             '<span class="wx-gal__bar" aria-hidden="true"><i></i></span>'
             + '<div class="wx-gal__tools">'
             + `<button type="button" class="wx-gal__tool" data-gal-sound aria-pressed="false" aria-label="Sesi aç">${icon('volume-off')}</button>`
-            + `<button type="button" class="wx-gal__tool" data-gal-full aria-label="Tam ekran izle">${icon('expand')}</button>`
+            + `<button type="button" class="wx-gal__tool" data-gal-full aria-label="Tam ekran izle: ${escapeHTML(title)}">${icon('expand')}</button>`
             + '</div>'
-            + `<button type="button" class="wx-gal__play" data-gal-play aria-label="Videoyu oynat">${icon('play')}</button>`);
-        const playBtn = cards[i].querySelector('[data-gal-play]');
-        const mark = (playing) => {
-            cards[i].classList.toggle('is-playing', playing);
-            playBtn.innerHTML = icon(playing ? 'pause' : 'play');
-            playBtn.setAttribute('aria-label', playing ? 'Videoyu durdur' : 'Videoyu oynat');
+            + `<button type="button" class="wx-gal__play" data-gal-play aria-label="Videoyu oynat: ${escapeHTML(title)}">${icon('play')}</button>`);
+        const playBtn = card.querySelector('[data-gal-play]');
+        const mark = () => {
+            const on = !v.paused;
+            playBtn.innerHTML = icon(on ? 'pause' : 'play');
+            playBtn.setAttribute('aria-label', `${on ? 'Videoyu durdur' : 'Videoyu oynat'}: ${title}`);
         };
-        v.addEventListener('play', () => { mark(true); if (i === active) startTick(); });
-        v.addEventListener('pause', () => mark(false));
+        // starting or buffering: the plate stays and breathes; playing: it steps aside
+        v.addEventListener('play', () => { card.classList.add('is-loading'); mark(); });
+        v.addEventListener('waiting', () => { if (!v.paused) card.classList.replace('is-playing', 'is-loading'); });
+        v.addEventListener('playing', () => { card.classList.remove('is-loading'); card.classList.add('is-playing'); startTick(); });
+        v.addEventListener('pause', () => { card.classList.remove('is-loading', 'is-playing'); mark(); progress(i); });
         // the native controls of the full-screen player can change the sound: follow them
-        v.addEventListener('volumechange', () => { if (i === active && v.muted === soundOn) syncSound(!v.muted); });
+        v.addEventListener('volumechange', () => { if (v.muted === soundOn) syncSound(!v.muted); });
+
+        // hover: plays once the pointer rests on the card for a moment, stops when it leaves
+        const rest = () => {
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(() => {
+                hoverTimer = 0;
+                if (v.paused && !v.dataset.state && !document.hidden && card.matches(':hover')) play(i, 'hover');
+            }, 120);
+        };
+        card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && hoverPlay()) rest(); });
+        // still on the card after the tab, the section or the full screen player paused it
+        card.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'mouse' && hoverPlay() && !hoverTimer && v.paused && !v.dataset.state) rest();
+        }, { passive: true });
+        card.addEventListener('pointerleave', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            clearTimeout(hoverTimer);
+            hoverTimer = 0;
+            if (!hoverPlay() || isFull(v)) return;
+            v.dataset.state = '';
+            if (!v.paused) v.pause();
+        });
     });
 
-    if (dotsBox) {
-        dotsBox.innerHTML = slides.map((li, i) => {
-            const title = (li.querySelector('.wx-gal__title') || {}).textContent || '';
-            return `<button type="button" class="wx-gal__dot" aria-label="${i + 1}. içerik: ${escapeHTML(title.trim())}"><i></i></button>`;
-        }).join('');
-    }
-    const dots = dotsBox ? Array.from(dotsBox.children) : [];
-    dots.forEach((dot, i) => {
-        if (!videos[i]) dot.style.setProperty('--p', '1');
-        dot.addEventListener('click', () => goTo(i));
-    });
-    if (arrows) arrows.hidden = false;
-    if (prev) prev.addEventListener('click', () => goTo(active - 1));
-    if (next) next.addEventListener('click', () => goTo(active + 1));
-
-    function readGeom() {
-        const widths = slides.map((li) => li.offsetWidth);
-        geom = { gap: parseFloat(getComputedStyle(track).columnGap) || 0, min: Math.min(...widths) };
-    }
-
-    // distance of every card from the centre line → --d, and the nearest card becomes active
-    function measure() {
-        measureRaf = 0;
-        if (!geom) readGeom();
-        const r = track.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        let best = 0;
-        let bestDist = Infinity;
-        slides.forEach((li, i) => {
-            const b = li.getBoundingClientRect();
-            const dist = Math.abs(b.left + b.width / 2 - cx);
-            const d = Math.min(1, dist / (b.width / 2 + geom.gap + geom.min / 2));
-            li.style.setProperty('--d', d < 0.005 ? '0' : d.toFixed(3));
-            if (dist < bestDist) { bestDist = dist; best = i; }
-        });
-        setActive(best);
-    }
-    const queueMeasure = () => { if (!measureRaf) measureRaf = requestAnimationFrame(measure); };
-
-    function setActive(i) {
-        if (i === active) return;
-        const old = active;
-        active = i;
-        slides.forEach((li, k) => li.classList.toggle('is-active', k === i));
-        dots.forEach((dot, k) => {
-            dot.classList.toggle('is-active', k === i);
-            if (k === i) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
-        });
-        if (prev) prev.disabled = i === 0;
-        if (next) next.disabled = i === slides.length - 1;
-        // the card that left stops at once and autoplays again when it comes back; the new one
-        // starts once the scroll settles (a fling passes several cards)
-        const left = videos[old];
-        if (left) { left.dataset.state = ''; if (!left.paused) left.pause(); }
-        clearTimeout(startTimer);
-        startTimer = setTimeout(syncPlayback, old < 0 ? 0 : 160);
-    }
-
-    function goTo(i, smooth = true) {
-        i = Math.max(0, Math.min(slides.length - 1, i));
-        const r = track.getBoundingClientRect();
-        const b = slides[i].getBoundingClientRect();
-        const delta = b.left + b.width / 2 - (r.left + r.width / 2);
-        if (Math.abs(delta) < 1) { queueMeasure(); return; }
-        track.scrollTo({ left: track.scrollLeft + delta, behavior: smooth && !still.matches ? 'smooth' : 'auto' });
-    }
-
-    // playback: state '' follows autoplay, 'play' was started by hand, 'hold' was paused by hand
-    function play(i, byHand) {
+    // state: '' follows the pointer, 'play' was started by hand, 'hold' was paused by hand
+    function play(i, by) {
         const v = videos[i];
         if (!v) return;
-        if (byHand) v.dataset.state = 'play';
+        videos.forEach((o) => { if (o && o !== v && !o.paused) { o.dataset.state = ''; o.pause(); } });
+        v.dataset.state = by === 'hand' ? 'play' : '';
         v.muted = !soundOn;
         const run = v.play();
         if (run && run.catch) {
-            run.catch(() => {
+            run.catch((err) => {
                 // sound refused before any gesture: retry silently; refused again (power saving): the play plate stays
-                if (!v.muted) { syncSound(false); v.muted = true; v.play().catch(() => {}); }
+                if (err && err.name === 'NotAllowedError' && !v.muted) { syncSound(false); v.play().catch(() => {}); }
             });
         }
     }
 
-    function syncPlayback() {
-        videos.forEach((v, i) => {
-            if (!v) return;
-            const state = v.dataset.state || '';
-            const want = i === active && inView && !document.hidden && (state === 'play' || (state === '' && autoplay()));
-            if (want) { if (v.paused) play(i); } else if (!v.paused) v.pause();
-        });
+    function stopAll() {
+        clearTimeout(hoverTimer);
+        hoverTimer = 0;
+        videos.forEach((v) => { if (v && !isFull(v)) { v.dataset.state = ''; if (!v.paused) v.pause(); } });
     }
 
     function syncSound(on) {
         soundOn = on;
-        section.querySelectorAll('[data-gal-sound]').forEach((btn) => {
+        videos.forEach((v) => { if (v) v.muted = !on; });
+        grid.querySelectorAll('[data-gal-sound]').forEach((btn) => {
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
             btn.setAttribute('aria-label', on ? 'Sesi kapat' : 'Sesi aç');
             btn.innerHTML = icon(on ? 'volume' : 'volume-off');
         });
     }
 
-    function toggleSound() {
+    function toggleSound(i) {
         syncSound(!soundOn);
-        const v = videos[active];
-        if (!v) return;
-        v.muted = !soundOn;
-        if (soundOn && v.paused) play(active, true);
+        if (soundOn && videos[i].paused) play(i, 'hand');
     }
 
     function fullScreen(i) {
         const v = videos[i];
-        if (!v) return;
         // watching full screen is a choice to listen too
         syncSound(true);
-        play(i, true);
+        play(i, 'hand');
         if (v.requestFullscreen) {
             v.requestFullscreen().catch(() => {});
         } else if (v.webkitRequestFullscreen) {
@@ -1880,101 +1828,48 @@ function initGallery() {
     videos.forEach((v) => {
         if (!v) return;
         v.addEventListener('webkitbeginfullscreen', () => { v.controls = true; });
-        v.addEventListener('webkitendfullscreen', () => { v.controls = false; syncPlayback(); });
+        v.addEventListener('webkitendfullscreen', () => { v.controls = false; });
     });
 
-    // progress of the active video: the bar in the card and its pill
+    // progress bars of the playing video
+    function progress(i) {
+        const v = videos[i];
+        if (v && v.duration) cards[i].style.setProperty('--p', (v.currentTime / v.duration).toFixed(4));
+    }
     function tick() {
         tickRaf = 0;
-        const v = videos[active];
-        if (!v) return;
-        const p = v.duration ? (v.currentTime / v.duration).toFixed(4) : '0';
-        slides[active].style.setProperty('--p', p);
-        if (dots[active]) dots[active].style.setProperty('--p', p);
-        if (!v.paused) tickRaf = requestAnimationFrame(tick);
+        let running = false;
+        videos.forEach((v, i) => { if (v && !v.paused) { running = true; progress(i); } });
+        if (running) tickRaf = requestAnimationFrame(tick);
     }
     function startTick() { if (!tickRaf) tickRaf = requestAnimationFrame(tick); }
 
-    track.addEventListener('click', (e) => {
-        const li = e.target.closest('.wx-gal__slide');
-        if (!li) return;
-        const i = slides.indexOf(li);
-        if (e.target.closest('a')) return;
-        if (i !== active) { goTo(i); return; }
-        if (e.target.closest('[data-gal-sound]')) { toggleSound(); return; }
-        if (e.target.closest('[data-gal-full]')) { fullScreen(i); return; }
+    // a click or a tap on the card (not on its links) plays and pauses; the tools do their own job
+    grid.addEventListener('click', (e) => {
+        const card = e.target.closest('.wx-gal__card');
+        if (!card || e.target.closest('a')) return;
+        const i = cards.indexOf(card);
         const v = videos[i];
         if (!v) return;
-        if (v.paused) play(i, true);
+        if (e.target.closest('[data-gal-sound]')) { toggleSound(i); return; }
+        if (e.target.closest('[data-gal-full]')) { fullScreen(i); return; }
+        if (v.paused) play(i, 'hand');
         else { v.dataset.state = 'hold'; v.pause(); }
     });
-    track.addEventListener('focusin', (e) => {
-        const li = e.target.closest('.wx-gal__slide');
-        if (li && slides.indexOf(li) !== active) goTo(slides.indexOf(li));
-    });
-    track.addEventListener('keydown', (e) => {
-        if (e.altKey || e.ctrlKey || e.metaKey) return;
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (step) { e.preventDefault(); goTo(active + step); }
-        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); goTo(e.key === 'Home' ? 0 : slides.length - 1); }
-    });
 
-    // mouse drag (touch and trackpads scroll natively); snapping waits until the card settles
-    let drag = null;
-    let swallowClick = false;
-    track.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a, .wx-gal__tools')) return;
-        drag = { id: e.pointerId, x: e.clientX, left: track.scrollLeft, from: active, moved: false };
-    });
-    track.addEventListener('pointermove', (e) => {
-        if (!drag || e.pointerId !== drag.id) return;
-        const dx = e.clientX - drag.x;
-        if (!drag.moved) {
-            if (Math.abs(dx) < 6) return;
-            drag.moved = true;
-            track.classList.add('is-dragging');
-            try { track.setPointerCapture(drag.id); } catch (err) { /* the pointer is gone */ }
-        }
-        track.scrollLeft = drag.left - dx;
-    });
-    const endDrag = (e) => {
-        if (!drag || e.pointerId !== drag.id) return;
-        const { moved, from, x } = drag;
-        drag = null;
-        if (!moved) return;
-        swallowClick = true;
-        setTimeout(() => { swallowClick = false; }, 0);
-        measure();
-        const dx = e.clientX - x;
-        // a short flick still moves one card in its direction
-        goTo(active === from && Math.abs(dx) > 48 ? active + (dx < 0 ? 1 : -1) : active);
-        let done = false;
-        const release = () => { if (!done) { done = true; track.classList.remove('is-dragging'); } };
-        track.addEventListener('scrollend', release, { once: true });
-        setTimeout(release, 700);
-    };
-    track.addEventListener('pointerup', endDrag);
-    track.addEventListener('pointercancel', endDrag);
-    track.addEventListener('click', (e) => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); } }, true);
-    track.addEventListener('dragstart', (e) => e.preventDefault());
-
-    track.addEventListener('scroll', queueMeasure, { passive: true });
-    let resizeRaf = 0;
-    window.addEventListener('resize', () => {
-        cancelAnimationFrame(resizeRaf);
-        resizeRaf = requestAnimationFrame(() => { geom = null; goTo(active, false); measure(); });
-    });
-    document.addEventListener('visibilitychange', syncPlayback);
-
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
     if ('IntersectionObserver' in window) {
+        let warmed = false;
         new IntersectionObserver((entries) => {
-            entries.forEach((entry) => { inView = entry.isIntersecting && entry.intersectionRatio >= 0.35; });
-            syncPlayback();
-        }, { threshold: [0, 0.35, 0.6] }).observe(track);
-    } else {
-        inView = true;
+            const shown = entries[entries.length - 1].isIntersecting;
+            if (!shown) { stopAll(); return; }
+            // with a mouse the first frames are a hover away: read the videos' headers (a few kB) in advance
+            if (!warmed && !saveData && window.matchMedia('(any-hover: hover)').matches) {
+                warmed = true;
+                videos.forEach((v) => { if (v && v.preload === 'none') v.preload = 'metadata'; });
+            }
+        }).observe(grid);
     }
-    measure();
 }
 
 // Bayilik bandı: üç avantaj ve çelik şerit üzerinde duran ürünler
