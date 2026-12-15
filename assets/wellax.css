@@ -1,0 +1,2548 @@
+@charset "UTF-8";
+/* =====================================================================
+   WELLAX: tasarım sistemi v3
+   Siyah · beyaz · yarış kırmızısı. Archivo (genişlik + ağırlık ekseni).
+   Poster bölümleri: geniş, kalın, italik büyük harf. Beyaz bölümler: sakin,
+   ferah, cümle düzeninde başlıklar. Fiyat bilgisi hiçbir yerde yoktur.
+   ===================================================================== */
+
+:root {
+    --ink: #000000;
+    --ink-2: #0D0D0F;
+    --ink-3: #161619;
+    --paper: #FFFFFF;
+    --fog: #F2F2F4;
+    --fog-2: #E8E8EB;
+    --line: #DCDCE0;
+    --line-2: #C4C4CB;
+    --mute: #66666C;
+    --steel: #A3A3AA;
+    --red: #E10600;
+    --red-hi: #FF3A2F;
+    --red-deep: #4A0200;
+    --wline: rgba(255, 255, 255, .14);
+    --wline-2: rgba(255, 255, 255, .26);
+
+    --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --gutter: clamp(20px, 4.6vw, 64px);
+    --wrap: 1360px;
+    --nav-h: 68px;
+    --skew: -14deg;
+    --r-btn: 7px;          /* corner radius of the slanted plates (buttons, filters, tabs) */
+    --ease: cubic-bezier(.22, .8, .16, 1);
+    --sweep: cubic-bezier(.45, .05, .25, 1); /* light passing over glass: eases in and out */
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 20px); }
+/* Smooth in-page scrolling starts after load, so a shared link such as index.html#urunler lands
+   instantly instead of being cut short by the layout passes of the first second */
+html.wx-smooth { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.6;
+    font-stretch: 100%;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+}
+body.is-locked { overflow: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: var(--red); color: #fff; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+    position: fixed; left: 16px; top: -60px; z-index: 200; padding: 10px 16px;
+    background: var(--red); color: #fff; font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+
+.wx-ico { width: 1.15em; height: 1.15em; flex: none; display: inline-block; vertical-align: -.18em; }
+
+/* ---------- Layout ---------- */
+.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+.wrap--narrow { width: min(100% - 2 * var(--gutter), 980px); margin-inline: auto; }
+.sec { padding-block: clamp(88px, 10.5vw, 160px); position: relative; }
+.sec--tight { padding-block: clamp(64px, 7vw, 104px); }
+.sec--fog { background: var(--fog); }
+.sec--ink { background: var(--ink); color: #fff; }
+.sec--line { border-top: 1px solid var(--line); }
+
+/* ---------- Type ---------- */
+/* Headings never break into more than two lines (initHeadingFit in wellax.js shrinks one that
+   would), and the leading keeps lines from touching: in Archivo the marks of İ, Ü, Ö, Ğ rise to
+   .89 em, the cedillas of Ç and Ş and the descenders drop to .21 em, so capitals need 1.1 and
+   mixed case 1.08 */
+.t-poster {
+    font-stretch: 125%;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: .9;
+    letter-spacing: -.005em;
+}
+h1.t-poster, h2.t-poster, h3.t-poster { line-height: 1.1; } /* (single-line numbers and words stay tight) */
+.t-label {
+    font-stretch: 112%;
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.t-h1, .t-h2, .t-h3 { font-stretch: 112%; font-weight: 800; letter-spacing: -.028em; line-height: 1.08; text-wrap: balance; }
+.t-h1 { font-size: clamp(44px, 6.4vw, 96px); }
+.t-h2 { font-size: clamp(28px, 4.9vw, 70px); }
+.t-h3 { font-size: clamp(21px, 1.8vw, 26px); letter-spacing: -.018em; line-height: 1.15; }
+.t-lead { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.55; color: var(--mute); max-width: 36em; text-wrap: pretty; }
+.sec--ink .t-lead, .on-ink .t-lead { color: var(--steel); }
+
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; margin-bottom: clamp(44px, 5.5vw, 80px); }
+.head__text { max-width: 760px; display: grid; gap: 20px; }
+.head--center { justify-content: center; text-align: center; }
+.head--center .head__text { justify-items: center; }
+.head--center .t-lead { margin-inline: auto; }
+
+/* ---------- Buttons: parallelogram plate with rounded corners behind upright text ----------
+   One size for every content button (56px); the variants only change colour. --sm (44px) is for the
+   nav, the footer and dense UI. --lg marks a page's main call to action (magnetic lean) and no longer
+   changes the size, so buttons that sit side by side always match. */
+.wx-btn {
+    --b-bg: var(--ink);
+    --b-fg: #fff;
+    --b-line: transparent;
+    --b-bg-h: var(--red);
+    --b-fg-h: #fff;
+    --b-line-h: transparent;
+    --b-shine: rgba(255, 255, 255, .55);
+    --b-shine-2: rgba(255, 255, 255, .16);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 32px;
+    font-size: 16px;
+    font-weight: 700;
+    font-stretch: 108%;
+    letter-spacing: .005em;
+    color: var(--b-fg);
+    white-space: nowrap;
+    transition: color .2s var(--ease) .08s;
+}
+/* Plate (::before) fills with a diagonal wipe that enters from the left and leaves to the right;
+   a light band (::after) crosses the plate once on every hover. */
+.wx-btn::before,
+.wx-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0 6px;
+    z-index: -1;
+    border-radius: var(--r-btn);
+    transform: skewX(var(--skew));
+}
+.wx-btn::before {
+    background: linear-gradient(var(--b-bg-h), var(--b-bg-h)) right center / 0% 100% no-repeat, var(--b-bg);
+    background-origin: border-box; /* the hover fill also covers the border ring (no thin edge of the resting colour) */
+    border: 2px solid var(--b-line);
+    transition: background-size .45s var(--ease), border-color .3s var(--ease), transform .35s var(--ease);
+}
+.wx-btn::after {
+    background: linear-gradient(104deg, transparent 36%, var(--b-shine) 48%, var(--b-shine-2) 54%, transparent 64%) 135% 0 / 260% 100% no-repeat;
+    opacity: 0;
+    pointer-events: none;
+}
+.wx-btn:hover, .wx-btn:focus-visible { color: var(--b-fg-h); }
+.wx-btn:hover::before, .wx-btn:focus-visible::before { background-position: left center; background-size: 100% 100%; border-color: var(--b-line-h); }
+.wx-btn:hover::after { animation: wx-shine .95s cubic-bezier(.45, .05, .2, 1) .06s both; }
+.wx-btn:active::before { transform: skewX(var(--skew)) scale(.97); }
+/* magnetic pull (wellax-motion.js sets --mx/--my on large buttons; fine pointers only) */
+.wx-motion .wx-btn--lg, .wx-motion .wx-nav__end .wx-btn { translate: var(--mx, 0px) var(--my, 0px); }
+@keyframes wx-shine {
+    from { opacity: 1; background-position: 135% 0; }
+    to { opacity: 1; background-position: -35% 0; }
+}
+.wx-btn .wx-ico { transition: transform .3s var(--ease); }
+.wx-btn:hover .wx-ico--move { transform: translateX(4px); }
+.wx-btn--red { --b-bg: var(--red); --b-bg-h: var(--ink); }
+.on-ink .wx-btn--red, .sec--ink .wx-btn--red { --b-bg-h: #fff; --b-fg-h: var(--ink); }
+/* plates that turn white on hover get a red-tinted light band, so the sweep stays visible */
+.on-ink .wx-btn--red, .sec--ink .wx-btn--red, .wx-btn--ghost-w { --b-shine: rgba(225, 6, 0, .32); --b-shine-2: rgba(225, 6, 0, .1); }
+.wx-btn--white { --b-bg: #fff; --b-fg: var(--ink); --b-bg-h: var(--red); --b-fg-h: #fff; }
+.wx-btn--ghost { --b-bg: transparent; --b-fg: var(--ink); --b-line: var(--ink); --b-bg-h: var(--ink); --b-fg-h: #fff; --b-line-h: var(--ink); }
+.wx-btn--ghost-w { --b-bg: transparent; --b-fg: #fff; --b-line: var(--wline-2); --b-bg-h: #fff; --b-fg-h: var(--ink); --b-line-h: #fff; }
+/* WhatsApp: its own green with black type (white on that green would be too faint to read) */
+.wx-btn--green { --b-bg: #25D366; --b-fg: var(--ink); --b-bg-h: var(--ink); --b-fg-h: #fff; }
+.on-ink .wx-btn--green, .sec--ink .wx-btn--green { --b-bg-h: #fff; --b-fg-h: var(--ink); --b-shine: rgba(37, 211, 102, .45); --b-shine-2: rgba(37, 211, 102, .14); }
+/* the WhatsApp glyph: white on the green plate, a touch larger than the type; green once the plate turns black or white */
+.wx-btn--green .wx-ico { width: 22px; height: 22px; color: #fff; transition: color .2s var(--ease) .08s, transform .3s var(--ease); }
+.wx-btn--green:hover .wx-ico, .wx-btn--green:focus-visible .wx-ico { color: #25D366; }
+.wx-btn--sm { min-height: 44px; padding: 0 22px; font-size: 14.5px; gap: 9px; }
+.wx-btn--block { width: 100%; }
+
+/* Buttons side by side: one row of equal plates (as wide as the longest label), stacked full width
+   on phones. The plates sit 6px inside their boxes, so the group moves 6px out to line the first
+   slanted edge up with the text above it. The CTA band, the product poster and the about page use
+   the same rule through their own action rows. */
+.wx-btns, .wx-cta__actions, .wx-poster__actions, .wx-split__actions {
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px 6px;
+    max-width: calc(100% + 12px);
+    margin-left: -6px;
+    justify-self: start;
+    vertical-align: top;
+}
+/* if a column ever gets too narrow for the pair, a label wraps inside its plate instead of spilling out */
+.wx-btns > .wx-btn, .wx-cta__actions > .wx-btn, .wx-poster__actions > .wx-btn, .wx-split__actions > .wx-btn { width: 100%; white-space: normal; text-align: center; text-wrap: balance; line-height: 1.2; }
+.wx-btns--center { margin-inline: auto; justify-self: center; }
+@media (max-width: 560px) {
+    .wx-btns, .wx-cta__actions, .wx-poster__actions, .wx-split__actions {
+        display: grid;
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        width: calc(100% + 12px);
+        max-width: none;
+        margin-inline: -6px;
+    }
+}
+
+/* "Kendi markanı oluştur": a black plate whose edge carries a slow gold-and-red light. The light is
+   a conic gradient turned by a registered angle and masked down to a thin ring; it rests for a
+   moment after each lap and stands still for reduced motion. */
+@property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.wx-btn--brand { --b-bg: var(--ink); --b-fg: #fff; --b-line: rgba(255, 255, 255, .18); --b-bg-h: #fff; --b-fg-h: var(--ink); --b-line-h: #fff; --b-shine: rgba(242, 207, 115, .5); --b-shine-2: rgba(242, 207, 115, .14); }
+.wx-btn--brand.is-active { --b-bg: #fff; --b-fg: var(--ink); --b-line: #fff; }
+.wx-btn__beam {
+    position: absolute;
+    inset: 0 6px;
+    z-index: -1;
+    padding: 1.5px;
+    border-radius: var(--r-btn);
+    transform: skewX(var(--skew));
+    background: conic-gradient(from var(--beam), transparent 0 56%, rgba(242, 207, 115, .35) 66%, #F2CF73 74%, #FFF4C9 78%, var(--red-hi) 85%, transparent 93%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: wx-beam 5.6s linear infinite;
+    pointer-events: none;
+    transition: opacity .3s var(--ease);
+}
+/* on the white hover plate the light would only smear its edge */
+.wx-btn--brand:hover .wx-btn__beam, .wx-btn--brand:focus-visible .wx-btn__beam, .wx-btn--brand.is-active .wx-btn__beam { opacity: 0; }
+.wx-btn:active .wx-btn__beam { transform: skewX(var(--skew)) scale(.97); }
+@keyframes wx-beam {
+    0% { --beam: 0deg; }
+    64%, 100% { --beam: 360deg; }
+}
+@media (forced-colors: active) { .wx-btn__beam { display: none; } }
+
+/* Long-line arrow link. The line box never changes size: on hover the stroke grows with
+   scaleX and the head slides with translateX, so hovering can never reflow the layout
+   (a width change here used to re-wrap the hero and make the link jump away from the cursor). */
+.wx-arrowlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 700;
+    font-stretch: 108%;
+    font-size: 15.5px;
+    padding-block: 10px;
+    transition: color .2s;
+}
+.wx-arrowlink__line {
+    position: relative;
+    flex: none;
+    width: 64px;
+    height: 10px;
+}
+.wx-arrowlink__line::before,
+.wx-arrowlink__line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transition: transform .5s var(--ease);
+}
+.wx-arrowlink__line::before {
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    margin-top: -.75px;
+    background: currentColor;
+    transform-origin: 0 50%;
+}
+.wx-arrowlink__line::after {
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+.wx-arrowlink:hover .wx-arrowlink__line::before,
+.wx-tile:hover .wx-arrowlink__line::before,
+.wx-bento__photo:hover .wx-arrowlink__line::before { transform: scaleX(1.5); }
+.wx-arrowlink:hover .wx-arrowlink__line::after,
+.wx-tile:hover .wx-arrowlink__line::after,
+.wx-bento__photo:hover .wx-arrowlink__line::after { transform: translateX(32px) rotate(45deg); }
+.wx-arrowlink:hover { color: var(--red); }
+.on-ink .wx-arrowlink:hover, .sec--ink .wx-arrowlink:hover { color: var(--red-hi); }
+
+/* Slanted chip */
+.wx-chip {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    font-weight: 650;
+    font-stretch: 105%;
+    color: #3A3A3F;
+    white-space: nowrap;
+}
+.wx-chip::before {
+    content: "";
+    position: absolute;
+    inset: 0 3px;
+    z-index: -1;
+    border-radius: 4px;
+    background: var(--fog-2);
+    transform: skewX(var(--skew));
+    transition: background-color .2s;
+}
+.wx-chip--red { color: #fff; }
+.wx-chip--red::before { background: var(--red); }
+.wx-chip--ink { color: #fff; }
+.wx-chip--ink::before { background: var(--ink); }
+.on-ink .wx-chip, .sec--ink .wx-chip { color: #E6E6EA; }
+.on-ink .wx-chip::before, .sec--ink .wx-chip::before { background: rgba(255, 255, 255, .1); }
+a.wx-chip { transition: color .2s; }
+a.wx-chip:hover { color: #fff; }
+a.wx-chip:hover::before { background: var(--red); }
+
+/* ---------- Product cut-out (SVG mask: works over http and file://) ---------- */
+.wx-cutbox { display: block; }
+.wx-cut { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* "Görsel yok" */
+.wx-noimg {
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    width: min(54%, 220px);
+    aspect-ratio: 3 / 4;
+    transform: translateX(-50%);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    color: var(--mute);
+    text-align: center;
+}
+.wx-noimg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px dashed var(--line-2);
+    transform: skewX(var(--skew));
+}
+.wx-noimg .wx-ico { width: 26px; height: 26px; opacity: .7; }
+.wx-noimg span { font-size: 14px; font-weight: 750; font-stretch: 110%; letter-spacing: .01em; }
+.on-ink .wx-noimg { color: var(--steel); }
+.on-ink .wx-noimg::before { border-color: var(--wline-2); }
+
+/* =====================================================================
+   NAV
+   ===================================================================== */
+/* Always on screen, always solid black (it never tucks away and never turns see-through) */
+.wx-nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    color: #fff;
+    background: #000;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    transition: border-color .35s var(--ease);
+}
+.wx-nav.is-open { border-bottom-color: var(--wline); }
+.wx-nav__progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--red-deep), var(--red) 45%, var(--red-hi));
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+    transition: opacity .3s;
+}
+.wx-nav.is-top .wx-nav__progress, .wx-nav.is-open .wx-nav__progress { opacity: 0; }
+.wx-nav__bar { height: var(--nav-h); display: flex; align-items: center; gap: 28px; }
+.wx-nav__logo { flex: none; display: flex; align-items: center; padding-block: 8px; transition: opacity .2s; }
+.wx-nav__logo:hover { opacity: .78; }
+.wx-nav__logo img { height: 19px; width: auto; }
+.wx-nav__links { position: relative; display: flex; align-items: center; gap: 2px; margin-inline: auto; }
+.wx-nav__link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--nav-h);
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+    font-stretch: 106%;
+    color: rgba(255, 255, 255, .74);
+    transition: color .25s;
+}
+.wx-nav__link:hover, .wx-nav__link[aria-expanded="true"], .wx-nav__link.is-active { color: #fff; }
+/* Each link owns its red underline: it draws in from the left on hover and stays on the
+   current page. Nothing slides between links or trails the pointer. */
+.wx-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    height: 2px;
+    background: var(--red-hi);
+    transform: skewX(var(--skew)) scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform .4s var(--ease);
+}
+.wx-nav__link:hover::after,
+.wx-nav__link:focus-visible::after,
+.wx-nav__link[aria-expanded="true"]::after,
+.wx-nav__link.is-active::after { transform: skewX(var(--skew)) scaleX(1); }
+.wx-nav__link.is-active::after { background: var(--red); }
+.wx-nav__link .wx-ico { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+.wx-nav__link[aria-expanded="true"] .wx-ico { transform: rotate(180deg); }
+.wx-nav__end { flex: none; display: flex; align-items: center; gap: 22px; }
+.wx-nav__phone { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: rgba(255, 255, 255, .82); transition: color .2s; }
+.wx-nav__phone:hover { color: #fff; }
+.wx-nav__phone .wx-ico { color: var(--red-hi); width: 15px; height: 15px; }
+.wx-nav__burger { display: none; width: 44px; height: 44px; margin-right: -10px; align-items: center; justify-content: center; }
+.wx-nav__burger .wx-ico { width: 24px; height: 24px; }
+/* The bar gives way step by step as it narrows: first the phone number (it is in the drawer, the
+   footer and every contact band), then some air, then "Bize ulaşın" (İletişim stays in the links).
+   "Kendi markanı oluştur" stays on screen down to phone widths, where the drawer carries it. */
+@media (max-width: 1420px) {
+    .wx-nav__phone { display: none; }
+}
+@media (max-width: 1300px) {
+    .wx-nav__bar { gap: 20px; }
+    .wx-nav__end { gap: 14px; }
+    .wx-nav__link { padding: 0 12px; }
+    .wx-nav__link::after { left: 12px; right: 12px; }
+}
+@media (max-width: 1200px) and (min-width: 1081px), (max-width: 680px) {
+    .wx-nav__contact { display: none; }
+}
+@media (max-width: 1080px) {
+    .wx-nav__links { display: none; }
+    .wx-nav__end { margin-left: auto; }
+    .wx-nav__burger { display: inline-flex; }
+}
+@media (max-width: 560px) {
+    .wx-nav__end .wx-btn { display: none; }
+}
+
+/* Mega menu */
+.wx-mega {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background:
+        radial-gradient(60% 120% at 85% 0%, rgba(225, 6, 0, .16), transparent 60%),
+        linear-gradient(180deg, #000, #060607);
+    border-bottom: 1px solid var(--wline);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path .55s var(--ease), visibility 0s linear .55s;
+}
+.wx-mega.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition-delay: 0s; }
+.wx-mega__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding-block: 36px 44px; }
+.wx-mega__cats { display: grid; align-content: start; }
+.wx-mega__cat {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--wline);
+}
+.wx-mega__cat:first-child { border-top: 1px solid var(--wline); }
+.wx-mega__cat strong { font-size: 20px; font-weight: 800; font-stretch: 115%; letter-spacing: -.015em; transition: color .2s, transform .45s var(--ease); }
+.wx-mega__cat span { grid-column: 1; font-size: 14px; color: var(--steel); transition: transform .45s var(--ease) .03s; }
+.wx-mega__cat em { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-size: 13px; font-weight: 700; color: var(--steel); display: inline-flex; align-items: center; gap: 10px; }
+.wx-mega__cat em .wx-ico { width: 18px; height: 18px; color: #fff; transition: transform .3s var(--ease), color .2s; }
+.wx-mega__cat:hover strong { color: var(--red-hi); transform: translateX(8px); }
+.wx-mega__cat:hover span { transform: translateX(8px); }
+.wx-mega__cat:hover em .wx-ico { transform: translateX(4px); color: var(--red-hi); }
+.wx-mega__all { margin-top: 18px; color: #fff; }
+.wx-mega__feat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.wx-mega__card { display: grid; gap: 12px; color: #fff; }
+/* Items arrive in a short cascade once the panel opens */
+.wx-mega__cat, .wx-mega__all, .wx-mega__card { opacity: 0; transform: translateY(12px); transition: opacity .35s var(--ease), transform .55s var(--ease); }
+.wx-mega.is-open .wx-mega__cat, .wx-mega.is-open .wx-mega__all, .wx-mega.is-open .wx-mega__card { opacity: 1; transform: none; }
+.wx-mega.is-open .wx-mega__cat:nth-child(1) { transition-delay: .06s; }
+.wx-mega.is-open .wx-mega__cat:nth-child(2) { transition-delay: .1s; }
+.wx-mega.is-open .wx-mega__cat:nth-child(3) { transition-delay: .14s; }
+.wx-mega.is-open .wx-mega__cat:nth-child(4) { transition-delay: .18s; }
+.wx-mega.is-open .wx-mega__all { transition-delay: .22s; }
+.wx-mega.is-open .wx-mega__card:nth-child(1) { transition-delay: .1s; }
+.wx-mega.is-open .wx-mega__card:nth-child(2) { transition-delay: .16s; }
+.wx-mega.is-open .wx-mega__card:nth-child(3) { transition-delay: .22s; }
+.wx-mega__stage { position: relative; aspect-ratio: 4 / 5; background: radial-gradient(120% 90% at 50% 10%, #26262B, #141417 55%, #0B0B0D); overflow: hidden; }
+.wx-mega__stage .wx-glass { opacity: .32; }
+
+/* Blurred scrim behind the open mega menu */
+.wx-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(0, 0, 0, .36);
+    -webkit-backdrop-filter: blur(7px) saturate(120%);
+    backdrop-filter: blur(7px) saturate(120%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* while it fades out it must not swallow clicks */
+    transition: opacity .4s var(--ease), visibility 0s linear .4s;
+}
+.wx-scrim.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.wx-mega__stage .wx-cutbox { position: absolute; left: 12%; right: 12%; top: 11%; bottom: 10%; transition: transform .45s var(--ease); }
+.wx-mega__stage::after {
+    content: "";
+    position: absolute;
+    left: 24%; right: 24%; bottom: 8%; height: 4%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .85), transparent);
+}
+.wx-mega__card p { font-size: 13px; color: var(--steel); }
+.wx-mega__card h4 { font-size: 15px; line-height: 1.3; font-weight: 700; font-stretch: 106%; transition: color .2s; }
+.wx-mega__card:hover h4 { color: var(--red-hi); }
+.wx-mega__card:hover .wx-cutbox { transform: translateY(-6px); }
+
+/* Mobile drawer */
+.wx-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--gutter) calc(28px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s var(--ease), visibility 0s linear .3s;
+}
+.wx-drawer.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.wx-drawer__top { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; flex: none; }
+.wx-drawer__top img { height: 18px; width: auto; }
+.wx-drawer__close { width: 44px; height: 44px; margin-right: -10px; display: inline-flex; align-items: center; justify-content: center; }
+.wx-drawer__close .wx-ico { width: 26px; height: 26px; }
+.wx-drawer__nav { display: grid; margin-top: 18px; }
+.wx-drawer__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--wline);
+    font-size: clamp(26px, 7.4vw, 36px);
+    font-weight: 900;
+    font-style: italic;
+    font-stretch: 125%;
+    text-transform: uppercase;
+    line-height: 1.1;
+    transform: translateY(14px);
+    opacity: 0;
+    transition: transform .5s var(--ease), opacity .5s var(--ease), color .2s;
+}
+.wx-drawer.is-open .wx-drawer__link { transform: none; opacity: 1; }
+.wx-drawer.is-open .wx-drawer__link:nth-child(2) { transition-delay: .04s; }
+.wx-drawer.is-open .wx-drawer__link:nth-child(3) { transition-delay: .08s; }
+.wx-drawer.is-open .wx-drawer__link:nth-child(4) { transition-delay: .12s; }
+.wx-drawer.is-open .wx-drawer__link:nth-child(5) { transition-delay: .16s; }
+.wx-drawer__link.is-active { color: var(--red-hi); }
+.wx-drawer__link .wx-ico { width: 22px; height: 22px; opacity: .6; }
+.wx-drawer__cats { display: flex; flex-wrap: wrap; gap: 8px 2px; margin-top: 26px; }
+.wx-drawer__foot { margin-top: auto; padding-top: 36px; display: grid; gap: 14px; }
+.wx-drawer__foot .wx-nav__phone { display: inline-flex; font-size: 17px; }
+
+/* =====================================================================
+   HERO: the poster photo in three layers: the photo's flat red, the
+   WELLAX mark where the photo had its own lettering, and the car with
+   its rocks cut out on top, so the mark sits behind the car.
+   ===================================================================== */
+.wx-hero {
+    --hero-red: #C20001;   /* sampled from the photo's backdrop */
+    --hero-mark: #9A0000;  /* sampled from the photo's lettering */
+    --seal-w: clamp(96px, min(10.4vw, 24vh), 164px);  /* the 20th-year seal, top right */
+    --seal-gap: clamp(10px, 1.4vw, 22px);              /* air between the mark's X and the seal */
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    background: var(--hero-red);
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+}
+.wx-hero__stage {
+    position: absolute;
+    inset: var(--nav-h) 0 0 0;
+    z-index: -1;
+}
+/* The size container is absolutely placed so its height is always final when the photo is fitted
+   (a flex item's grown height is not, and container units would read it as 0) */
+.wx-hero__view {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+}
+/* The photo's own 2000 x 1126 frame, sized like background-size: cover and pinned 42% from the
+   top. The mark, the light bloom and the cut-out all live in it, so they stay registered.
+   It is placed with left/top only: GSAP owns its transform (scroll push-in). */
+.wx-hero__frame {
+    --fw: max(100cqw, 177.62cqh);
+    position: absolute;
+    left: calc(50cqw - var(--fw) / 2);
+    top: calc(42cqh - var(--fw) * .23646); /* 42% of the stage minus 42% of the frame's height (fw x .563) */
+    width: var(--fw);
+    aspect-ratio: 2000 / 1126;
+}
+/* logo-white.png is 2555 px wide; the mark shows its first 2450 px (the TM is left out).
+   It runs almost edge to edge, but ends before the 20th-year seal in the top right corner, so the
+   seal never covers a letter (percentages: the frame; cqw: the view, i.e. the whole stage). */
+.wx-hero__mark {
+    position: absolute;
+    left: 2.75%;
+    top: 13.5%;
+    width: min(94.5%, 50% + 50cqw - var(--gutter) - var(--seal-w) - var(--seal-gap) - 2.75%);
+    aspect-ratio: 2450 / 313;
+    background: var(--hero-mark);
+    -webkit-mask: url("logo-white.png") 0 50% / 104.29% 100% no-repeat;
+    mask: url("logo-white.png") 0 50% / 104.29% 100% no-repeat;
+}
+.wx-hero__car { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* Speed streaks that cross behind the car on its way in */
+.wx-hero__streaks { position: absolute; left: 0; right: 0; top: 30%; height: 44%; pointer-events: none; }
+.wx-hero__streaks i {
+    position: absolute;
+    left: 0;
+    height: 2px;
+    width: 34%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .8));
+    opacity: 0;
+}
+.wx-hero__streaks i:nth-child(1) { top: 6%; width: 42%; }
+.wx-hero__streaks i:nth-child(2) { top: 27%; width: 26%; background: linear-gradient(90deg, rgba(60, 0, 0, 0), rgba(60, 0, 0, .55)); }
+.wx-hero__streaks i:nth-child(3) { top: 47%; width: 36%; height: 1px; }
+.wx-hero__streaks i:nth-child(4) { top: 68%; width: 24%; background: linear-gradient(90deg, rgba(60, 0, 0, 0), rgba(60, 0, 0, .5)); }
+.wx-hero__streaks i:nth-child(5) { top: 90%; width: 40%; height: 1px; }
+/* Bloom over the LED bar and the headlight: flashes on with the intro, then a faint glow stays */
+.wx-hero__lights { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; }
+.wx-hero__lights i,
+.wx-hero__lights b {
+    position: absolute;
+    translate: -50% -50%;
+    border-radius: 50%;
+    opacity: 0;
+    background: radial-gradient(closest-side, rgba(236, 246, 255, .95), rgba(150, 196, 255, .5) 38%, rgba(120, 170, 255, 0));
+}
+.wx-hero__lights i { width: 5.4%; aspect-ratio: 1; }
+.wx-hero__lights i:nth-child(1) { left: 48.7%; top: 26.75%; }
+.wx-hero__lights i:nth-child(2) { left: 51%; top: 25.95%; }
+.wx-hero__lights i:nth-child(3) { left: 53.45%; top: 25.15%; }
+.wx-hero__lights i:nth-child(4) { left: 56%; top: 24.35%; }
+.wx-hero__lights b { left: 40%; top: 40.9%; width: 12%; aspect-ratio: 2.6; }
+/* Shade at the foot of the photo so the copy reads over the rocks */
+.wx-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 46%;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .52) 42%, rgba(0, 0, 0, .88));
+    pointer-events: none;
+}
+.wx-hero__content {
+    --side: clamp(19rem, 26vw, 25rem);
+    --gap: clamp(32px, 4vw, 64px);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--side);
+    align-items: end;
+    gap: 22px var(--gap);
+    padding-bottom: clamp(26px, 5.2vh, 56px);
+    container-type: inline-size;
+}
+/* Two lines at every width: the size is capped so the longer line (17.4 em) fits its column */
+.wx-hero__title { font-size: min(clamp(30px, 3.4vw, 58px), calc((100cqi - var(--side) - var(--gap)) / 17.4)); }
+.wx-hero__title span { display: block; }
+.wx-hero__side { display: grid; gap: 18px; }
+.wx-hero__sub { color: rgba(255, 255, 255, .82); font-size: clamp(15px, 1.1vw, 17.5px); }
+.wx-hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+
+/* 20th-year seal (inline SVG) in the top right corner of the photo, just under the nav (top left
+   on portrait screens); the WELLAX mark stops short of it. It stamps in with the intro; afterwards
+   only a light band crosses it, once after the stamp and once per hover. The drop shadow sits on
+   the SVG, so the intro may animate the wrapper freely. */
+.wx-hero__badge {
+    position: absolute;
+    z-index: 1;
+    top: clamp(10px, 2.4vh, 26px);
+    right: var(--gutter);
+    width: var(--seal-w);
+}
+.wx-badge {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 14px 20px rgba(40, 0, 0, .5)) drop-shadow(0 3px 4px rgba(0, 0, 0, .35));
+}
+.wx-badge text { font-family: var(--font); }
+.wx-badge__arc { font-size: 12.5px; font-weight: 800; font-stretch: 125%; letter-spacing: 2.2px; }
+/* "20" sets 4px wider than "15" did: a slightly narrower width keeps "20." in the same footprint */
+.wx-badge__num { font-size: 86px; font-weight: 900; font-stretch: 70%; font-style: italic; letter-spacing: -1px; }
+.wx-badge__band { font-size: 12px; font-weight: 800; font-stretch: 118%; letter-spacing: 2.3px; }
+/* light band; inside the SVG a CSS px is one viewBox unit */
+.wx-badge__shine { transform: skewX(-16deg); }
+@media (prefers-reduced-motion: no-preference) {
+    .wx-hero__badge.is-lit .wx-badge__shine { animation: wx-badge-shine 1.4s cubic-bezier(.45, .05, .2, 1) both; }
+    /* the hover sweep is layered over the first one (which stays in the list), so leaving the
+       seal removes only the hover sweep and starts nothing */
+    html.js .wx-hero__badge:hover .wx-badge__shine {
+        animation: wx-badge-shine 1.4s cubic-bezier(.45, .05, .2, 1) both, wx-badge-shine-again 1.4s cubic-bezier(.45, .05, .2, 1) both;
+    }
+}
+@keyframes wx-badge-shine { to { transform: translateX(380px) skewX(-16deg); } }
+@keyframes wx-badge-shine-again { from { transform: skewX(-16deg); } to { transform: translateX(380px) skewX(-16deg); } }
+@keyframes wx-stamp { from { opacity: 0; transform: scale(1.5) rotate(-10deg); } to { opacity: 1; transform: none; } }
+
+/* Portrait screens: the title over the red, the car in the middle, copy and buttons on black below */
+@media (max-aspect-ratio: 5/4), (max-width: 640px) {
+    /* the seal: a little smaller on very short screens, so the car's bonnet stays clear of it */
+    .wx-hero { --seal-w: min(clamp(min(92px, 30vw), 17vw, 140px), 14.5vh); height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--nav-h); }
+    /* (under 307px wide the floor gives way too, so the seal keeps clear of the car's snorkel) */
+    @supports (height: 1svh) { .wx-hero { --seal-w: min(clamp(min(92px, 30vw), 17vw, 140px), 14.5svh); } }
+    .wx-hero::after { display: none; }
+    .wx-hero__content { display: contents; }
+    /* two lines here too: "MÜKEMMEL ARAÇ BAKIMI" (17.1 em at the poster width) must fit the screen */
+    .wx-hero__title { order: 1; padding: clamp(24px, 4.5vh, 56px) var(--gutter) 0; font-size: min(clamp(26px, 8.2vw, 64px), calc((100vw - 2 * var(--gutter)) / 17.6)); }
+    /* inline-size only: the width is final for the seal below; the height still grows as a flex item */
+    .wx-hero__stage { order: 2; position: relative; inset: auto; z-index: 0; flex: 1 0 auto; min-height: clamp(200px, 56vw, 620px); container-type: inline-size; }
+    .wx-hero__stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 16%; background: linear-gradient(180deg, rgba(0, 0, 0, 0), #000); pointer-events: none; }
+    /* cover, but never wider than 158% of the screen: the bull bar and the tailgate stay in view */
+    .wx-hero__frame { --fw: max(100cqw, min(158cqw, 177.62cqh)); top: auto; bottom: 0; }
+    /* The seal takes the top left corner here, under the title: on the left the car's bonnet leaves
+       far more sky than its roof rack on the right (on short phones the rack would reach the seal).
+       The mark follows the seal and ends at the gutter. Where there is room, the seal comes down to
+       the mark and centres on it, so the two read as one row: the frame and the mark are measured
+       here as the view sizes them (cqw: the stage's width; % in top: the stage's height). */
+    .wx-hero__badge {
+        --frame-h: max(56.3cqw, min(88.954cqw, 100%));
+        --mark-h: calc(.12776 * min(.99467 * var(--frame-h), 100cqw - 2 * var(--gutter) - var(--seal-w) - var(--seal-gap)));
+        top: max(clamp(6px, 1.6vh, 18px), 100% - .875 * var(--frame-h) + var(--mark-h) / 2 - .525 * var(--seal-w));
+        left: var(--gutter);
+        right: auto;
+    }
+    .wx-hero__mark {
+        left: calc(50% - 50cqw + var(--gutter) + var(--seal-w) + var(--seal-gap));
+        top: 12.5%;
+        width: min(56%, 100cqw - 2 * var(--gutter) - var(--seal-w) - var(--seal-gap));
+    }
+    .wx-hero__side { order: 3; padding: 6px var(--gutter) clamp(22px, 4vh, 40px); background: #000; }
+}
+/* Phones: at the extended poster width the two lines would shrink to 16-22 px; the variable
+   font narrows instead (the longer line is 12.3 em at 85 %), which keeps them at 22-40 px */
+@media (max-width: 560px) {
+    .wx-hero__title { font-stretch: 85%; font-size: calc((100vw - 2 * var(--gutter)) / 12.7); }
+}
+@media (max-aspect-ratio: 5/4) and (max-height: 720px), (max-width: 640px) and (max-height: 720px) {
+    .wx-hero__sub { display: none; }
+}
+/* Short landscape screens (phones turned sideways): still exactly one screen tall, so the
+   copy shrinks to the title and the two links */
+@media (min-aspect-ratio: 5/4) and (max-height: 560px) and (min-width: 641px) {
+    .wx-hero__sub { display: none; }
+    .wx-hero__content { padding-bottom: 18px; }
+    .wx-hero__side { gap: 12px; }
+    .wx-hero__ctas { gap: 8px 22px; }
+    .wx-hero__ctas .wx-btn--lg { min-height: 46px; padding: 0 24px; font-size: 15px; }
+    .wx-hero__ctas .wx-arrowlink { padding-block: 4px; }
+}
+
+/* Load sequence. With GSAP (html.wx-motion) wellax-motion.js plays the intro; the elements
+   marked data-intro stay hidden until it does. If the library never arrives they fade in on
+   their own (failsafe), and html.wx-static falls back to the CSS-only sequence below. */
+@media (prefers-reduced-motion: no-preference) {
+    html.js:not(.wx-static) [data-intro] { opacity: 0; }
+    html.js:not(.wx-static):not(.wx-motion) [data-intro] { animation: wx-intro-failsafe .8s var(--ease) 3s forwards; }
+    /* The library loads in the background, so on a first visit it can arrive after the first
+       paint. Until the motion layer has decided (GSAP running, or the static site after at most
+       2.5 s) the blocks it animates on arrival wait hidden too: otherwise they would show,
+       vanish and enter again. Same failsafe as above. */
+    html.js:not(.wx-static):not(.wx-motion) :is(.wx-poster__top, .wx-poster__word span, .wx-poster__title,
+        .wx-poster__product > .wx-cutbox, .wx-poster__product > .wx-noimg, .wx-callout,
+        .wx-poster__bottom .wx-card__type, .wx-poster__type, .wx-poster__thumbs, .wx-poster__actions,
+        .wx-grid .wx-card, .wx-tile, .wx-steps .wx-step, .wx-lineup__item,
+        .wx-cta__stripe, .wx-cta__prod > .wx-cutbox, .wx-cta__title, .wx-cta__text > .t-lead, .wx-perks li, .wx-cta__actions) {
+        opacity: 0;
+        animation: wx-intro-failsafe .8s var(--ease) 3s forwards;
+    }
+    html.wx-static:not(.wx-intro-done) .wx-hero__car { animation: wx-zoom 1.4s var(--ease) both; }
+    html.wx-static:not(.wx-intro-done) .wx-hero__mark { animation: wx-rise 1.3s var(--ease) .15s both; }
+    html.wx-static:not(.wx-intro-done) .wx-hero__content > * { animation: wx-fade 1s var(--ease) .5s both; }
+    html.wx-static:not(.wx-intro-done) .wx-hero__badge { animation: wx-stamp .8s cubic-bezier(.3, 1.45, .55, 1) 1.1s both; }
+    html.wx-static:not(.wx-intro-done) .wx-badge__shine { animation: wx-badge-shine 1.4s cubic-bezier(.45, .05, .2, 1) 1.75s both; }
+    /* the failsafe already showed the copy: whatever loads later never hides it again */
+    html.js.wx-intro-done [data-intro] { opacity: 1; animation: none; }
+}
+@keyframes wx-intro-failsafe { to { opacity: 1; } }
+@keyframes wx-rise { from { opacity: 0; transform: translateY(12%); } to { opacity: 1; transform: none; } }
+@keyframes wx-zoom { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes wx-fade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* =====================================================================
+   CATEGORY TILES
+   ===================================================================== */
+.wx-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+@media (max-width: 1080px) { .wx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .wx-tiles { grid-template-columns: minmax(0, 1fr); } }
+.wx-tile { position: relative; display: grid; grid-template-rows: auto 1fr; background: radial-gradient(130% 80% at 50% 16%, #FCFCFD 0%, #F1F1F3 48%, #E2E2E7 100%); overflow: hidden; isolation: isolate; }
+.wx-tile__stage { position: relative; aspect-ratio: 1 / 1.02; }
+.wx-tile__stage .wx-cutbox { position: absolute; left: 16%; right: 16%; top: 15%; bottom: 13%; transition: transform .6s var(--ease); }
+.wx-tile__stage::before {
+    content: "";
+    position: absolute;
+    left: 20%; right: 20%; bottom: 13%; height: 44%;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    transform: skewX(var(--skew));
+    transition: border-color .3s;
+}
+.wx-tile__stage::after {
+    content: "";
+    position: absolute;
+    left: 30%; right: 30%; bottom: 12%; height: 3.4%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .3), transparent);
+    z-index: -1;
+}
+.wx-tile__text { padding: 0 26px 24px; display: grid; gap: 4px; align-content: end; }
+.wx-tile__text strong { font-size: 22px; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.12; }
+.wx-tile__text span { font-size: 14.5px; color: var(--mute); }
+.wx-tile__count { position: absolute; top: 20px; left: 24px; font-size: 13px; font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
+.wx-tile .wx-arrowlink { margin-top: 6px; font-size: 14.5px; }
+.wx-tile:hover .wx-cutbox { transform: translate3d(0, -8px, 0); }
+.wx-tile:hover .wx-tile__stage::before { border-color: var(--red); }
+.wx-tile:hover .wx-arrowlink { color: var(--red); }
+.wx-tile > .wx-glass { z-index: 0; }
+
+/* =====================================================================
+   LINEUP BAND
+   ===================================================================== */
+.wx-lineup { position: relative; background: #000; color: #fff; overflow: hidden; isolation: isolate; }
+.wx-lineup::before {
+    content: "";
+    position: absolute;
+    left: 20%; right: -10%; bottom: -25%;
+    height: 85%;
+    background: radial-gradient(50% 50% at 50% 60%, rgba(225, 6, 0, .36), transparent 72%);
+    z-index: -1;
+}
+.wx-lineup__word {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(120px, 23vw, 380px);
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, .2);
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+}
+.wx-lineup__word span { display: inline-block; }
+.wx-lineup__inner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 64px; align-items: end; }
+.wx-lineup__text { display: grid; gap: 22px; padding-bottom: 16px; }
+.wx-lineup__row { display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 1.8vw, 28px); }
+.wx-lineup__item { position: relative; flex: 1 1 0; max-width: 170px; display: grid; justify-items: center; gap: 22px; text-align: center; }
+.wx-lineup__item .wx-cutbox { width: 100%; aspect-ratio: 230 / 600; transition: transform .5s var(--ease); }
+.wx-lineup__item::before {
+    content: "";
+    position: absolute;
+    left: 6%; right: 6%; top: calc(100% - 52px); height: 16px;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .95), transparent);
+    z-index: -1;
+}
+.wx-lineup__item span { font-size: 13.5px; font-weight: 700; font-stretch: 108%; color: var(--steel); transition: color .2s; }
+.wx-lineup__item:hover .wx-cutbox { transform: translateY(-10px); }
+.wx-lineup__item:hover span { color: #fff; }
+.wx-lineup__item em { font-style: normal; color: var(--red-hi); margin-left: 6px; }
+@media (max-width: 980px) { .wx-lineup__inner { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+    .wx-lineup__row { flex-wrap: wrap; row-gap: 30px; }
+    .wx-lineup__item { flex: 0 0 29%; }
+}
+
+/* =====================================================================
+   CATALOG
+   ===================================================================== */
+.wx-catalog__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; margin-bottom: clamp(36px, 4.5vw, 60px); }
+/* Filters: slanted plates with rounded corners and a crisp black outline; the chosen one is solid
+   black. The count follows the label in brackets, "Tümü (27)". */
+.wx-filters { display: flex; flex-wrap: wrap; gap: 10px 4px; margin-left: -5px; }
+.wx-filter {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-stretch: 106%;
+    white-space: nowrap;
+    color: var(--ink);
+    transition: color .2s;
+}
+.wx-filter::before {
+    content: "";
+    position: absolute;
+    inset: 0 5px;
+    z-index: -1;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-btn);
+    background: linear-gradient(var(--fog-2), var(--fog-2)) right center / 0% 100% no-repeat, #fff;
+    transform: skewX(var(--skew));
+    transition: background-size .4s var(--ease), background-color .25s;
+}
+.wx-filter__n { font-variant-numeric: tabular-nums; }
+.wx-filter:hover::before { background-position: left center; background-size: 100% 100%; }
+.wx-filter.is-active { color: #fff; }
+.wx-filter.is-active::before { background: var(--ink); }
+/* phones: one row that scrolls sideways instead of a stack of six buttons */
+@media (max-width: 640px) {
+    .wx-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: calc(-1 * var(--gutter));
+        padding: 5px calc(var(--gutter) - 5px);  /* 5px: the focus ring (2px at 3px offset) stays whole */
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+    }
+    .wx-filters::-webkit-scrollbar { display: none; }
+    .wx-filter { flex: none; min-height: 40px; padding: 0 17px; font-size: 14px; }
+}
+/* tablets and small laptops: six plates with their counts still fit one row at 1024px */
+@media (min-width: 641px) and (max-width: 1099px) {
+    .wx-filter { padding: 0 16px; font-size: 14px; }
+}
+/* shrinks to 220px before it drops below the filters */
+.wx-search { position: relative; flex: 1 1 220px; max-width: 280px; }
+.wx-search .wx-ico { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--mute); pointer-events: none; }
+.wx-search input {
+    width: 100%;
+    height: 46px;
+    padding: 0 6px 0 30px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid var(--line-2);
+    border-radius: 0;
+    font-size: 16px;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .2s;
+}
+.wx-search input::placeholder { color: var(--steel); }
+.wx-search input:focus { outline: none; border-bottom-color: var(--ink); }
+.wx-search input:focus-visible { box-shadow: 0 2px 0 var(--red); }
+
+/* Three cards to a row. The hover panel spills into the gutters, so its overhang is sized from them. */
+.wx-grid {
+    --gx: clamp(28px, 3vw, 44px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(64px, 6.4vw, 104px) var(--gx);
+}
+@media (max-width: 1023px) { .wx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Product card: a white sheet. The product stands in front of a slanted frame and breaks out of
+   it at the foot, hatched speed blocks peek in at the top edge, then come the Wellax line, the
+   big name and an info box: its two-part tag rides the top border on the left, "İncele" rides
+   the bottom border on the right. On hover a white panel with
+   a soft shadow rises behind it: a pseudo element, so the card's own box never moves under the
+   pointer, and nothing follows the pointer. */
+.wx-card { position: relative; display: flex; flex-direction: column; isolation: isolate; }
+.wx-card::before {
+    content: "";
+    position: absolute;
+    inset: -20px calc(-1 * min(20px, var(--gx, 40px) / 2 - 2px)) -42px;
+    z-index: -1;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .32), 0 16px 32px -18px rgba(0, 0, 0, .16);
+    opacity: 0;
+    transform: scale(.97);
+    transition: opacity .45s var(--ease), transform .55s var(--ease);
+}
+.wx-card__stage { position: relative; aspect-ratio: 1 / .9; }
+/* hatched blocks on the top edge, behind the frame */
+.wx-card__hatch { position: absolute; top: 0; right: 3%; width: 48%; height: 14%; display: flex; justify-content: flex-end; gap: 10px; }
+.wx-card__hatch i {
+    --hc: var(--line-2);
+    position: relative;
+    flex: none;
+    width: 64%;
+    overflow: hidden;
+    border-radius: 3px;
+    transform: skewX(var(--skew));
+}
+.wx-card__hatch i + i { width: 22%; }
+/* the stripes are one 22px period wider than the block, so on hover they can run with a transform
+   (no repaint) and loop seamlessly */
+.wx-card__hatch i::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: -22px; right: 0;
+    background: linear-gradient(135deg, var(--hc) 0 14%, transparent 14% 50%, var(--hc) 50% 64%, transparent 64%) 0 0 / 11px 11px;
+}
+.wx-card__frame {
+    position: absolute;
+    left: 11%; right: 11%; top: 12%; bottom: 17%;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(172deg, #FAFAFB 0%, #F0F0F3 100%);
+    transform: skewX(var(--skew));
+    overflow: hidden;
+    transition: border-color .35s var(--ease);
+}
+/* the frame is a glass pane: a fixed soft highlight and two thin reflections (they run along the
+   slant, since they are drawn inside the skewed frame); on hover one glare crosses it, together
+   with the glint on the product itself (.wx-cut__shine). Nothing follows the pointer. */
+.wx-card__frame::before,
+.wx-card__frame::after { content: ""; position: absolute; top: 0; bottom: 0; pointer-events: none; }
+.wx-card__frame::before {
+    left: 0; right: 0;
+    background:
+        radial-gradient(80% 60% at 6% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 72%),
+        linear-gradient(90deg, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, .5) 64.6%, rgba(255, 255, 255, 0) 71%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, .85) 74.4%, rgba(255, 255, 255, 0) 76%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -30px 46px -30px rgba(10, 10, 30, .1);
+}
+.wx-card__frame::after {
+    left: 0; width: 44%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55) 40%, #fff 62%, rgba(255, 255, 255, 0));
+    transform: translateX(-102%);
+}
+.wx-card__floor {
+    position: absolute;
+    left: 50%; bottom: 3.2%;
+    width: 50%; height: 5%;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .26), transparent);
+    transition: transform .5s var(--ease), opacity .5s var(--ease);
+}
+.wx-card__stage .wx-cutbox { position: absolute; left: 12%; right: 12%; bottom: 4.5%; height: 86%; transition: transform .55s var(--ease); }
+.wx-card__stage .wx-cutbox.is-wide { left: 15%; right: 15%; height: 70%; }
+/* no photo: the icon and "Görsel yok" sit inside the card's own slanted frame */
+.wx-card__stage .wx-noimg { left: 11%; right: 11%; top: 12%; bottom: 17%; width: auto; aspect-ratio: auto; transform: none; }
+.wx-card__stage .wx-noimg::before { display: none; }
+.wx-card__badges { position: absolute; z-index: 2; top: 12px; left: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.wx-card__type { font-size: 13.5px; font-weight: 700; color: var(--red); font-stretch: 106%; }
+
+.wx-card__body { display: flex; flex-direction: column; flex: 1; padding-top: clamp(20px, 2vw, 28px); }
+.wx-card__brand { display: block; width: clamp(70px, 6.2vw, 92px); height: auto; }
+.wx-card__title {
+    margin-top: 10px;
+    font-size: clamp(28px, 2.75vw, 42px);
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+/* the name is the card's one link; its box covers the whole card, and from two wide columns up
+   also everything the hover panel shows, the "İncele" plate hanging below the edge included
+   (it stays inside the gaps: 20 + 42px < the 64px row gap, each side < half the column gap) */
+.wx-card__link::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+@media (min-width: 561px) {
+    .wx-card__link::after { inset: -20px calc(-1 * min(20px, var(--gx, 40px) / 2 - 2px)) -42px; }
+}
+@supports selector(:has(*)) {
+    .wx-card__link:focus-visible { outline: none; }
+    .wx-card:has(.wx-card__link:focus-visible)::before { opacity: 1; transform: none; outline: 2px solid var(--red); outline-offset: 0; }
+}
+.wx-card__info {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 30px clamp(16px, 1.6vw, 24px) 38px;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    transition: border-color .35s var(--ease);
+}
+/* two-part tag on the box's top border: the pack group, then the product type */
+.wx-card__tag { position: absolute; top: 0; left: 10px; display: flex; padding: 0 5px; background: #fff; transform: translateY(-50%); }
+.wx-card__tag span {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    font-stretch: 106%;
+    white-space: nowrap;
+    color: var(--ink);
+    transition: color .3s var(--ease);
+}
+.wx-card__tag span::before {
+    content: "";
+    position: absolute;
+    inset: 0 3px;
+    z-index: -1;
+    border-radius: 5px;
+    background: var(--fog-2);
+    transform: skewX(var(--skew));
+    transition: background-color .3s var(--ease);
+}
+.wx-card__tag span:first-child { color: #fff; }
+.wx-card__tag span:first-child::before { background: var(--mute); }
+.wx-card__tag span + span { margin-left: -2px; }
+.wx-card__summary {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--mute);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+.wx-card__foot { margin-top: auto; }
+.wx-card__specs { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.wx-card__specs dt { font-size: 12.5px; font-weight: 600; color: var(--mute); }
+.wx-card__specs dd { font-size: 15.5px; font-weight: 750; font-stretch: 106%; font-variant-numeric: tabular-nums; }
+/* "İncele": a small slanted plate on the box's bottom border (a white ring cuts the line) */
+.wx-card__go {
+    position: absolute;
+    right: clamp(10px, 1.3vw, 18px);
+    bottom: 0;
+    z-index: 1;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    transform: translateY(50%);
+    padding: 0 20px;
+    font-size: 14px;
+    font-weight: 700;
+    font-stretch: 106%;
+    color: #fff;
+}
+.wx-card__go::before {
+    content: "";
+    position: absolute;
+    inset: 0 5px;
+    z-index: -1;
+    border-radius: var(--r-btn);
+    background: linear-gradient(var(--red), var(--red)) left center / 0% 100% no-repeat, var(--ink);
+    box-shadow: 0 0 0 5px #fff;
+    transform: skewX(var(--skew));
+    transition: background-size .45s var(--ease);
+}
+.wx-card__go .wx-ico { transition: transform .3s var(--ease); }
+@media (any-hover: hover) {
+    .wx-card:hover::before { opacity: 1; transform: none; }
+    .wx-card:hover .wx-card__frame { border-color: var(--ink); }
+    .wx-card:hover .wx-cutbox { transform: translate3d(0, -12px, 0); }
+    .wx-card:hover .wx-card__floor { transform: translateX(-50%) scale(.8); opacity: .6; }
+    .wx-card:hover .wx-card__hatch i { --hc: var(--red); }
+    .wx-card:hover .wx-card__tag span:first-child::before { background: var(--red); }
+    .wx-card:hover .wx-card__tag span + span { color: #fff; }
+    .wx-card:hover .wx-card__tag span + span::before { background: var(--ink); }
+    .wx-card:hover .wx-card__info { border-color: var(--line-2); }
+    .wx-card:hover .wx-card__go::before { background-size: 100% 100%; }
+    .wx-card:hover .wx-card__go .wx-ico--move { transform: translateX(4px); }
+}
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+    .wx-card:hover .wx-card__hatch i::before { animation: wx-hatch 1s linear infinite; }
+    .wx-card:hover .wx-card__frame::after { animation: wx-glare 1.1s var(--sweep) both; }
+}
+@keyframes wx-hatch { to { transform: translateX(22px); } }
+@keyframes wx-glare { from { transform: translateX(-102%); } to { transform: translateX(240%); } }
+
+/* product glint: the light band inside every product picture, clipped to the silhouette, crosses
+   it once when a product block is hovered (--shine-x, set by cutSVG, carries it all the way).
+   It never takes the pointer: passing under a resting cursor it would re-target the hover and
+   restart itself. */
+.wx-cut__shine { pointer-events: none; }
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+    .wx-card:hover .wx-cut__shine,
+    .wx-group:hover .wx-cut__shine,
+    .wx-tile:hover .wx-cut__shine,
+    .wx-lineup__item:hover .wx-cut__shine,
+    .wx-mega__card:hover .wx-cut__shine { animation: wx-glint 1.1s var(--sweep) .1s both; }
+}
+@keyframes wx-glint {
+    from { transform: skewX(-14deg); }
+    to { transform: translateX(var(--shine-x, 2400px)) skewX(-14deg); }
+}
+/* narrow two-column cards (561-640px): the longest name keeps to one line and the widest tag
+   stays inside its box */
+@media (min-width: 561px) and (max-width: 640px) {
+    .wx-card__title { font-size: clamp(22px, 4.1vw, 28px); }
+    .wx-card__tag { left: 6px; }
+    .wx-card__tag span { padding: 0 10px; }
+}
+/* related products: four cards fill two rows of two; with three columns the fourth stays out */
+@media (min-width: 1024px) { .wx-grid--related > .wx-card:nth-child(4) { display: none; } }
+/* phones: two narrow columns, so the card keeps the picture, the name and the type */
+@media (max-width: 560px) {
+    .wx-grid { --gx: 14px; row-gap: 44px; }
+    /* the hover panel and the click area are the same box (sideways each stays inside half the gap) */
+    .wx-card::before { inset: -8px -6px; }
+    .wx-card__link::after { inset: -8px -6px; }
+    .wx-card__body { padding-top: 14px; }
+    .wx-card__brand { width: 56px; }
+    .wx-card__title { margin-top: 6px; font-size: clamp(18px, 5.1vw, 24px); letter-spacing: -.025em; }
+    /* a name on two lines would push its tag below the neighbour's: the tags line up at the foot */
+    .wx-card__info { margin-top: 10px; padding: 0; border: 0; gap: 0; justify-content: flex-end; }
+    .wx-card__tag { position: static; padding: 0; transform: none; }
+    .wx-card__tag span:first-child, .wx-card__summary, .wx-card__foot { display: none; }
+    .wx-card__tag span + span { margin-left: -3px; }
+    .wx-card__tag span { min-height: 24px; padding: 0 10px; font-size: 12px; white-space: normal; }
+}
+
+.wx-empty { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 72px 24px; border: 1px dashed var(--line-2); }
+.wx-empty strong { font-size: 22px; font-weight: 800; font-stretch: 110%; }
+.wx-empty p { color: var(--mute); }
+.wx-catalog__more { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; margin-top: clamp(56px, 6vw, 88px); }
+.is-hidden { display: none !important; }
+
+/* =====================================================================
+   DIFFERENCE (black): bento
+   Seven tiles in reading order: production photo, dilution calculator,
+   the three product groups (the old tabs' content and links), the red
+   fason tile and technical support. Dark glass over the section's aurora
+   with hairline edges. Hover or keyboard focus lights a tile's top edge;
+   a product group lifts its cut-outs and slides hatch into its frame.
+   The calculator draws the ratio as hatch: one red bar (product), N light
+   bars (water). Nothing follows the pointer.
+   ===================================================================== */
+.wx-diff__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .18em; }
+.wx-diff__title img { height: .66em; width: auto; display: inline-block; }
+/* Windows contrast themes drop author colours, which would leave the chosen filter looking like the
+   rest: give it the system highlight plate (the calculator's own rules follow its styles below) */
+@media (forced-colors: active) {
+    .wx-filter.is-active { forced-color-adjust: none; color: HighlightText; }
+    .wx-filter.is-active::before { background: Highlight; border-color: Highlight; box-shadow: none; }
+}
+
+/* Grid: one column on phones; six on tablets (photo and calculator full width, the rest in pairs);
+   twelve on desktops: [photo 5 | calculator 7], [three groups], [fason 7 | support 5]. From 1081 to
+   1279 px the photo and the calculator take a full row each. DOM order is the reading order. */
+.wx-bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 1.1vw, 16px); }
+@media (min-width: 561px) {
+    .wx-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .wx-bento > * { grid-column: span 6; }
+    .wx-bento > .wx-group, .wx-bento > .wx-bento__red { grid-column: span 3; }
+}
+@media (min-width: 1081px) {
+    .wx-bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .wx-bento > * { grid-column: span 12; }
+    .wx-bento > .wx-group { grid-column: span 4; }
+    .wx-bento > .wx-bento__red { grid-column: span 7; }
+    .wx-bento > .wx-bento__help { grid-column: span 5; }
+}
+@media (min-width: 1280px) {
+    .wx-bento > .wx-bento__photo { grid-column: span 5; }
+    .wx-bento > .wx-dose { grid-column: span 7; }
+}
+
+/* Tile: dark glass and a hairline edge; a soft red glare from the top and a light bar along the top
+   edge on hover or keyboard focus. Every tile is a size container (poster type is fitted in cqi). */
+.wx-bento__tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    container-type: inline-size;
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    padding: clamp(22px, 2.5vw, 36px);
+    color: #fff;
+    background: linear-gradient(155deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025) 46%, rgba(255, 255, 255, .012));
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    transition: border-color .35s var(--ease);
+}
+.wx-bento__tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(70% 60% at 50% 0%, rgba(255, 58, 47, .22), rgba(255, 58, 47, 0) 70%);
+    opacity: 0;
+    transition: opacity .45s var(--ease);
+}
+.wx-bento__tile::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--red), var(--red-hi) 55%, rgba(255, 58, 47, 0));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform .6s var(--ease);
+    pointer-events: none;
+}
+/* .reveal sets the tiles' transition list (see REVEAL): keep the edge fade in it, and leave
+   opacity and transform to GSAP when it runs the entrance */
+@media (prefers-reduced-motion: no-preference) {
+    .js .wx-bento__tile.reveal { transition: opacity .9s var(--ease), transform .9s var(--ease), border-color .35s var(--ease); }
+    .wx-motion .wx-bento__tile.reveal { transition: border-color .35s var(--ease); }
+}
+.wx-bento__tile:focus-within { border-color: rgba(255, 255, 255, .24); }
+.wx-bento__tile:focus-within::before { opacity: 1; }
+.wx-bento__tile:focus-within::after { transform: scaleX(1); }
+@media (any-hover: hover) {
+    .wx-bento__tile:hover { border-color: rgba(255, 255, 255, .24); }
+    .wx-bento__tile:hover::before { opacity: 1; }
+    .wx-bento__tile:hover::after { transform: scaleX(1); }
+}
+.wx-bento__kicker { font-size: 12.5px; font-weight: 800; font-stretch: 112%; letter-spacing: .08em; text-transform: uppercase; color: var(--red-hi); }
+.wx-bento__title { font-size: clamp(23px, 2vw, 30px); font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; }
+.wx-bento__text { max-width: 34em; font-size: 15.5px; line-height: 1.55; color: var(--steel); text-wrap: pretty; }
+.wx-bento__poster > span { display: block; }
+/* photo and fason tiles: one link whose box covers the whole tile; its focus ring goes round the tile */
+.wx-bento__cover::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+@supports selector(:has(*)) {
+    .wx-bento__cover:focus-visible { outline: none; }
+    .wx-bento__tile:has(.wx-bento__cover:focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; }
+    .wx-bento__red:has(.wx-bento__cover:focus-visible) { outline-color: #fff; }
+}
+
+/* 1 · Production photo: the line's cans behind a dark shade, poster type on its darkest corner */
+.wx-bento__photo {
+    min-height: clamp(300px, 34vw, 500px);
+    align-content: end;
+    background: #000;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.wx-bento__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: transform 1.2s var(--ease); }
+.wx-bento__photo::before { opacity: 1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, .86) 92%), linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 75%); }
+.wx-bento__photo .wx-bento__poster { font-size: min(clamp(38px, 4.2vw, 64px), 11cqi); }
+.wx-bento__photo .wx-bento__text { max-width: 26em; color: rgba(255, 255, 255, .84); }
+.wx-bento__photo .wx-arrowlink { justify-self: start; }
+@media (any-hover: hover) { .wx-bento__photo:hover .wx-bento__img { transform: scale(1.04); } }
+
+/* 2 · Calculator: product plates (a radio group), the water slider, the result in poster digits and
+   the ratio bar. Two columns once the tile is 600px wide. */
+.wx-dose__grid { display: grid; gap: 24px; }
+.wx-dose__in { display: grid; gap: 18px; align-content: start; }
+.wx-dose__in .wx-bento__title { margin-top: -6px; }
+.wx-dose__field { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 10px; }
+.wx-dose__label { padding: 0; font-size: 13.5px; font-weight: 700; color: rgba(255, 255, 255, .82); }
+.wx-dose__opts { display: grid; gap: 6px; margin-inline: -6px; }
+.wx-dose__opt { position: relative; display: block; cursor: pointer; }
+.wx-dose__opt input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.wx-dose__opt > span {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 24px;
+    font-size: 15px;
+    font-weight: 700;
+    font-stretch: 106%;
+    color: rgba(255, 255, 255, .8);
+    transition: color .2s;
+}
+.wx-dose__opt > span::before {
+    content: "";
+    position: absolute;
+    inset: 0 6px;
+    z-index: -1;
+    border: 1px solid var(--wline-2);
+    border-radius: var(--r-btn);
+    background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)) right center / 0% 100% no-repeat;
+    transform: skewX(var(--skew));
+    transition: background-size .4s var(--ease), background-color .25s, border-color .25s, box-shadow .25s;
+}
+.wx-dose__opt b { font-weight: inherit; }
+.wx-dose__opt em { font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--steel); transition: color .2s; }
+.wx-dose__opt:hover > span { color: #fff; }
+.wx-dose__opt:hover > span::before { background-position: left center; background-size: 100% 100%; }
+.wx-dose__opt input:checked + span, .wx-dose__opt input:checked + span em { color: #fff; }
+.wx-dose__opt input:checked + span::before { background: var(--red); border-color: var(--red); box-shadow: 0 10px 30px -10px rgba(225, 6, 0, .7); }
+/* the focus ring follows the slanted plate */
+.wx-dose__opt input:focus-visible + span::before { outline: 2px solid var(--red-hi); outline-offset: 3px; }
+.wx-dose__opt input:checked:focus-visible + span::before { outline-color: #fff; }
+.wx-dose__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.wx-dose__val { font-size: 21px; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+/* the fill ends under the thumb's centre: 13px + f x (track - 26px) */
+.wx-dose__range {
+    --f: .1837;
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.wx-dose__range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--red), var(--red-hi)) 0 0 / calc(13px + var(--f) * (100% - 26px)) 100% no-repeat, rgba(255, 255, 255, .16);
+}
+.wx-dose__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 32px;
+    margin-top: -13px;
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
+    transform: skewX(var(--skew));
+    box-shadow: 0 0 0 5px rgba(225, 6, 0, .3), 0 8px 18px rgba(0, 0, 0, .55);
+    transition: box-shadow .25s var(--ease);
+}
+.wx-dose__range:active::-webkit-slider-thumb { box-shadow: 0 0 0 9px rgba(225, 6, 0, .34), 0 8px 18px rgba(0, 0, 0, .55); }
+.wx-dose__range::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .16); }
+.wx-dose__range::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--red); }
+.wx-dose__range::-moz-range-thumb { width: 26px; height: 32px; border: 0; border-radius: 6px; background: #fff; transform: skewX(var(--skew)); box-shadow: 0 0 0 5px rgba(225, 6, 0, .3), 0 8px 18px rgba(0, 0, 0, .55); }
+.wx-dose__range:focus-visible { outline: 2px solid var(--red-hi); outline-offset: 4px; }
+.wx-dose__scale { display: flex; justify-content: space-between; margin-top: -6px; font-size: 12.5px; font-weight: 650; color: var(--steel); }
+/* result on top; the pack line and the product link sit at the foot of the column */
+.wx-dose__out { container-type: inline-size; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 1px solid var(--wline); }
+.wx-dose__yield, .wx-dose__yield[hidden] + .wx-dose__link { margin-top: auto; }
+@container (min-width: 600px) {
+    .wx-dose__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+    .wx-dose__in { padding-right: clamp(26px, 3.2vw, 48px); }
+    .wx-dose__out { padding: 0 0 0 clamp(26px, 3.2vw, 48px); border-top: 0; border-left: 1px solid var(--wline); }
+}
+.wx-dose__sum { display: grid; gap: 2px; }
+.wx-dose__for { font-size: 15px; font-weight: 650; color: var(--steel); }
+.wx-dose__amount { display: flex; align-items: baseline; gap: .12em; font-size: min(clamp(64px, 7vw, 116px), 27cqi); line-height: .92; white-space: nowrap; }
+.wx-dose__num { font-variant-numeric: tabular-nums; padding-right: .04em; }
+.wx-dose__unit { font-size: .3em; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; }
+.wx-dose__name { margin-top: 6px; font-size: 15px; font-weight: 750; font-stretch: 106%; color: var(--red-hi); }
+@keyframes wx-dose-pop { from { opacity: .3; transform: translateY(10px); } }
+.wx-dose__bar { --gap: 5px; display: flex; gap: var(--gap); height: 34px; margin-top: 4px; padding-inline: 5px; }
+.wx-dose__bar.is-fine { --gap: 2px; }
+.wx-dose__bar i { flex: 1 1 0; min-width: 0; border-radius: 3px; background: linear-gradient(180deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .14)); transform: skewX(var(--skew)); }
+.wx-dose__bar .is-prod { background: linear-gradient(180deg, var(--red-hi), var(--red)); box-shadow: 0 0 16px rgba(255, 58, 47, .6); }
+@keyframes wx-dose-bar { from { opacity: 0; transform: skewX(var(--skew)) scaleY(.3); } }
+/* a new product redraws the bar left to right and lifts the number (not with reduced motion: the
+   global rule there shortens durations but would keep the stagger delays) */
+@media (prefers-reduced-motion: no-preference) {
+    .wx-dose__amount.is-anim { animation: wx-dose-pop .5s var(--ease) both; }
+    .wx-dose__bar.is-anim i { animation: wx-dose-bar .5s var(--ease) both; animation-delay: calc(var(--i) * var(--step, 6ms)); }
+}
+.wx-dose__legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; font-weight: 650; color: rgba(255, 255, 255, .84); }
+.wx-dose__key { display: inline-flex; align-items: center; gap: 9px; }
+.wx-dose__key::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 2px; background: rgba(255, 255, 255, .3); transform: skewX(var(--skew)); }
+.wx-dose__key--prod::before { background: var(--red-hi); box-shadow: 0 0 10px rgba(255, 58, 47, .7); }
+.wx-dose__yield { padding-top: 14px; border-top: 1px solid var(--wline); font-size: 14.5px; line-height: 1.5; color: var(--steel); }
+.wx-dose__link { align-self: flex-start; color: #fff; }
+.wx-dose__ui[hidden], .wx-dose__yield[hidden] { display: none; }
+html:not(.js) .wx-dose__ui { display: none; }
+/* contrast themes: the chosen product on the highlight plate; slider, ratio bar and legend keys in
+   system colours (they carry meaning, so they keep their own paint) */
+@media (forced-colors: active) {
+    .wx-dose__opt input:checked + span, .wx-dose__opt input:checked + span em { forced-color-adjust: none; color: HighlightText; }
+    .wx-dose__opt input:checked + span::before { background: Highlight; border-color: Highlight; box-shadow: none; }
+    .wx-dose__range, .wx-dose__bar, .wx-dose__key::before { forced-color-adjust: none; }
+    .wx-dose__range::-webkit-slider-runnable-track { background: linear-gradient(Highlight, Highlight) 0 0 / calc(13px + var(--f) * (100% - 26px)) 100% no-repeat, GrayText; }
+    .wx-dose__range::-webkit-slider-thumb { background: CanvasText; box-shadow: none; }
+    .wx-dose__range::-moz-range-track { background: GrayText; }
+    .wx-dose__range::-moz-range-progress { background: Highlight; }
+    .wx-dose__range::-moz-range-thumb { background: CanvasText; box-shadow: none; }
+    .wx-dose__bar i, .wx-dose__key::before { background: GrayText; box-shadow: none; }
+    .wx-dose__bar .is-prod, .wx-dose__key--prod::before { background: Highlight; }
+}
+
+/* 3-5 · Product groups: name and one line on the left, cut-outs on a slanted frame on the right,
+   then one link per item (the old tab panels' targets) */
+/* the link lists start at the same height in tiles that sit side by side (the stage sets row 1) */
+.wx-group { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); grid-template-rows: auto 1fr; column-gap: 14px; row-gap: 18px; }
+.wx-group__head { display: grid; gap: 10px; align-content: start; }
+.wx-group__title { padding-top: 4px; font-size: min(clamp(28px, 2.6vw, 38px), 9cqi); }
+.wx-group__text { font-size: 15px; line-height: 1.5; color: var(--steel); text-wrap: pretty; }
+.wx-group__stage {
+    position: relative;
+    height: clamp(150px, 13vw, 190px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8%;
+    padding-bottom: 8px;
+}
+.wx-group__frame {
+    position: absolute;
+    left: 12%;
+    right: 6%;
+    top: 16%;
+    bottom: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 10px;
+    transform: skewX(var(--skew));
+    transition: border-color .35s var(--ease);
+}
+.wx-group__frame::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -24px;
+    right: 0;
+    background: repeating-linear-gradient(-55deg, rgba(255, 58, 47, .5) 0 2px, transparent 2px 9px);
+    opacity: 0;
+    transform: translateX(-18px);
+    transition: opacity .45s var(--ease), transform .8s var(--ease);
+}
+.wx-group__stage::after {
+    content: "";
+    position: absolute;
+    left: 16%;
+    right: 8%;
+    bottom: 0;
+    height: 16px;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0));
+}
+.wx-group__stage .wx-cutbox { position: relative; z-index: 1; flex: 0 1 auto; min-width: 0; height: 94%; aspect-ratio: var(--ar, .4); transition: transform .6s var(--ease); }
+.wx-group__stage .wx-cutbox + .wx-cutbox { height: 72%; transition-delay: .06s; }
+.wx-group__links { grid-column: 1 / -1; align-self: start; border-top: 1px solid var(--wline); }
+.wx-group__links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 48px;
+    padding: 6px 2px;
+    border-bottom: 1px solid var(--wline);
+    font-size: 15.5px;
+    font-weight: 650;
+    font-stretch: 104%;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, .9);
+    transition: color .2s;
+}
+.wx-group__links li:last-child a { border-bottom: 0; }
+.wx-group__links .wx-ico { width: 18px; height: 18px; color: var(--steel); transition: transform .3s var(--ease), color .2s; }
+.wx-group__links a:hover, .wx-group__links a:focus-visible { color: var(--red-hi); }
+.wx-group__links a:hover .wx-ico, .wx-group__links a:focus-visible .wx-ico { color: var(--red-hi); transform: translateX(4px); }
+.wx-group:focus-within .wx-group__frame { border-color: rgba(255, 58, 47, .75); }
+.wx-group:focus-within .wx-group__frame::before { opacity: 1; transform: none; }
+.wx-group:focus-within .wx-group__stage .wx-cutbox { transform: translate3d(0, -10px, 0); }
+@media (any-hover: hover) {
+    .wx-group:hover .wx-group__frame { border-color: rgba(255, 58, 47, .75); }
+    .wx-group:hover .wx-group__frame::before { opacity: 1; transform: none; }
+    .wx-group:hover .wx-group__stage .wx-cutbox { transform: translate3d(0, -10px, 0); }
+}
+
+/* 6 · Fason (the one red tile): race-stripe gradient, hatch and a slanted arrow plate */
+.wx-bento__red {
+    min-height: clamp(240px, 22vw, 300px);
+    align-content: end;
+    background: linear-gradient(205deg, #FF3A2F 0%, var(--red) 28%, #A30400 100%);
+    border-color: rgba(255, 255, 255, .22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 30px 70px -40px rgba(225, 6, 0, .8);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.wx-bento__red::before { background: linear-gradient(205deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .26)); }
+.wx-bento__red::after { background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0)); }
+.wx-bento__red .wx-bento__kicker { padding-right: 72px; color: #fff; }
+.wx-bento__red .wx-bento__poster { max-width: 12em; font-size: min(clamp(32px, 3.5vw, 54px), 8.6cqi); }
+/* two lines ("FASON AEROSOL" is 11.25 em); a narrow tile takes the narrow cut (7.95 em) */
+@container (max-width: 380px) { .wx-bento__red .wx-bento__poster { font-stretch: 85%; font-size: min(32.8px, 12cqi); } }
+.wx-bento__red .wx-bento__text { max-width: 30em; color: rgba(255, 255, 255, .92); }
+.wx-bento__stripes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.wx-bento__stripes i { position: absolute; top: -14%; transform: skewX(var(--skew)); }
+.wx-bento__stripes i:first-child { right: 9%; bottom: 34%; width: 30%; background: repeating-linear-gradient(-55deg, rgba(0, 0, 0, .2) 0 2px, transparent 2px 10px); transition: transform .9s var(--ease); }
+.wx-bento__stripes i:last-child { right: 43%; bottom: 52%; width: 5px; background: rgba(255, 255, 255, .3); display: none; }
+@container (min-width: 600px) { .wx-bento__stripes i:last-child { display: block; } }
+.wx-bento__go { position: absolute; top: clamp(20px, 2.4vw, 32px); right: clamp(20px, 2.4vw, 32px); width: 60px; height: 48px; display: grid; place-items: center; color: var(--ink); isolation: isolate; transition: color .3s var(--ease); }
+.wx-bento__go::before { content: ""; position: absolute; inset: 0 6px; z-index: -1; border-radius: var(--r-btn); background: #fff; transform: skewX(var(--skew)); transition: background-color .3s var(--ease); }
+.wx-bento__go .wx-ico { width: 22px; height: 22px; transition: transform .35s var(--ease); }
+.wx-bento__red:focus-within .wx-bento__go { color: #fff; }
+.wx-bento__red:focus-within .wx-bento__go::before { background: var(--ink); }
+.wx-bento__red:focus-within .wx-bento__go .wx-ico { transform: translateX(4px); }
+@media (any-hover: hover) {
+    .wx-bento__red:hover { border-color: rgba(255, 255, 255, .45); }
+    .wx-bento__red:hover .wx-bento__go { color: #fff; }
+    .wx-bento__red:hover .wx-bento__go::before { background: var(--ink); }
+    .wx-bento__red:hover .wx-bento__go .wx-ico { transform: translateX(4px); }
+    .wx-bento__red:hover .wx-bento__stripes i:first-child { transform: skewX(var(--skew)) translateX(-14px); }
+}
+
+/* 7 · Technical support: two lines, the phone number big, the support page link */
+.wx-bento__help { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.wx-bento__help-text { display: grid; gap: 8px; align-content: start; }
+.wx-bento__help-links { grid-column: 1 / -1; display: grid; justify-items: start; gap: 2px; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--wline); }
+.wx-bento__phone { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: clamp(22px, 2vw, 28px); font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; font-variant-numeric: tabular-nums; transition: color .2s; }
+.wx-bento__phone .wx-ico { width: 20px; height: 20px; color: var(--red-hi); }
+.wx-bento__phone:hover { color: var(--red-hi); }
+.wx-bento__help small { font-size: 14px; color: var(--steel); }
+.wx-bento__help .wx-arrowlink { margin-top: 8px; }
+@media (min-width: 700px) and (max-width: 1080px) {
+    .wx-bento__help { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 28px; }
+    .wx-bento__help-links { grid-column: auto; margin: 0; padding: 0 0 0 28px; border-top: 0; border-left: 1px solid var(--wline); }
+}
+@media (max-width: 560px) {
+    .wx-bento__photo { min-height: 320px; }
+    .wx-group__stage { height: 150px; }
+}
+
+/* =====================================================================
+   STEPS (a real sequence)
+   ===================================================================== */
+/* Three equal cards. Each card is a subgrid over the same four rows (visual, title, text,
+   products), so titles, texts and chips line up across the cards whatever their length.
+   A track above the cards fills red as the section scrolls past and lights each step. */
+.wx-steps {
+    --fill: 1;
+    --pad: clamp(22px, 2vw, 32px);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    column-gap: clamp(14px, 1.8vw, 26px);
+    padding-top: 42px;
+}
+.wx-steps::before,
+.wx-steps::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+}
+.wx-steps::before { background: var(--line); }
+.wx-steps::after {
+    background: linear-gradient(90deg, var(--red-deep), var(--red) 30%, var(--red-hi));
+    transform-origin: 0 50%;
+    transform: scaleX(var(--fill));
+}
+.wx-step {
+    position: relative;
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 14px;
+    padding: 0 var(--pad) clamp(26px, 2.4vw, 34px);
+    background: linear-gradient(180deg, #F4F4F6, #ECECEF);
+    isolation: isolate;
+}
+/* node on the track */
+.wx-step::before {
+    content: "";
+    position: absolute;
+    left: var(--pad);
+    top: -49px;
+    width: 16px;
+    height: 16px;
+    background: var(--red);
+    border: 2px solid var(--red);
+    box-shadow: 0 0 0 5px rgba(225, 6, 0, .14);
+    transform: skewX(var(--skew));
+    transition: background-color .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease);
+}
+.wx-motion .wx-step:not(.is-lit)::before { background: #fff; border-color: var(--line-2); box-shadow: 0 0 0 5px rgba(225, 6, 0, 0); }
+.wx-step__top {
+    position: relative;
+    height: clamp(210px, 19vw, 270px);
+    margin-inline: calc(-1 * var(--pad));
+    background: radial-gradient(120% 95% at 60% 18%, #FDFDFE 0%, #F0F0F2 50%, #DEDEE3 100%);
+    overflow: hidden;
+}
+.wx-step__no {
+    position: absolute;
+    left: var(--pad);
+    top: clamp(16px, 1.6vw, 24px);
+    z-index: 1;
+    font-size: clamp(76px, 7.6vw, 120px);
+    color: transparent;
+    background: repeating-linear-gradient(-55deg, rgba(225, 6, 0, .55) 0 2px, transparent 2px 8px);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1.5px var(--red);
+    padding-right: .08em;
+    transition: -webkit-text-stroke-color .5s var(--ease), opacity .5s var(--ease);
+}
+.wx-motion .wx-step:not(.is-lit) .wx-step__no { -webkit-text-stroke-color: var(--line-2); background-image: none; }
+.wx-step__media { position: absolute; right: 9%; top: 13%; bottom: 9%; width: 48%; z-index: 1; }
+.wx-step__media .wx-cutbox { position: absolute; inset: 0; transition: transform .6s var(--ease); }
+.wx-step__media::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -3%;
+    height: 7%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .3), transparent);
+}
+.wx-step__title { padding-top: 22px; font-size: clamp(21px, 1.7vw, 25px); font-weight: 800; font-stretch: 112%; letter-spacing: -.018em; line-height: 1.15; text-wrap: balance; }
+.wx-step__text { color: var(--mute); font-size: 16px; line-height: 1.55; }
+.wx-step__chips { display: flex; flex-wrap: wrap; align-content: end; gap: 6px 0; margin-left: -3px; padding-top: 6px; }
+.wx-step__chips .wx-chip::before { background: #fff; }
+.wx-step__chips a.wx-chip:hover::before { background: var(--red); }
+.wx-step:hover .wx-step__media .wx-cutbox { transform: translate3d(0, -8px, 0); }
+@media (max-width: 900px) {
+    .wx-steps { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 16px; padding-top: 0; }
+    .wx-steps::before, .wx-steps::after, .wx-step::before { display: none; }
+    .wx-step { grid-row: auto; grid-template-rows: none; }
+}
+
+/* =====================================================================
+   SHOWCASE
+   ===================================================================== */
+.wx-show { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.wx-show__item { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #000; color: #fff; isolation: isolate; }
+.wx-show__media { position: absolute; left: 0; right: 0; top: -7%; bottom: -7%; z-index: -2; }
+.wx-show__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.wx-show__item::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 35%, rgba(0, 0, 0, .86)); }
+.wx-show__text { position: absolute; left: clamp(22px, 3vw, 44px); right: clamp(22px, 3vw, 44px); bottom: clamp(22px, 3vw, 40px); display: grid; gap: 10px; container-type: inline-size; }
+/* two lines: "OTOMOBİL BAKIMINDA" is the longer line of both titles (15 em at the poster width,
+   10.8 em at 85 %); a narrow card switches to the narrow cut at the size the wide one ends on */
+.wx-show__text h3 { font-size: min(42px, calc(100cqi / 15.5)); }
+@container (max-width: 465px) { .wx-show__text h3 { font-stretch: 85%; font-size: min(30px, calc(100cqi / 11.16)); } }
+.wx-show__text p { color: rgba(255, 255, 255, .8); max-width: 30em; }
+.wx-show__item:hover img { transform: scale(1.04); }
+@media (max-width: 820px) { .wx-show { grid-template-columns: 1fr; } }
+
+/* =====================================================================
+   CTA band
+   ===================================================================== */
+/* Black poster band: hatched background word, red race stripes and a product line-up
+   standing on the stripe; copy, three perks and the actions on the left. */
+.wx-cta { position: relative; background: #000; color: #fff; overflow: hidden; isolation: isolate; }
+.wx-cta__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.wx-cta__word {
+    position: absolute;
+    left: -1.5%;
+    bottom: -.12em;
+    font-size: clamp(110px, 19vw, 340px);
+    white-space: nowrap;
+    color: transparent;
+    background: repeating-linear-gradient(-55deg, rgba(255, 255, 255, .13) 0 2px, transparent 2px 10px);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, .1);
+    padding-right: .1em;
+    user-select: none;
+}
+/* in high contrast the hatched word turns into plain text that runs under the copy; it is decoration only */
+@media (forced-colors: active) { .wx-cta__word { display: none; } }
+.wx-cta__stripe {
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    right: -5%;
+    width: 33%;
+    background: linear-gradient(180deg, #FF3A2F 0%, var(--red) 42%, #8E0400 100%);
+    box-shadow: -30px 0 90px -20px rgba(225, 6, 0, .55);
+    transform: skewX(var(--skew));
+}
+.wx-cta__stripe::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 14%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .55) 40%, transparent);
+}
+.wx-cta__stripe--thin { right: 30.5%; width: 1.1%; background: var(--red); box-shadow: none; opacity: .95; }
+.wx-cta__stripe--thin::after { display: none; }
+.wx-cta__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(40px, 5vw, 88px); align-items: center; }
+.wx-cta__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: center; container-type: inline-size; }
+/* --fit = width of the title's longest word in em: the size never lets that word overflow the column */
+/* --fit: the longer of the title's two lines in em, plus 3 % (set on the element). A column
+   narrower than 520 px takes the narrow cut, .72 of the width, from the size the wide cut ends on. */
+.wx-cta__title { font-size: clamp(34px, 4.3vw, 68px); font-size: min(clamp(34px, 4.3vw, 68px), calc(100cqi / var(--fit, 6.8))); }
+@container (max-width: 520px) {
+    .wx-cta__title { font-stretch: 85%; font-size: min(clamp(34px, 4.3vw, 68px), calc(100cqi / (var(--fit, 6.8) * .72)), calc(520px / var(--fit, 6.8))); }
+}
+.wx-cta__text .t-lead { max-width: 32em; }
+.wx-perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 22px; padding-top: 24px; border-top: 1px solid var(--wline); }
+.wx-perks li { display: grid; gap: 6px; align-content: start; }
+.wx-perks b { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; line-height: 1.2; }
+.wx-perks b::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--red-hi); transform: skewX(var(--skew)); box-shadow: 0 0 12px rgba(255, 58, 47, .7); }
+.wx-perks span { font-size: 14.5px; line-height: 1.45; color: var(--steel); }
+.wx-cta__actions { padding-top: 4px; }
+/* a narrow text column (the band's own container) stacks the pair before it could run out of room */
+@container (max-width: 480px) {
+    .wx-cta__actions { display: grid; grid-auto-flow: row; grid-auto-columns: auto; width: calc(100% + 12px); max-width: none; margin-inline: -6px; }
+}
+.wx-cta__stage { position: relative; align-self: stretch; min-height: clamp(320px, 32vw, 480px); }
+.wx-cta__floor {
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    bottom: 9%;
+    height: 9%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .75), transparent);
+}
+.wx-cta__prod { position: absolute; bottom: 12%; height: var(--h, 70%); left: var(--x, 50%); transform: translateX(-50%); }
+.wx-cta__prod .wx-cutbox { height: 100%; aspect-ratio: var(--ar, .5); }
+.wx-cta__prod--1 { --h: 74%; --x: 52%; }
+.wx-cta__prod--2 { --h: 62%; --x: 22%; }
+.wx-cta__prod--3 { --h: 56%; --x: 81%; }
+.wx-cta__stage--solo .wx-cta__prod--1 { --h: 82%; --x: 54%; }
+@media (max-width: 900px) {
+    .wx-cta__inner { grid-template-columns: minmax(0, 1fr); }
+    .wx-cta__stripe { width: 46%; right: -18%; top: auto; bottom: -10%; height: 58%; }
+    .wx-cta__stripe--thin { right: 30%; width: 1.4%; }
+    .wx-cta__stage { min-height: 300px; }
+    .wx-perks { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+
+/* =====================================================================
+   PAGE HEADER (inner pages)
+   ===================================================================== */
+.wx-phead {
+    position: relative;
+    background: #000;
+    color: #fff;
+    padding-top: calc(var(--nav-h) + clamp(56px, 8vw, 120px));
+    padding-bottom: clamp(48px, 6vw, 88px);
+    overflow: hidden;
+    isolation: isolate;
+}
+.wx-phead::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% -30% 42%;
+    background: radial-gradient(45% 45% at 55% 55%, rgba(225, 6, 0, .3), transparent 70%);
+    z-index: -1;
+}
+.wx-phead__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 56px; }
+.wx-phead__title { font-size: clamp(46px, 8vw, 132px); font-size: min(clamp(46px, 8vw, 132px), calc((100vw - 2 * var(--gutter)) / var(--fit, 6.4))); }
+.wx-phead__line { display: block; }
+.wx-phead__lead { margin-top: 26px; max-width: 34em; color: var(--steel); font-size: clamp(17px, 1.4vw, 20px); }
+.wx-phead__meta { display: grid; gap: 6px; justify-items: end; text-align: right; font-size: 14px; color: var(--steel); }
+.wx-phead__meta strong { font-size: clamp(40px, 4.4vw, 64px); line-height: 1; color: #fff; font-weight: 900; font-stretch: 125%; font-style: italic; }
+.wx-crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--steel); margin-bottom: 26px; }
+/* a 45px tall tap area around the small crumb links, without moving the line */
+.wx-crumbs a { display: inline-block; padding-block: 15px; margin-block: -15px; transition: color .2s; }
+.wx-crumbs a:hover { color: #fff; }
+.wx-crumbs li + li::before { content: "/"; margin-right: 10px; opacity: .5; }
+@media (max-width: 760px) {
+    .wx-phead__inner { grid-template-columns: 1fr; }
+    .wx-phead__meta { justify-items: start; text-align: left; }
+}
+
+/* =====================================================================
+   PRODUCT POSTER (urun.html)
+   ===================================================================== */
+.wx-poster {
+    position: relative;
+    min-height: max(720px, min(100svh, 1060px));
+    background: var(--fog);
+    padding-top: var(--nav-h);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    isolation: isolate;
+}
+.wx-poster::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 42%;
+    background: linear-gradient(180deg, rgba(228, 228, 232, 0), #E2E2E6);
+    z-index: -2;
+}
+.wx-poster__top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 22px; font-size: 13.5px; color: var(--mute); position: relative; z-index: 2; }
+.wx-poster__top .wx-crumbs { margin: 0; color: var(--mute); }
+.wx-poster__top .wx-crumbs a:hover { color: var(--ink); }
+.wx-poster__no { font-weight: 800; font-stretch: 112%; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wx-poster__no em { font-style: normal; color: var(--red); }
+.wx-poster__stage { position: relative; display: grid; place-items: center; min-height: 0; padding-block: 3vh 1vh; }
+.wx-poster__word {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    white-space: nowrap;
+    font-size: var(--word-size, 15vw);
+    line-height: 1.1;
+    color: transparent;
+    background: repeating-linear-gradient(-55deg, rgba(0, 0, 0, .2) 0 2px, transparent 2px 9px);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1.5px rgba(0, 0, 0, .13);
+    padding: 0 .12em;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+}
+.wx-poster__word span { display: block; }
+.wx-poster__product { position: relative; height: clamp(340px, 56vh, 660px); aspect-ratio: var(--ar, .4); max-width: 84vw; }
+.wx-poster__product .wx-cutbox { position: absolute; inset: 0; }
+.wx-poster__product::after {
+    content: "";
+    position: absolute;
+    left: -4%; right: -4%; bottom: -2.6%; height: 6%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .34), transparent);
+    z-index: -1;
+}
+.wx-poster__product .wx-noimg { left: 50%; bottom: 4%; width: min(78%, 280px); height: 66%; aspect-ratio: auto; transform: translateX(-50%); gap: 14px; }
+.wx-poster__product .wx-noimg .wx-ico { width: 36px; height: 36px; }
+.wx-poster__product .wx-noimg span { font-size: 20px; font-weight: 800; color: var(--ink); }
+.wx-callout {
+    position: absolute;
+    top: var(--y);
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+.wx-callout::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 9px; height: 9px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 4px rgba(225, 6, 0, .16);
+}
+.wx-callout__line { width: clamp(44px, 7vw, 140px); height: 1px; background: rgba(0, 0, 0, .5); flex: none; }
+.wx-callout__text { display: grid; gap: 3px; padding: 0 14px; }
+.wx-callout__text b { font-weight: 800; font-stretch: 112%; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.wx-callout__text span { font-weight: 750; font-size: 15px; font-stretch: 106%; color: var(--ink); }
+.wx-callout--l { right: calc(100% - var(--inset, 8%)); flex-direction: row-reverse; text-align: right; }
+.wx-callout--l::before { right: -4.5px; }
+.wx-callout--r { left: calc(100% - var(--inset, 8%)); }
+.wx-callout--r::before { left: -4.5px; }
+.wx-poster__bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 22px 48px; padding-bottom: clamp(28px, 4vw, 52px); position: relative; z-index: 2; }
+.wx-poster__title {
+    margin-top: 10px;
+    max-width: 17em;
+    font-size: clamp(28px, 3.1vw, 48px);
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -.028em;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+.wx-poster__type { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 4px 0; margin-left: -3px; }
+.wx-poster__actions { justify-self: end; }
+.wx-poster__thumbs { display: flex; gap: 8px; margin-top: 18px; }
+.wx-thumb {
+    position: relative;
+    width: 56px; height: 70px;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 6px;
+    transition: border-color .2s;
+}
+.wx-thumb:hover { border-color: var(--ink); }
+.wx-thumb[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 -3px 0 var(--red); }
+.wx-thumb .wx-cutbox { width: 100%; height: 100%; }
+@media (max-width: 1080px) {
+    .wx-callout { display: none; }
+    .wx-poster__bottom { grid-template-columns: 1fr; }
+    .wx-poster__actions { justify-self: start; }
+}
+@media (max-width: 560px) {
+    .wx-poster__product { height: clamp(300px, 50vh, 460px); }
+    .wx-poster__top .wx-crumbs { display: none; }
+}
+
+/* Specs under the poster */
+.wx-specs { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 4.4vw, 72px); }
+.wx-specs__col { display: grid; gap: 18px; align-content: start; padding-top: 22px; border-top: 2px solid var(--ink); }
+.wx-specs__col p { color: var(--mute); }
+.wx-specs__list { display: grid; gap: 12px; }
+.wx-specs__list li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; color: #2B2B30; }
+.wx-specs__list li .wx-ico { color: var(--red); margin-top: 4px; width: 16px; height: 16px; }
+.wx-specs__table div { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.wx-specs__table div:first-child { padding-top: 0; }
+.wx-specs__table dt { color: var(--mute); }
+.wx-specs__table dd { font-weight: 700; text-align: right; }
+@media (max-width: 900px) { .wx-specs { grid-template-columns: 1fr; } }
+
+.wx-pager { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.wx-pager a { display: grid; gap: 10px; padding: clamp(26px, 3vw, 44px) 24px clamp(26px, 3vw, 44px) 0; align-content: start; }
+.wx-pager a + a { text-align: right; justify-items: end; border-left: 1px solid var(--line); padding: clamp(26px, 3vw, 44px) 0 clamp(26px, 3vw, 44px) 24px; }
+.wx-pager small { font-size: 13px; font-weight: 700; color: var(--mute); display: inline-flex; align-items: center; gap: 10px; }
+.wx-pager strong { font-size: clamp(18px, 2.2vw, 30px); font-weight: 900; font-style: italic; font-stretch: 125%; text-transform: uppercase; line-height: 1.1; transition: color .2s; }
+.wx-pager a:hover strong { color: var(--red); }
+
+.wx-missing { min-height: 72vh; display: grid; place-content: center; justify-items: center; gap: 20px; text-align: center; padding: calc(var(--nav-h) + 60px) var(--gutter) 80px; background: var(--fog); }
+
+/* =====================================================================
+   SUPPORT / ABOUT / CONTACT blocks (the page layouts live in wellax-pages.css)
+   ===================================================================== */
+.wx-table-wrap { overflow-x: auto; border-top: 2px solid var(--ink); }
+.wx-table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; }
+.wx-table th { padding: 18px 20px 18px 0; font-size: 12px; font-weight: 800; font-stretch: 112%; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--line); }
+.wx-table td { padding: 22px 20px 22px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; color: var(--mute); vertical-align: top; }
+.wx-table td:first-child a { font-weight: 750; font-stretch: 106%; color: var(--ink); transition: color .2s; }
+.wx-table td:first-child a:hover { color: var(--red); }
+.wx-ratio { font-weight: 800; font-stretch: 112%; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.wx-faq { border-top: 2px solid var(--ink); }
+.wx-faq details { border-bottom: 1px solid var(--line); }
+.wx-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(18px, 1.6vw, 22px);
+    font-weight: 750;
+    font-stretch: 108%;
+    letter-spacing: -.01em;
+}
+.wx-faq summary::-webkit-details-marker { display: none; }
+.wx-faq summary .wx-ico { width: 22px; height: 22px; color: var(--red); transition: transform .3s var(--ease); }
+.wx-faq details[open]:not(.is-closing) summary .wx-ico { transform: rotate(45deg); } /* (is-closing: wellax.js, initFaq) */
+.wx-faq details p { padding: 0 0 28px; max-width: 46em; color: var(--mute); }
+
+.wx-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.wx-split__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
+.wx-split__media img { width: 100%; height: 100%; object-fit: cover; }
+.wx-split__media figcaption { position: absolute; left: 0; bottom: 0; padding: 14px 22px; background: #000; color: #fff; font-size: 14px; font-weight: 700; }
+.wx-split__media figcaption em { font-style: normal; color: var(--red-hi); margin-left: 8px; }
+.wx-split__text { display: grid; gap: 24px; }
+.wx-split__text p { color: var(--mute); }
+.wx-split__actions { margin-top: 8px; }
+@media (max-width: 900px) { .wx-split { grid-template-columns: 1fr; } }
+
+.wx-lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px); }
+.wx-lines li { display: grid; gap: 12px; align-content: start; padding-top: 22px; border-top: 2px solid var(--ink); }
+.wx-lines h3 { font-size: 21px; font-weight: 800; font-stretch: 112%; letter-spacing: -.015em; line-height: 1.2; }
+.wx-lines p { color: var(--mute); font-size: 15.5px; }
+@media (max-width: 1000px) { .wx-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .wx-lines { grid-template-columns: 1fr; } }
+
+.wx-series { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.wx-series__box { background: var(--fog); padding: clamp(28px, 3vw, 44px); display: grid; gap: 16px; align-content: start; }
+.wx-series__box h3 { font-size: 24px; font-weight: 800; font-stretch: 112%; letter-spacing: -.015em; line-height: 1.15; }
+.wx-series__box p { color: var(--mute); }
+.wx-series__chips { display: flex; flex-wrap: wrap; gap: 6px 0; margin-left: -3px; }
+.wx-series__box .wx-chip::before { background: #fff; }
+.wx-series__box a.wx-chip:hover::before { background: var(--red); }
+@media (max-width: 860px) { .wx-series { grid-template-columns: 1fr; } }
+
+.wx-contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 88px); align-items: start; }
+.wx-info { display: grid; gap: 34px; }
+.wx-info__block { display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--wline-2); }
+.wx-info__h { font-size: 14.5px; font-weight: 800; font-stretch: 112%; color: var(--steel); }
+.wx-info__block p, .wx-info__block > a { font-size: 18px; color: #fff; }
+.wx-info__block > a { transition: color .2s; }
+.wx-info__block > a:hover { color: var(--red-hi); }
+.wx-hours div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--wline); font-size: 15.5px; color: var(--steel); }
+.wx-hours div span:last-child { color: #fff; font-weight: 600; }
+.wx-hours div.is-closed span:last-child { color: var(--red-hi); }
+@media (max-width: 960px) { .wx-contact { grid-template-columns: 1fr; } }
+
+/* Forms */
+.wx-form { display: grid; gap: 22px; }
+.wx-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 620px) { .wx-form__row { grid-template-columns: 1fr; } }
+.wx-field { display: grid; gap: 8px; }
+.wx-field label { font-size: 13.5px; font-weight: 700; }
+.wx-field input, .wx-field select, .wx-field textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    background: transparent;
+    border: 1px solid var(--line-2);
+    border-radius: 0;
+    font-size: 16px;
+    transition: border-color .2s, box-shadow .2s;
+}
+.wx-field textarea { min-height: 128px; resize: vertical; }
+.wx-field input:focus, .wx-field select:focus, .wx-field textarea:focus { outline: none; border-color: var(--ink); box-shadow: inset 3px 0 0 var(--red); }
+.on-ink .wx-field label { color: rgba(255, 255, 255, .82); }
+.on-ink .wx-field input, .on-ink .wx-field select, .on-ink .wx-field textarea { border-color: var(--wline-2); color: #fff; background: rgba(255, 255, 255, .03); }
+.on-ink .wx-field input:focus, .on-ink .wx-field select:focus, .on-ink .wx-field textarea:focus { border-color: #fff; }
+.on-ink .wx-field select option { color: #000; }
+.wx-field input::placeholder, .wx-field textarea::placeholder { color: var(--steel); }
+.wx-form__card { background: #fff; color: var(--ink); padding: clamp(28px, 3.6vw, 56px); display: grid; gap: 26px; }
+.wx-form__card .t-h3 { font-size: clamp(24px, 2.2vw, 32px); }
+.wx-form__card > p { color: var(--mute); margin-top: -12px; }
+.wx-form__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-left: -6px; }
+
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+.wx-foot { position: relative; background: #000; color: #fff; padding-top: clamp(72px, 8vw, 120px); overflow: hidden; isolation: isolate; }
+/* Giant hatched brand mark closing every page; cropped by the page bottom */
+.wx-foot__mark { display: block; margin-top: clamp(8px, 1.5vw, 20px); margin-bottom: -3.2%; pointer-events: none; }
+.wx-foot__mark svg { width: 100%; height: auto; overflow: visible; }
+.wx-foot__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding-bottom: clamp(56px, 6vw, 88px); border-bottom: 1px solid var(--wline); }
+.wx-foot__brand { display: grid; gap: 24px; align-content: start; justify-items: start; }
+.wx-foot__brand img { height: 24px; width: auto; }
+.wx-foot__brand p { color: var(--steel); max-width: 28em; }
+.wx-foot__brand .wx-btn { margin-left: -6px; }
+/* the "Yerli Üretim" mark (white negative of the official black logo) beside the button, same height;
+   in a light contrast theme it keeps a black plate so the white mark stays visible */
+.wx-foot__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; }
+.wx-foot__brand .wx-foot__yerli { display: block; height: 44px; width: auto; }
+@media (forced-colors: active) { .wx-foot__brand .wx-foot__yerli { forced-color-adjust: none; background: #000; } }
+.wx-foot__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.wx-foot__col { display: grid; gap: 12px; align-content: start; font-size: 15px; }
+.wx-foot__h { font-size: 15px; font-weight: 800; font-stretch: 112%; letter-spacing: -.005em; color: #fff; margin-bottom: 6px; }
+.wx-foot__col a { color: rgba(255, 255, 255, .86); transition: color .2s; }
+.wx-foot__col a:hover { color: var(--red-hi); }
+.wx-foot__col p { color: rgba(255, 255, 255, .86); }
+.wx-foot__col small { color: var(--steel); font-size: 14px; }
+.wx-foot__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 28px 34px; font-size: 13.5px; color: var(--steel); }
+@media (max-width: 960px) { .wx-foot__top { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+    .wx-foot__cols { grid-template-columns: 1fr 1fr; }
+    .wx-foot__cols .wx-foot__col:last-child { grid-column: 1 / -1; }
+}
+
+/* =====================================================================
+   MODAL, TOAST, BACK TO TOP
+   ===================================================================== */
+.wx-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s var(--ease), visibility 0s linear .25s;
+}
+.wx-modal.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.wx-modal__panel {
+    position: relative;
+    width: min(100%, 520px);
+    max-height: calc(100svh - 40px);
+    overflow-y: auto;
+    background: #000;
+    color: #fff;
+    padding: clamp(28px, 4vw, 44px);
+    border-top: 3px solid var(--red);
+    transform: translateY(12px);
+    transition: transform .35s var(--ease);
+}
+.wx-modal.is-open .wx-modal__panel { transform: none; }
+.wx-modal__close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--steel); transition: color .2s; }
+.wx-modal__close:hover { color: #fff; }
+.wx-modal__close .wx-ico { width: 22px; height: 22px; }
+.wx-modal__panel .t-h3 { font-size: 28px; margin: 18px 0 8px; }
+.wx-modal__panel > p { color: var(--steel); font-size: 15px; margin-bottom: 26px; }
+.wx-modal__panel > img { height: 16px; width: auto; }
+.wx-modal .wx-btn { margin-top: 6px; }
+
+.wx-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 84px;
+    z-index: 95;
+    max-width: min(92vw, 420px);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px 20px;
+    background: #000;
+    color: #fff;
+    border-left: 3px solid var(--red);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+    font-size: 15px;
+    opacity: 0;
+    transform: translateY(10px);
+    visibility: hidden;
+    transition: opacity .25s, transform .3s var(--ease), visibility 0s linear .3s;
+}
+.wx-toast.is-open { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.wx-toast .wx-ico { color: var(--red-hi); margin-top: 3px; }
+
+.wx-totop {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 50;
+    width: 52px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    isolation: isolate;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity .25s, transform .3s var(--ease), visibility 0s linear .3s;
+}
+.wx-totop::before { content: ""; position: absolute; inset: 0 5px; border-radius: 6px; background: var(--ink); transform: skewX(var(--skew)); z-index: -1; transition: background-color .2s; box-shadow: 0 10px 30px rgba(0, 0, 0, .22); }
+.wx-totop:hover::before { background: var(--red); }
+.wx-totop.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+/* =====================================================================
+   GLASS: a pane over product stages: fixed reflections and one light
+   sweep per hover (nothing follows the pointer). The same light
+   language as the button shine.
+   ===================================================================== */
+.wx-glass {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(46% 34% at 20% 4%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 72%),
+        linear-gradient(121deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .28) 17%, rgba(255, 255, 255, 0) 17.3%),
+        linear-gradient(121deg, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, .34) 24.3%, rgba(255, 255, 255, 0) 29%),
+        linear-gradient(121deg, rgba(255, 255, 255, 0) 71%, rgba(255, 255, 255, .22) 71.3%, rgba(255, 255, 255, 0) 80%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), inset 0 1px 0 1px rgba(255, 255, 255, .9), inset 0 -40px 60px -40px rgba(0, 0, 0, .14);
+}
+.wx-glass::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 34%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, 0));
+    transform: translateX(-150%) skewX(var(--skew));
+    opacity: 0;
+}
+.wx-tile:hover .wx-glass::after,
+.wx-step:hover .wx-glass::after,
+.wx-mega__card:hover .wx-glass::after { animation: wx-glass-sweep 1.15s var(--ease) both; }
+@keyframes wx-glass-sweep {
+    from { opacity: 1; transform: translateX(-150%) skewX(var(--skew)); }
+    to { opacity: 1; transform: translateX(360%) skewX(var(--skew)); }
+}
+.wx-tile .wx-glass { z-index: 0; }
+.wx-tile__text, .wx-tile__count { z-index: 1; }
+.wx-tile__text { position: relative; }
+
+/* =====================================================================
+   AURORA: drifting light behind the black sections (paused off-screen)
+   ===================================================================== */
+.wx-aurora { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.wx-aurora i { position: absolute; border-radius: 50%; animation: 26s ease-in-out infinite alternate both paused; }
+.wx-aurora i:nth-child(1) {
+    width: 62vmax; height: 62vmax; left: -18vmax; top: -26vmax;
+    background: radial-gradient(closest-side, rgba(225, 6, 0, .34), rgba(225, 6, 0, .1) 55%, rgba(225, 6, 0, 0));
+    animation-name: wx-drift-a;
+}
+.wx-aurora i:nth-child(2) {
+    width: 54vmax; height: 54vmax; right: -16vmax; bottom: -30vmax;
+    background: radial-gradient(closest-side, rgba(255, 58, 47, .24), rgba(255, 58, 47, 0));
+    animation-name: wx-drift-b;
+    animation-duration: 31s;
+}
+.wx-aurora i:nth-child(3) {
+    width: 40vmax; height: 40vmax; left: 36%; top: -8vmax;
+    background: radial-gradient(closest-side, rgba(150, 150, 172, .13), rgba(150, 150, 172, 0));
+    animation-name: wx-drift-c;
+    animation-duration: 37s;
+}
+.wx-aurora.is-live i { animation-play-state: running; }
+/* fine diagonal light lines, strongest in the middle */
+.wx-aurora::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(104deg, transparent 0 120px, rgba(255, 255, 255, .045) 120px 121px);
+    -webkit-mask-image: radial-gradient(70% 80% at 60% 40%, #000, transparent);
+    mask-image: radial-gradient(70% 80% at 60% 40%, #000, transparent);
+}
+.wx-aurora::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .1;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@keyframes wx-drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(22vw, 12vh, 0) scale(1.18); } }
+@keyframes wx-drift-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-26vw, -10vh, 0) scale(.92); } }
+@keyframes wx-drift-c { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-18vw, 16vh, 0); } }
+.wx-phead .wx-aurora i:nth-child(1) { left: auto; right: -20vmax; }
+
+/* =====================================================================
+   PAGE SHIFT: the page change plays like a car pulling away: a skewed
+   black panel sweeps across with speed streaks, the page drags along.
+   ===================================================================== */
+.wx-shift { position: fixed; inset: 0; z-index: 150; pointer-events: none; visibility: hidden; overflow: hidden; }
+.wx-shift__panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -32vh;
+    width: calc(100vw + 64vh);
+    background: #000;
+    transform: skewX(var(--skew));
+}
+/* leading edge: headlight white over race red; trailing edge: a thin tail light */
+.wx-shift__panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -10px;
+    width: 10px;
+    background: var(--red);
+    box-shadow: 2px 0 0 rgba(255, 255, 255, .85), 0 0 60px 8px rgba(225, 6, 0, .6);
+}
+.wx-shift__panel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -4px;
+    width: 4px;
+    background: var(--red-hi);
+    box-shadow: 0 0 40px 4px rgba(255, 58, 47, .55);
+}
+.wx-shift__streaks { position: absolute; inset: 0; }
+.wx-shift__streaks i {
+    position: absolute;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .8));
+    opacity: 0;
+}
+.wx-shift__streaks i:nth-child(3n) { height: 2px; background: linear-gradient(90deg, rgba(255, 58, 47, 0), rgba(255, 58, 47, .95)); }
+.wx-shift__brand { position: absolute; inset: 0; display: grid; place-items: center; }
+.wx-shift__brand img { width: min(34vw, 340px); height: auto; }
+html.wx-leaving, html.wx-leaving * { cursor: progress; }
+html.wx-leaving body { pointer-events: none; }
+/* First paint of the next page: the same frame the previous page ended on (black + logo) */
+html.wx-shifting body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: #000 url("logo-white.png") 50% 50% / min(34vw, 340px) auto no-repeat;
+    pointer-events: none;
+    animation: wx-cover-failsafe .4s linear 2.6s forwards;
+}
+@keyframes wx-cover-failsafe { to { opacity: 0; visibility: hidden; } }
+
+/* =====================================================================
+   "KENDİ MARKANI OLUŞTUR" BAND (home page, between the categories and
+   "Wellax'ın farkı"): the brand typed in the field is printed live on
+   blank containers (assets/wellax-pack.js). Every class starts with wx-mk.
+   A dark red room lit by one neon tube: the slanted frame of the product
+   cards, drawn in light behind the containers, and its glow on the floor.
+   Static: nothing flickers, breathes or follows the pointer.
+   ===================================================================== */
+.wx-mk {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(72px, 8.4vw, 128px);
+    color: #fff;
+    background:
+        radial-gradient(44% 58% at 78% 96%, rgba(255, 40, 30, .26), rgba(255, 40, 30, 0) 72%),
+        radial-gradient(40% 55% at 102% -4%, rgba(225, 6, 0, .22), rgba(225, 6, 0, 0) 72%),
+        radial-gradient(56% 80% at -4% 104%, rgba(140, 0, 14, .42), rgba(140, 0, 14, 0) 70%),
+        linear-gradient(128deg, #2B0408 0%, #170306 44%, #0A0607 100%);
+    /* a hairline where the band meets the black section below */
+    box-shadow: inset 0 -1px 0 rgba(255, 58, 47, .2);
+}
+.wx-mk__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas: "text stage" "form stage";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(32px, 5vw, 88px);
+}
+.wx-mk__text { grid-area: text; container-type: inline-size; }
+/* two lines ("Etiket sizden," / "üretim bizden"), sized to the column; the leading keeps the dots
+   of İ and Ü clear of the line above. The longer line is about 10.4em wide: 9.3cqw keeps it inside
+   the column at every width. */
+.wx-mk__title { font-size: min(74px, 9.3cqw); line-height: 1.1; }
+.wx-mk__title span { display: block; }
+.wx-mk__lead { margin-top: 26px; max-width: 31em; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; color: rgba(255, 255, 255, .84); text-wrap: pretty; }
+
+.wx-mk__form { grid-area: form; align-self: start; display: grid; gap: 10px; margin-top: clamp(30px, 3vw, 42px); }
+.wx-mk__label { font-size: 14px; font-weight: 700; font-stretch: 106%; }
+/* the field and its button are one control: no gap, one set of corners (the button plates' radius),
+   a straight seam; the ring goes round the pair */
+.wx-mk__row {
+    display: flex;
+    align-items: stretch;
+    border-radius: var(--r-btn);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 24px 48px -26px rgba(0, 0, 0, .9);
+}
+.wx-mk__row:focus-within { outline: 2px solid #fff; outline-offset: 3px; }
+.wx-mk__row :focus-visible { outline: none; }
+.wx-mk__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 56px;
+    padding: 0 18px;
+    border: 0;
+    border-right: 1px solid #E2E2E6;
+    border-radius: var(--r-btn) 0 0 var(--r-btn);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 650;
+    font-stretch: 104%;
+}
+.wx-mk__input::placeholder { color: #6E6E74; font-weight: 500; opacity: 1; }
+/* red plate, white on hover (red-tinted light band); square to the field, so no skew, no press
+   scale and no magnetic lean */
+.wx-mk .wx-mk__go {
+    --b-bg: var(--red); --b-bg-h: #fff; --b-fg-h: var(--ink);
+    --b-shine: rgba(225, 6, 0, .32); --b-shine-2: rgba(225, 6, 0, .1);
+    flex: none;
+    padding: 0 28px;
+}
+.wx-mk .wx-mk__go::before,
+.wx-mk .wx-mk__go::after { inset: 0; transform: none; border-radius: 0 var(--r-btn) var(--r-btn) 0; }
+.wx-mk .wx-mk__go:active::before { transform: none; filter: brightness(.94); }
+.wx-mk__note { max-width: 34em; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .78); }
+/* the site's red focus ring would vanish on red */
+.wx-mk :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.wx-mk__stage {
+    --u: min(1.7px, calc(100cqw / 325));
+    position: relative;
+    grid-area: stage;
+    align-self: end;
+    container-type: inline-size;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    padding-bottom: 4px;
+}
+/* the neon tube: the cards' slanted frame in red light, behind the containers */
+.wx-mk__stage::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 9%; right: 9%; top: 2%; bottom: 12%;
+    border: 2px solid #FF6A5E;
+    border-radius: 18px;
+    transform: skewX(var(--skew));
+    box-shadow:
+        0 0 3px rgba(255, 106, 94, .9),
+        0 0 16px rgba(255, 46, 36, .5),
+        0 0 48px rgba(225, 6, 0, .32),
+        inset 0 0 3px rgba(255, 106, 94, .8),
+        inset 0 0 24px rgba(255, 46, 36, .26);
+    pointer-events: none;
+}
+/* its light on the floor the containers stand on */
+.wx-mk__stage::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0; right: 0; bottom: -8%;
+    height: 26%;
+    background: radial-gradient(48% 46% at 50% 42%, rgba(255, 46, 36, .3), rgba(255, 46, 36, 0) 76%);
+    pointer-events: none;
+}
+.wx-mk__item { display: block; flex: none; }
+.wx-mk__item .wxp { display: block; height: calc(var(--vh) * var(--u)); width: auto; }
+.wx-mk__item + .wx-mk__item { margin-left: calc(16 * var(--u)); }
+/* the 5 L jerrycan stands a step behind the tall can */
+.wx-mk__item--jerry5 { margin-right: calc(-26 * var(--u)); translate: 0 calc(-10 * var(--u)); }
+.wx-mk__item--aerosol { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+    .wx-mk__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "stage" "form"; grid-template-rows: none; }
+    .wx-mk__stage { --u: min(1.2px, calc(100cqw / 335)); margin-top: 40px; }
+    .wx-mk__form { margin-top: 32px; }
+}
+/* too narrow for the pair side by side: the button sits under the field, still joined to it */
+@media (max-width: 480px) {
+    .wx-mk__row { flex-direction: column; }
+    .wx-mk__input { border-right: 0; border-bottom: 1px solid #E2E2E6; border-radius: var(--r-btn) var(--r-btn) 0 0; }
+    .wx-mk .wx-mk__go { white-space: normal; }
+    .wx-mk .wx-mk__go::before,
+    .wx-mk .wx-mk__go::after { border-radius: 0 0 var(--r-btn) var(--r-btn); }
+}
+@media (forced-colors: active) {
+    .wx-mk { border-block: 1px solid CanvasText; }
+    .wx-mk__row { border: 1px solid CanvasText; }
+    .wx-mk__stage::before, .wx-mk__stage::after { display: none; }
+}
+
+/* =====================================================================
+   REVEAL: one quiet entrance per block; off for reduced motion.
+   With GSAP the blocks are handed to ScrollTrigger (no CSS transition,
+   so the two never fight over the same properties).
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+    .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+    .wx-motion .reveal { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
