@@ -30,11 +30,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css?v=1">
     <link rel="stylesheet" href="assets/wellax.css?v=12">
     <link rel="stylesheet" href="assets/wellax-brand.css?v=11">
     <script>(function(h){h.classList.add('js');try{var t=+sessionStorage.getItem('wx-shift');sessionStorage.removeItem('wx-shift');if(t&&Date.now()-t<6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('wx-shifting');}catch(e){}})(document.documentElement);</script>
 </head>
-<body data-nav="overlay">
+<body data-nav="overlay" class="is-legacy">
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <div id="wx-nav-mount"></div>
 
@@ -234,24 +235,6 @@
             <ul class="wx-own-range__list">
                 <li class="wx-own-fam">
                     <div class="wx-own-fam__stage" aria-hidden="true">
-                        <div class="wx-cutbox wx-own-fam__back" data-cut="2" data-cut-decorative></div>
-                        <div class="wx-cutbox wx-own-fam__front" data-cut="6" data-cut-decorative></div>
-                    </div>
-                    <div class="wx-own-fam__body">
-                        <h3>Sıvı ürünler</h3>
-                        <p>Yıkama köpükleri, şampuan, hızlı cila, jant ve iç temizlik ürünleri; 23 L, 5 L ve 1 L ambalajlarda.</p>
-                        <ul class="wx-own-fam__chips" aria-label="Sıvı ürünlerden örnek formüller">
-                            <li><a class="wx-chip" href="urun.html?id=2">Extra Pink</a></li>
-                            <li><a class="wx-chip" href="urun.html?id=20">Ultra Shampoo</a></li>
-                            <li><a class="wx-chip" href="urun.html?id=6">Hızlı Cila</a></li>
-                            <li><a class="wx-chip" href="urun.html?id=21">Iron Remover</a></li>
-                            <li><a class="wx-chip" href="urun.html?id=4">Premium Detailing</a></li>
-                        </ul>
-                        <a class="wx-arrowlink" href="urunler.html?cat=sivi"><span><span class="sr-only">Sıvı gruptaki </span><span data-wx-count="sivi">10</span> ürünü gör</span> <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
-                    </div>
-                </li>
-                <li class="wx-own-fam">
-                    <div class="wx-own-fam__stage" aria-hidden="true">
                         <div class="wx-cutbox wx-own-fam__back" data-cut="15" data-cut-decorative></div>
                         <div class="wx-cutbox wx-own-fam__front" data-cut="17" data-cut-decorative></div>
                     </div>
@@ -300,6 +283,24 @@
                             <li><a class="wx-chip" href="urun.html?id=22">Exclusive</a></li>
                         </ul>
                         <a class="wx-arrowlink" href="urunler.html?cat=koku"><span><span class="sr-only">Ortam kokularındaki </span><span data-wx-count="koku">5</span> ürünü gör</span> <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                    </div>
+                </li>
+                <li class="wx-own-fam">
+                    <div class="wx-own-fam__stage" aria-hidden="true">
+                        <div class="wx-cutbox wx-own-fam__back" data-cut="2" data-cut-decorative></div>
+                        <div class="wx-cutbox wx-own-fam__front" data-cut="6" data-cut-decorative></div>
+                    </div>
+                    <div class="wx-own-fam__body">
+                        <h3>Sıvı ürünler</h3>
+                        <p>Yıkama köpükleri, şampuan, hızlı cila, jant ve iç temizlik ürünleri; 23 L, 5 L ve 1 L ambalajlarda.</p>
+                        <ul class="wx-own-fam__chips" aria-label="Sıvı ürünlerden örnek formüller">
+                            <li><a class="wx-chip" href="urun.html?id=2">Extra Pink</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=20">Ultra Shampoo</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=6">Hızlı Cila</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=21">Iron Remover</a></li>
+                            <li><a class="wx-chip" href="urun.html?id=4">Premium Detailing</a></li>
+                        </ul>
+                        <a class="wx-arrowlink" href="urunler.html?cat=sivi"><span><span class="sr-only">Sıvı gruptaki </span><span data-wx-count="sivi">10</span> ürünü gör</span> <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
                     </div>
                 </li>
             </ul>
@@ -578,7 +579,7 @@
 </main>
 
 <div id="wx-footer-mount"></div>
-<script src="assets/wellax.js?v=12"></script>
+<script src="assets/wellax.js?v=13"></script>
 <script src="assets/wellax-motion.js?v=12"></script>
 <script src="assets/wellax-pack.js?v=11"></script>
 <script src="assets/wellax-brand.js?v=11"></script>

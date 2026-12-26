@@ -26,107 +26,6 @@ function logoHTML(alt = 'Wellax', lazy = false) {
  * images   → assets/products/cut altındaki dekupe görseller (ilki kapak). Boşsa "Görsel yok" yazar.
  */
 const catalogProducts = [
-    // ---------------- Sıvı grubu: yıkama, cila, jant ve iç temizlik ----------------
-    {
-        id: 1, group: 'sivi', category: 'sivi', short: 'Ecogreen',
-        type: 'Yıkama köpüğü',
-        name: 'Wx Eco Green Cilalı Araç Yıkama Köpüğü',
-        packName: 'Ecogreen Shampoo',
-        volume: '23 L', dilution: '1:60',
-        specs: [['Hacim', '23 L'], ['Seyreltme', '1:60']],
-        summary: 'Alkali bazlı konsantre köpük; dış yüzeyi fırça ve sünger kullanmadan temizler.',
-        features: ['Alkali bazlı konsantre formül', 'Fırça ve sünger gerektirmeyen dış yüzey yıkama', '1:60 oranında seyreltilerek kullanılır'],
-        images: ['wx-ecogreen.jpg', 'wx-ecogreen-2.jpg']
-    },
-    {
-        id: 2, group: 'sivi', category: 'sivi', short: 'Extra Pink',
-        type: 'Yıkama köpüğü',
-        name: 'Wx Extra Pink Cilalı Araç Yıkama Köpüğü',
-        packName: 'Extra Pink Shampoo',
-        volume: '23 L', dilution: '1:60',
-        specs: [['Hacim', '23 L'], ['Seyreltme', '1:60']],
-        summary: 'Eco Green ile aynı yapıda, çözücülüğü artırılmış cilalı yıkama köpüğü.',
-        features: ['Çözücülüğü artırılmış konsantre formül', 'Cilalı, fırçasız dış yüzey yıkama', '1:60 oranında seyreltilerek kullanılır'],
-        images: ['wx-extra-pink.jpg']
-    },
-    {
-        id: 8, group: 'sivi', category: 'sivi', short: 'Pink Foam',
-        type: 'Yıkama köpüğü',
-        name: 'Wx Pink Foam Pembe Renkli Oto Yıkama Köpüğü',
-        packName: 'Wx Pink Foam, Renkli Cilalı Araç Yıkama Köpüğü',
-        volume: '5 L', dilution: '',
-        specs: [['Hacim', '5 L'], ['Uygulama', 'Fırçasız']],
-        summary: 'Pembe renkli cilalı köpük; fırça ve sünger kullanmadan pratik dış yıkama.',
-        features: ['Pembe renkli cilalı aktif köpük', 'Fırça ve sünger gerektirmez', 'Pratik dış yüzey yıkama'],
-        images: ['wx-extra-pink.jpg']
-    },
-    {
-        id: 20, group: 'sivi', category: 'sivi', short: 'Ultra Shampoo',
-        type: 'Yıkama şampuanı',
-        name: 'Wx Ultra Shampoo Cilalı Araç Yıkama Şampuanı',
-        packName: 'Ultra Shampoo',
-        volume: '23 L / 5 L', dilution: '',
-        specs: [['Hacim', '23 L / 5 L'], ['Formül', 'Alkali bazlı']],
-        summary: 'Alkali bazlı konsantre şampuan; kir, kuş pisliği ve böcek lekelerini fırçasız çözer.',
-        features: ['Alkali bazlı konsantre formül', 'Kir, kuş pisliği ve böcek lekelerine karşı etkili', 'Fırça ve sünger gerektirmez', '23 L ve 5 L ambalaj seçeneği'],
-        images: ['wx-ultra-shampoo.jpg']
-    },
-    {
-        id: 5, group: 'sivi', category: 'sivi', short: 'Wheel & Engine',
-        type: 'Jant ve motor',
-        name: 'Wx Wheel And Engine Jant Ve Motor Temizleyici',
-        packName: 'Wx Wheel and Engine, Jant ve Motor Temizleyici',
-        volume: '23 L', dilution: '1:3',
-        specs: [['Hacim', '23 L'], ['Seyreltme', '1:3']],
-        summary: 'Jant ve motor aksamındaki ağır kir için güçlü konsantre temizleyici.',
-        features: ['Jant ve motor aksamı için', 'Ağır kire karşı güçlü konsantre formül', '1:3 oranında seyreltilerek kullanılır'],
-        images: ['wx-wheel-engine.jpg']
-    },
-    {
-        id: 21, group: 'sivi', category: 'sivi', short: 'Iron Remover',
-        type: 'Demir tozu temizleyici',
-        name: 'Wx Iron Remover Demir Tozu Temizleyici',
-        packName: 'WX Iron Remover, Demir Tozu Temizleyici',
-        volume: '1 L / 5 L', dilution: 'Saf – 1:2',
-        specs: [['Hacim', '1 L / 5 L'], ['Seyreltme', 'Saf – 1:2']],
-        summary: 'Balata ve metal tozlarını çözer; demir tozuna temas ettiğinde kırmızıya döner.',
-        features: ['Kaportaya yapışan balata ve metal tozlarını çözer', 'Demir tozuna temas ettiği bölgede kırmızı renge döner', 'Kirin durumuna göre saf veya 1:1 – 1:2 oranında sulandırılır', '1 L ve 5 L ambalaj seçeneği'],
-        images: ['wx-iron-remover.jpg']
-    },
-    {
-        id: 6, group: 'sivi', category: 'sivi', short: 'Hızlı Cila',
-        type: 'Hızlı cila',
-        name: 'Wx Hızlı Cila',
-        packName: 'Rapid Wax Exclusive Series, Hızlı Cila',
-        volume: '5 L', dilution: '',
-        specs: [['Hacim', '5 L'], ['Formül', 'Seramik bazlı']],
-        summary: 'Seramik bazlı hızlı cila; anında parlaklık, kadifemsi doku ve su iticilik sağlar.',
-        features: ['Seramik bazlı, SiO₂ teknolojili formül', 'Boyada ekstra parlaklık ve kadifemsi doku', 'Güçlü su iticilik', '3–4 yıkamaya kadar kalıcılık'],
-        images: ['wx-hizli-cila.jpg']
-    },
-    {
-        id: 4, group: 'sivi', category: 'sivi', short: 'Premium Detailing',
-        type: 'İç temizlik',
-        name: 'Wx Premium Detailing Detaylı Temizlik İlacı',
-        packName: 'Premium Detailing Araç İçi Temizleyici',
-        volume: '5 L', dilution: '1:15',
-        specs: [['Hacim', '5 L'], ['Seyreltme', '1:15']],
-        summary: 'Antibakteriyel konsantre; döşemedeki leke ve kire karşı yüksek çözücülük.',
-        features: ['Antibakteriyel ve konsantre formül', 'Tüm döşeme tiplerinde kullanıma uygun', 'Leke ve kire karşı yüksek çözücülük, hijyenik temizlik', '1:15 oranında seyreltilerek kullanılır'],
-        images: ['wx-premium-detailing.jpg']
-    },
-    {
-        id: 7, group: 'sivi', category: 'sivi', short: 'Detailing',
-        type: 'İç temizlik',
-        name: 'Wx Detailing Araç İçi Temizlik İlacı',
-        packName: 'Wx Detailing, Araç İçi Temizleyici',
-        volume: '23 L', dilution: '',
-        specs: [['Hacim', '23 L'], ['Kullanım', 'Araç içi']],
-        summary: 'Döşemedeki leke ve kire karşı yüksek çözücülük; yoğun kullanım için 23 L ambalaj.',
-        features: ['Döşemedeki leke ve kire karşı yüksek çözücülük', 'Hijyen odaklı araç içi temizlik', 'Yıkama ve detay merkezleri için 23 L ambalaj'],
-        images: ['wx-premium-detailing.jpg']
-    },
-
     // ---------------- Aerosol grubu: araç bakım spreyleri ----------------
     {
         id: 15, group: 'aerosol', category: 'sprey', short: 'Tyre Shine',
@@ -302,6 +201,17 @@ const catalogProducts = [
         images: ['wx-cherry-large-area.jpg']
     },
     {
+        id: 33, group: 'aerosol', category: 'koku', short: 'Biscotto',
+        type: 'Geniş alan koku giderici',
+        name: 'Wellax Biscotto Geniş Alan Koku Giderici',
+        packName: 'Biscotto, Large Area Odour Eliminator',
+        volume: '', dilution: '',
+        specs: [['Form', 'Aerosol'], ['Koku', 'Biscotto']],
+        summary: 'Bisküvi (biscotto) kokulu geniş alan koku giderici; kötü kokulara karşı geniş alanları ferahlatır.',
+        features: ['Biscotto (bisküvi) kokusu', 'Geniş alanlarda kötü kokuya karşı', 'Showroom, servis, ofis ve otopark için'],
+        images: ['wx-biscotto.jpg']
+    },
+    {
         id: 25, group: 'aerosol', category: 'koku', short: 'Islambol',
         type: 'Ortam parfümü',
         name: 'Wellax Islambol Ortam Parfümü',
@@ -323,8 +233,130 @@ const catalogProducts = [
         features: ['Ortam parfümü (ambient fragrance)', 'Royal Ventura koku profili', 'Melek figürlü özel seri ambalaj'],
         images: ['wx-royal-ventura.jpg']
     },
+    // ---------------- Sıvı grubu: yıkama, cila, jant ve iç temizlik ----------------
     {
-        id: 22, group: 'sivi', category: 'koku', short: 'Exclusive',
+        id: 1, group: 'sivi', category: 'sivi', sub: 'yikama', short: 'Ecogreen',
+        type: 'Yıkama köpüğü',
+        name: 'Wx Eco Green Cilalı Araç Yıkama Köpüğü',
+        packName: 'Ecogreen Shampoo',
+        volume: '23 L', dilution: '1:60',
+        specs: [['Hacim', '23 L'], ['Seyreltme', '1:60']],
+        summary: 'Alkali bazlı konsantre köpük; dış yüzeyi fırça ve sünger kullanmadan temizler.',
+        features: ['Alkali bazlı konsantre formül', 'Fırça ve sünger gerektirmeyen dış yüzey yıkama', '1:60 oranında seyreltilerek kullanılır'],
+        usage: '1:60 oranında sulandırılır; aracın tamamına uygulandıktan 1 dakika sonra basınçlı temiz suyla yıkanır. Köpük tüpleri, köpük makineleri ve otomatik yıkama makineleriyle kullanılabilir; makinede kalıntı bırakmaz, soğukta donmaz.',
+        warn: 'El, vücut, yüz ve gıda temizliğinde kullanmayınız. Göz ile temasında bol suyla yıkayınız. Serin ve kuru yerde muhafaza ediniz.',
+        images: ['wx-ecogreen.jpg', 'wx-ecogreen-2.jpg']
+    },
+    {
+        id: 2, group: 'sivi', category: 'sivi', sub: 'yikama', short: 'Extra Pink',
+        type: 'Yıkama köpüğü',
+        name: 'Wx Extra Pink Cilalı Araç Yıkama Köpüğü',
+        packName: 'Extra Pink Shampoo',
+        volume: '23 L', dilution: '1:60',
+        specs: [['Hacim', '23 L'], ['Seyreltme', '1:60']],
+        summary: 'Eco Green ile aynı yapıda, çözücülüğü artırılmış cilalı yıkama köpüğü.',
+        features: ['Çözücülüğü artırılmış konsantre formül', 'Cilalı, fırçasız dış yüzey yıkama', '1:60 oranında seyreltilerek kullanılır'],
+        usage: '1:60 oranında sulandırılır; aracın tamamına uygulandıktan 1 dakika sonra basınçlı temiz suyla yıkanır. Köpük tüpleri, köpük makineleri ve otomatik yıkama makineleriyle kullanılabilir; makinede kalıntı bırakmaz, soğukta donmaz.',
+        warn: 'El, vücut, yüz ve gıda temizliğinde kullanmayınız. Göz ile temasında bol suyla yıkayınız. Serin ve kuru yerde muhafaza ediniz.',
+        images: ['wx-extra-pink.jpg']
+    },
+    {
+        id: 8, group: 'sivi', category: 'sivi', sub: 'yikama', short: 'Pink Foam',
+        type: 'Yıkama köpüğü',
+        name: 'Wx Pink Foam Pembe Renkli Oto Yıkama Köpüğü',
+        packName: 'Wx Pink Foam, Renkli Cilalı Araç Yıkama Köpüğü',
+        volume: '5 L', dilution: '',
+        specs: [['Hacim', '5 L'], ['Uygulama', 'Fırçasız']],
+        summary: 'Pembe renkli cilalı köpük; fırça ve sünger kullanmadan pratik dış yıkama.',
+        features: ['Pembe renkli cilalı aktif köpük', 'Fırça ve sünger gerektirmez', 'Pratik dış yüzey yıkama'],
+        images: ['wx-extra-pink.jpg']
+    },
+    {
+        id: 20, group: 'sivi', category: 'sivi', sub: 'yikama', short: 'Ultra Shampoo',
+        type: 'Yıkama şampuanı',
+        name: 'Wx Ultra Shampoo Cilalı Araç Yıkama Şampuanı',
+        packName: 'Ultra Shampoo',
+        volume: '23 L / 5 L', dilution: '',
+        specs: [['Hacim', '23 L / 5 L'], ['Formül', 'Alkali bazlı']],
+        summary: 'Alkali bazlı konsantre şampuan; kir, kuş pisliği ve böcek lekelerini fırçasız çözer.',
+        features: ['Alkali bazlı konsantre formül', 'Kir, kuş pisliği ve böcek lekelerine karşı etkili', 'Fırça ve sünger gerektirmez', '23 L ve 5 L ambalaj seçeneği'],
+        images: ['wx-ultra-shampoo.jpg']
+    },
+    {
+        id: 5, group: 'sivi', category: 'sivi', sub: 'jant', short: 'Wheel & Engine',
+        type: 'Jant ve motor',
+        name: 'Wx Wheel And Engine Jant Ve Motor Temizleyici',
+        packName: 'Wx Wheel and Engine, Jant ve Motor Temizleyici',
+        volume: '23 L', dilution: '1:3',
+        specs: [['Hacim', '23 L'], ['Seyreltme', '1:3']],
+        summary: 'Jant ve motor aksamındaki ağır kir için güçlü konsantre temizleyici.',
+        features: ['Jant ve motor aksamı için', 'Ağır kire karşı güçlü konsantre formül', '1:3 oranında seyreltilerek kullanılır'],
+        usage: '1:3 oranında sulandırılıp püskürtme yöntemiyle uygulanır, basınçlı temiz suyla durulanır. Jant ve motor sıcakken kullanılması tavsiye edilmez.',
+        warn: 'El, vücut, yüz ve gıda temizliğinde kullanmayınız. Göz ile temasında bol suyla yıkayınız. Serin ve kuru yerde muhafaza ediniz.',
+        images: ['wx-wheel-engine.jpg']
+    },
+    {
+        id: 21, group: 'sivi', category: 'sivi', sub: 'jant', short: 'Iron Remover',
+        type: 'Demir tozu temizleyici',
+        name: 'Wx Iron Remover Demir Tozu Temizleyici',
+        packName: 'WX Iron Remover, Demir Tozu Temizleyici',
+        volume: '1 L / 5 L', dilution: 'Saf – 1:2',
+        specs: [['Hacim', '1 L / 5 L'], ['Seyreltme', 'Saf – 1:2']],
+        summary: 'Balata ve metal tozlarını çözer; demir tozuna temas ettiğinde kırmızıya döner.',
+        features: ['Kaportaya yapışan balata ve metal tozlarını çözer', 'Demir tozuna temas ettiği bölgede kırmızı renge döner', 'Kirin durumuna göre saf veya 1:1 – 1:2 oranında sulandırılır', '1 L ve 5 L ambalaj seçeneği'],
+        images: ['wx-iron-remover.jpg']
+    },
+    {
+        id: 6, group: 'sivi', category: 'sivi', sub: 'bakim', short: 'Hızlı Cila',
+        type: 'Hızlı cila',
+        name: 'Wx Hızlı Cila',
+        packName: 'Rapid Wax Exclusive Series, Hızlı Cila',
+        volume: '5 L', dilution: '',
+        specs: [['Hacim', '5 L'], ['Formül', 'Seramik bazlı']],
+        summary: 'Seramik bazlı hızlı cila; anında parlaklık, kadifemsi doku ve su iticilik sağlar.',
+        features: ['Seramik bazlı, SiO₂ teknolojili formül', 'Boyada ekstra parlaklık ve kadifemsi doku', 'Güçlü su iticilik', '3–4 yıkamaya kadar kalıcılık'],
+        images: ['wx-hizli-cila.jpg']
+    },
+    {
+        id: 4, group: 'sivi', category: 'sivi', sub: 'bakim', short: 'Premium Detailing',
+        type: 'İç temizlik',
+        name: 'Wx Premium Detailing Detaylı Temizlik İlacı',
+        packName: 'Premium Detailing Araç İçi Temizleyici',
+        volume: '5 L', dilution: '1:15',
+        specs: [['Hacim', '5 L'], ['Seyreltme', '1:15']],
+        summary: 'Antibakteriyel konsantre; döşemedeki leke ve kire karşı yüksek çözücülük.',
+        features: ['Antibakteriyel ve konsantre formül', 'Tüm döşeme tiplerinde kullanıma uygun', 'Leke ve kire karşı yüksek çözücülük, hijyenik temizlik', '1:15 oranında seyreltilerek kullanılır'],
+        images: ['wx-premium-detailing.jpg']
+    },
+    {
+        id: 7, group: 'sivi', category: 'sivi', sub: 'bakim', short: 'Detailing',
+        type: 'İç temizlik',
+        name: 'Wx Detailing Araç İçi Temizlik İlacı',
+        packName: 'Wx Detailing, Araç İçi Temizleyici',
+        volume: '23 L', dilution: '',
+        specs: [['Hacim', '23 L'], ['Kullanım', 'Araç içi']],
+        summary: 'Döşemedeki leke ve kire karşı yüksek çözücülük; yoğun kullanım için 23 L ambalaj.',
+        features: ['Döşemedeki leke ve kire karşı yüksek çözücülük', 'Hijyen odaklı araç içi temizlik', 'Yıkama ve detay merkezleri için 23 L ambalaj'],
+        usage: '1:2–1:3 oranında sulandırılıp döşemeye püskürtülür; yumuşak bir fırça veya bezle temizlenir. Antibakteriyel formül, tüm döşeme tiplerine uygundur.',
+        warn: 'El, vücut, yüz ve gıda temizliğinde kullanmayınız. Göz ile temasında bol suyla yıkayınız. Serin ve kuru yerde muhafaza ediniz.',
+        images: ['wx-premium-detailing.jpg']
+    },
+
+    {
+        id: 32, group: 'sivi', category: 'sivi', sub: 'bakim', short: 'Silicone Cockpit',
+        type: 'Torpido bakım sütü',
+        name: 'Wx Silicone Cockpit Torpido Yenileyici ve Koruyucu',
+        packName: 'Silicone Cockpit, Torpido Yenileyici & Koruyucu',
+        volume: '23 L / 5 L', dilution: '',
+        specs: [['Hacim', '23 L / 5 L'], ['Görünüm', 'Yarı mat']],
+        summary: 'Konsantre torpido bakım sütü; vinil, bakalit, deri ve plastik yüzeyleri besler, yeniler ve doğal görünüm kazandırır.',
+        features: ['Yarı mat, doğal görünüm; yapışkan iz bırakmaz', 'Anti-statik: yüzeyde tozlanma yapmaz', 'Kurumaya ve çatlamaya karşı korur', 'Her su sertliğine uygun formül'],
+        usage: 'Fısfıs yardımıyla torpido ve plastik aksama püskürtülür, sünger veya bezle yüzeye yedirilir.',
+        warn: 'Ambalajın ağzını kapalı tutunuz. Çocuklardan uzak tutunuz. El, vücut, yüz ve gıda temizliğinde kullanmayınız. Göz ile temasında bol suyla yıkayınız. Serin ve kuru yerde muhafaza ediniz.',
+        images: ['wx-silicone-cockpit.jpg']
+    },
+    {
+        id: 22, group: 'sivi', category: 'koku', sub: 'bakim', short: 'Exclusive',
         type: 'Ortam kokusu',
         name: 'Wellax Exclusive Ambient Odour Ortam Kokusu',
         packName: 'Exclusive Ambient Odour',
@@ -346,30 +378,121 @@ const CUT_SIZES = {
     'wx-premium-detailing': [851, 1100], 'wx-radiant-torpido': [279, 1100], 'wx-rapid-wax-sprey': [295, 1100],
     'wx-royal-ventura-150': [439, 1100], 'wx-royal-ventura': [328, 1100], 'wx-strong-desire': [418, 1100],
     'wx-susuz-motor': [294, 1100], 'wx-tex-cleaning-foam': [297, 1100], 'wx-ultra-shampoo': [836, 1100],
-    'wx-wheel-engine': [871, 1100]
+    'wx-wheel-engine': [871, 1100], 'wx-silicone-cockpit': [832, 1100], 'wx-biscotto': [276, 1100]
 };
 
-// Katalog filtreleri: etiketler ve ürün sayıları buradan üretilir
+// Katalog filtreleri: etiketler ve ürün sayıları buradan üretilir. Sıralama müşterinin isteğiyle:
+// A aerosol grubu, B sıvı grubu (fason üretim sayfaları C ve D ayrıdır).
 const CATALOG_FILTERS = {
     all: { label: 'Tümü', test: () => true },
-    sivi: { label: 'Sıvı grubu', test: (p) => p.group === 'sivi' },
     aerosol: { label: 'Aerosol grubu', test: (p) => p.group === 'aerosol' },
-    sprey: { label: 'Bakım spreyleri', test: (p) => p.category === 'sprey' },
-    klima: { label: 'Klima bombaları', test: (p) => p.category === 'klima' },
-    koku: { label: 'Ortam kokuları', test: (p) => p.category === 'koku' }
+    sprey: { label: 'Bakım spreyleri', group: 'aerosol', test: (p) => p.category === 'sprey' },
+    klima: { label: 'Klima bombaları', group: 'aerosol', test: (p) => p.category === 'klima' },
+    koku: { label: 'Ortam kokuları', group: 'aerosol', test: (p) => p.group === 'aerosol' && p.category === 'koku' },
+    sivi: { label: 'Sıvı grubu', test: (p) => p.group === 'sivi' },
+    yikama: { label: 'Yıkama ve köpük', group: 'sivi', test: (p) => p.sub === 'yikama' },
+    jant: { label: 'Jant ve motor', group: 'sivi', test: (p) => p.sub === 'jant' },
+    bakim: { label: 'Bakım, cila ve koku', group: 'sivi', test: (p) => p.sub === 'bakim' }
 };
 
 const CATEGORY_INFO = {
-    sivi: { title: 'Sıvı grubu', desc: 'Yıkama köpükleri, hızlı cila, jant ve iç temizlik bidonları' },
     sprey: { title: 'Araç bakım spreyleri', desc: 'Lastik, torpido, motor, fren balata, cila ve yağlayıcı' },
     klima: { title: 'Klima bombaları', desc: 'Klima ve kabin için ortam tazeleme spreyleri' },
-    koku: { title: 'Ortam ve geniş alan kokuları', desc: 'Showroom, servis, ofis ve otoparklar için kokular' }
+    koku: { title: 'Ortam ve geniş alan kokuları', desc: 'Showroom, servis, ofis ve otoparklar için kokular' },
+    yikama: { title: 'Yıkama köpük ve şampuanları', desc: 'Fırçasız aktif köpükler ve cilalı şampuanlar' },
+    jant: { title: 'Jant ve motor temizliği', desc: 'Jant, motor ve demir tozu temizleyicileri' },
+    bakim: { title: 'Bakım, cila ve koku', desc: 'İç temizlik, torpido bakımı, hızlı cila ve ortam kokusu' }
 };
 const GROUP_LABELS = { sivi: 'Sıvı (bidon)', aerosol: 'Aerosol (sprey kutu)' };
+// Gruplar ve alt sekmeler (A: aerosol, B: sıvı). Kartlar, raflar, menü ve katalog bu listeyi izler.
+const GROUPS = [
+    { key: 'aerosol', letter: 'A', title: 'Aerosol ürünler', short: 'Aerosol', subs: ['sprey', 'klima', 'koku'] },
+    { key: 'sivi', letter: 'B', title: 'Sıvı ürünler', short: 'Sıvı', subs: ['yikama', 'jant', 'bakim'] }
+];
 
-// Vitrin ürünleri: anasayfa raflarında kendi gruplarının başında durur (sıvı: 2, 6, 1; aerosol: 17, 14, 29)
-const HOME_SHOWCASE_IDS = [2, 17, 6, 14, 1, 29];
+// Vitrin ürünleri: rafların başında durur (aerosol: 17, 14, 29; sıvı: 2, 6, 1). Müşteri ürün
+// sıralamasını gönderdiğinde catalogProducts dizisinin sırası ve bu liste güncellenir.
+const HOME_SHOWCASE_IDS = [17, 14, 29, 2, 6, 1];
 const MEGA_FEATURED_IDS = [2, 17, 14];
+
+/* ---------------------------------------------------------------------
+   Gerçek oranlı ürün boyu: kartlarda ürünler hacimlerine göre farklı
+   boyda durur (600 ml kutu, 150 ml klima bombası, 23 L ve 5 L bidon).
+   SIZE_TRUE_SCALE = false yapılırsa hepsi aynı boyda gösterilir.
+   Hacmi verilmemiş ürünler kategori varsayılanıyla çizilir (etiket yazılmaz).
+   --------------------------------------------------------------------- */
+const SIZE_TRUE_SCALE = true;
+const DEFAULT_ML = { sprey: 500, klima: 150, koku: 500, sivi: 5000 };
+// toplam yükseklik (mm), kapak dahil: tipik aerosol kutular ve bidonlar
+const HEIGHT_MM = {
+    aerosol: [[150, 140], [200, 165], [250, 180], [300, 200], [400, 235], [500, 265], [600, 295], [750, 320], [1000, 345]],
+    sivi: [[500, 200], [750, 235], [1000, 260], [5000, 300], [10000, 340], [20000, 385], [23000, 400], [30000, 430]]
+};
+
+// "23 L / 5 L" → [{ label: '23 L', ml: 23000 }, { label: '5 L', ml: 5000 }]
+function volumeList(item) {
+    return String(item.volume || '').split('/').map((s) => s.trim()).filter(Boolean).map((label) => {
+        const m = label.replace(',', '.').match(/([\d.]+)\s*(ml|l|lt)/i);
+        if (!m) return null;
+        const n = parseFloat(m[1]);
+        return { label, ml: /^ml$/i.test(m[2]) ? n : n * 1000 };
+    }).filter(Boolean);
+}
+
+// the volume the photo shows: the largest listed one, else the category default
+function photoMl(item) {
+    const v = volumeList(item);
+    if (v.length) return Math.max(...v.map((x) => x.ml));
+    return DEFAULT_ML[item.category] || DEFAULT_ML[item.group === 'sivi' ? 'sivi' : 'sprey'];
+}
+
+function heightMM(item) {
+    const table = HEIGHT_MM[item.group === 'sivi' ? 'sivi' : 'aerosol'];
+    const ml = photoMl(item);
+    if (ml <= table[0][0]) return table[0][1];
+    for (let i = 1; i < table.length; i++) {
+        const [m1, h1] = table[i];
+        const [m0, h0] = table[i - 1];
+        if (ml <= m1) return h0 + (h1 - h0) * ((ml - m0) / (m1 - m0));
+    }
+    return table[table.length - 1][1];
+}
+
+// 0..1: the product's height on a stage shared by its group (the group's tallest product = 1)
+const GROUP_MAX_MM = {};
+function sizeScale(item) {
+    if (!SIZE_TRUE_SCALE) return 1;
+    const g = item.group === 'sivi' ? 'sivi' : 'aerosol';
+    if (!GROUP_MAX_MM[g]) GROUP_MAX_MM[g] = Math.max(...catalogProducts.filter((p) => (p.group === 'sivi' ? 'sivi' : 'aerosol') === g).map(heightMM));
+    return Math.max(0.4, Math.min(1, heightMM(item) / GROUP_MAX_MM[g]));
+}
+
+function volumeLabel(item) {
+    return volumeList(item).map((v) => v.label).join(' · ');
+}
+
+/* ---------------------------------------------------------------------
+   İletişim noktaları: aerosol ve sıvı grupları için ayrı üretim tesisi,
+   depo ve şirket e-postası. Adresi boş bırakılan satır "eklenecek" yazar.
+   E-postaların kişisel adreslere yönlendirilmesi alan adı sağlayıcısında
+   (DNS / e-posta yönlendirme) yapılır; bu dosya yalnızca adresleri gösterir.
+   --------------------------------------------------------------------- */
+const CONTACT = {
+    hq: { title: 'Merkez ofis', address: 'İnönü Mah. Büyük Atatürk Cd. No:17/A, 34750 Ataşehir/İstanbul' },
+    hours: 'Pazartesi – Cuma 09:00–18:00',
+    email: 'info@wellaxtr.com',
+    groups: [
+        {
+            key: 'aerosol', letter: 'A', title: 'Aerosol ürünler', email: 'aerosol@wellaxtr.com',
+            sites: [{ kind: 'Üretim tesisi', address: '' }, { kind: 'Depo', address: '' }]
+        },
+        {
+            key: 'sivi', letter: 'B', title: 'Sıvı ürünler', email: 'sivi@wellaxtr.com',
+            sites: [{ kind: 'Üretim tesisi', address: '' }, { kind: 'Depo', address: '' }]
+        }
+    ],
+    fason: { email: 'fason@wellaxtr.com' }
+};
 
 /* ---------------------------------------------------------------------
    Yardımcılar
@@ -462,6 +585,7 @@ const ICONS = {
     'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>',
     'message': '<path d="M20.5 11.6a8.4 8.4 0 0 1-12.2 7.5L3.5 20.5l1.4-4.6a8.4 8.4 0 1 1 15.6-4.3z"/>',
     'factory': '<path d="M3 20V10.5l5.5 3.5v-3.5l5.5 3.5V7l7 3.5V20z"/><path d="M3 20h18"/><path d="M8 17h2M13 17h2"/>',
+    'warehouse': '<path d="M3 20V9.2L12 4l9 5.2V20"/><path d="M6.5 20v-7.5h11V20"/><path d="M6.5 15.5h11M6.5 18h11"/>',
     'send': '<path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5z"/>',
     'file': '<path d="M14 3H6.5a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V7.5z"/><path d="M14 3v4.5h4.5"/><path d="M9 12.5h6M9 16.5h6"/>',
     // a jerrycan (bidon): the carry handle and the cap on top, a label on the body
@@ -571,190 +695,251 @@ function badgesHTML(item) {
 }
 
 /* ---------------------------------------------------------------------
-   Ürün kartı (fiyat yok): ürün eğik bir çerçevenin önünde durur, altında
-   Wellax yazısı ve büyük ürün adı, iki parçalı etiket bilgi kutusunun üst
-   çizgisine oturur. Kartın tamamı tek bağlantıdır (ürün adı); "İncele"
-   yalnızca görsel ipucudur.
+   Site kabuğu (v4): üst menü ve mega paneller (A aerosol, B sıvı, C·D fason),
+   mobil çekmece, alt bilgi, teklif formu penceresi, bildirim ve "başa dön".
+   Sıralama müşterinin isteğiyle her yerde aynıdır: A aerosol ürünler,
+   B sıvı ürünler, C aerosol fason üretim, D sıvı fason üretim.
    --------------------------------------------------------------------- */
-function productCardHTML(item, opts) {
-    const lazy = !!(opts && opts.lazy);
-    const href = productHref(item);
-    const hasImage = !!productSlug(item);
-    const badges = badgesHTML(item);
-    const group = item.group === 'aerosol' ? 'Aerosol' : 'Sıvı';
-    const specs = (item.specs || []).map((s) => `<div><dt>${escapeHTML(s[0])}</dt><dd>${escapeHTML(s[1])}</dd></div>`).join('');
-    const media = hasImage
-        ? `<span class="wx-card__floor" aria-hidden="true"></span>`
-          + `<div class="wx-cutbox${isWide(item) ? ' is-wide' : ''}">${cutSVG(item, { decorative: true, lazy })}</div>`
-        : noImageHTML();
-    return `
-<article class="wx-card">
-    <div class="wx-card__stage">
-        <span class="wx-card__hatch" aria-hidden="true"><i></i><i></i></span>
-        <span class="wx-card__frame" aria-hidden="true"></span>
-        ${media}${badges ? `<div class="wx-card__badges">${badges}</div>` : ''}
-    </div>
-    <div class="wx-card__body">
-        <img class="wx-card__brand" src="assets/brand/wellax-script.svg" alt="" width="186" height="67" loading="lazy" decoding="async">
-        <h3 class="wx-card__title"><a class="wx-card__link" href="${href}">${escapeHTML(item.short || item.name)}<span class="sr-only">, ${escapeHTML(item.name)}, İncele</span></a></h3>
-        <div class="wx-card__info">
-            <p class="wx-card__tag"><span>${group}</span><span>${escapeHTML(item.type)}</span></p>
-            <p class="wx-card__summary">${escapeHTML(item.summary)}</p>
-            <div class="wx-card__foot">
-                ${specs ? `<dl class="wx-card__specs">${specs}</dl>` : ''}
-                <span class="wx-card__go" aria-hidden="true">İncele ${icon('arrow-right', 'wx-ico--move')}</span>
-            </div>
-        </div>
-    </div>
-</article>`;
+// "WhatsApp ile gönder" düğmesinin numarası (ülke koduyla). Numara WhatsApp'ta değilse '' yapın.
+const WHATSAPP_NUMBER = '905324536023';
+const MEDIA_DIR = 'assets/media/';
+
+const FASON_PAGES = [
+    { key: 'aerosol-fason', letter: 'C', title: 'Aerosol fason üretim', href: 'aerosol-fason-uretim.html',
+      desc: 'Formül, dolum, kapak ve etiket: markanız için aerosol üretimi', img: 'fabrika/dolum-makinesi-800.webp' },
+    { key: 'sivi-fason', letter: 'D', title: 'Sıvı fason üretim', href: 'sivi-fason-uretim.html',
+      desc: 'Karışım tanklarından 1 L, 5 L ve 23 L ambalaja sıvı ürün üretimi', img: 'fabrika/sivi-tank-800.webp' }
+];
+
+// Teklif formunun konuları ve gittiği adres (CONTACT içinden)
+const REQUEST_TOPICS = [
+    { key: 'aerosol', label: 'Aerosol ürünler', to: () => CONTACT.groups[0].email },
+    { key: 'sivi', label: 'Sıvı ürünler', to: () => CONTACT.groups[1].email },
+    { key: 'aerosol-fason', label: 'Aerosol fason üretim', to: () => CONTACT.fason.email },
+    { key: 'sivi-fason', label: 'Sıvı fason üretim', to: () => CONTACT.fason.email },
+    { key: 'bayilik', label: 'Bayilik başvurusu', to: () => CONTACT.email },
+    { key: 'diger', label: 'Diğer', to: () => CONTACT.email }
+];
+
+function figStyle(item, extra) {
+    return `--s:${sizeScale(item).toFixed(3)};--ar:${cutRatio(item).toFixed(4)}${extra || ''}`;
 }
 
-/* ---------------------------------------------------------------------
-   Site kabuğu: üst menü, mega menü, mobil menü, alt bilgi, form penceresi
-   --------------------------------------------------------------------- */
+// a product cut-out standing on the shared floor line, at its true relative height
+function figHTML(item, opts) {
+    const o = opts || {};
+    if (!productSlug(item)) return `<span class="wl-fig wl-fig--none">${noImageHTML()}</span>`;
+    return `<span class="wl-fig${o.cls ? ' ' + o.cls : ''}" style="${figStyle(item)}">${cutSVG(item, { decorative: o.decorative !== false, lazy: o.lazy, size: o.size, shine: o.shine })}</span>`;
+}
+
+function megaTileHTML(sub) {
+    const f = CATALOG_FILTERS[sub];
+    const items = catalogProducts.filter(f.test);
+    const picks = items.filter((p) => productSlug(p)).slice(0, 3);
+    return `
+        <a class="wl-mega__tile" href="urunler.html?cat=${sub}">
+            <span class="wl-mega__count">${items.length} ürün</span>
+            <strong class="wl-mega__title">${escapeHTML(CATEGORY_INFO[sub].title)}</strong>
+            <span class="wl-mega__desc">${escapeHTML(CATEGORY_INFO[sub].desc)}</span>
+            <span class="wl-mega__shelf" aria-hidden="true">${picks.map((p) => figHTML(p, { lazy: true, shine: false })).join('')}</span>
+            <span class="wl-mega__go" aria-hidden="true">${icon('arrow-right')}</span>
+        </a>`;
+}
+
+function megaPanelHTML(g) {
+    const total = catalogProducts.filter(CATALOG_FILTERS[g.key].test).length;
+    return `
+    <div class="wl-mega" id="mega-${g.key}" data-panel="${g.key}">
+        <div class="wl-wrap wl-mega__inner">
+            <div class="wl-mega__head">
+                <span class="wl-eyebrow">${g.letter} · ${g.short} grubu</span>
+                <p class="wl-mega__lead">${escapeHTML(g.title)}</p>
+                <p class="wl-mega__note">Ürünler kartlarda gerçek oranlarıyla durur: büyük bidon büyük, küçük kutu küçük.</p>
+                <a class="wl-link" href="urunler.html?cat=${g.key}">Tüm ${g.short.toLocaleLowerCase('tr')} ürünler (${total}) ${icon('arrow-right')}</a>
+            </div>
+            <div class="wl-mega__tiles">${g.subs.map(megaTileHTML).join('')}</div>
+        </div>
+    </div>`;
+}
+
+function megaFasonHTML() {
+    const tiles = FASON_PAGES.map((f) => `
+        <a class="wl-mega__tile wl-mega__tile--photo" href="${f.href}">
+            <img data-src="${MEDIA_DIR}${f.img}" alt="" width="800" height="600" decoding="async">
+            <span class="wl-mega__count">${f.letter}</span>
+            <strong class="wl-mega__title">${f.title}</strong>
+            <span class="wl-mega__desc">${f.desc}</span>
+            <span class="wl-mega__go" aria-hidden="true">${icon('arrow-right')}</span>
+        </a>`).join('');
+    return `
+    <div class="wl-mega" id="mega-fason" data-panel="fason">
+        <div class="wl-wrap wl-mega__inner">
+            <div class="wl-mega__head">
+                <span class="wl-eyebrow">C · D · Fason üretim</span>
+                <p class="wl-mega__lead">Markanız, bizim üretimimiz</p>
+                <p class="wl-mega__note">Aerosol ve sıvı ürünlerde formülden ambalaja, kendi markanız için üretim.</p>
+                <a class="wl-link" href="markani-olustur.html">Etiket stüdyosunu aç ${icon('arrow-right')}</a>
+            </div>
+            <div class="wl-mega__tiles">${tiles}
+                <a class="wl-mega__tile wl-mega__tile--studio" href="markani-olustur.html">
+                    <span class="wl-mega__count">Etiket stüdyosu</span>
+                    <strong class="wl-mega__title">Kendi markanı oluştur</strong>
+                    <span class="wl-mega__desc">Ambalajı seç, etiketini tasarla, başvurunu aynı sayfadan gönder.</span>
+                    ${icon('can', 'wl-mega__icon')}
+                    <span class="wl-mega__go" aria-hidden="true">${icon('arrow-right')}</span>
+                </a>
+            </div>
+        </div>
+    </div>`;
+}
+
+// active: page key (anasayfa, urunler, aerosol-fason, sivi-fason, markani, hakkimizda, destek, iletisim)
+function activeGroup(active) {
+    if (active !== 'urunler') return '';
+    const q = new URLSearchParams(location.search);
+    const cat = q.get('cat');
+    if (cat && CATALOG_FILTERS[cat]) return CATALOG_FILTERS[cat].group || (cat === 'aerosol' || cat === 'sivi' ? cat : '');
+    const item = getProduct(Number(q.get('id')));
+    return item ? (item.group === 'sivi' ? 'sivi' : 'aerosol') : '';
+}
+
 function navHTML(active) {
-    const link = (href, key, label) => `<a href="${href}" class="wx-nav__link${active === key ? ' is-active' : ''}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
-    const cats = Object.keys(CATEGORY_INFO).map((key) => `
-        <a class="wx-mega__cat" href="urunler.html?cat=${key}">
-            <strong>${CATEGORY_INFO[key].title}</strong>
-            <span>${CATEGORY_INFO[key].desc}</span>
-            <em>${countProducts(key)} ürün ${icon('arrow-right')}</em>
-        </a>`).join('');
-    const featured = MEGA_FEATURED_IDS.map(getProduct).filter(Boolean).map((item) => `
-        <a class="wx-mega__card" href="${productHref(item)}">
-            <div class="wx-mega__stage"><div class="wx-cutbox">${cutSVG(item, { decorative: true })}</div><span class="wx-glass" aria-hidden="true"></span></div>
-            <div><p>${escapeHTML(item.type)}</p><h4>${escapeHTML(item.name)}</h4></div>
-        </a>`).join('');
+    const group = activeGroup(active);
+    const cur = (on) => (on ? ' is-active" aria-current="page' : '');
+    const mega = (key, letter, label, href, on) => `
+            <li><a class="wl-nav__item${on ? ' is-active' : ''}" href="${href}" data-mega="${key}" aria-expanded="false" aria-controls="mega-${key}"><span class="wl-nav__key">${letter}</span>${label}${icon('chevron-down', 'wl-nav__chev')}</a></li>`;
+    const fasonOn = ['aerosol-fason', 'sivi-fason', 'markani'].includes(active);
     return `
-<header class="wx-nav" id="wx-nav">
-    <div class="wrap wx-nav__bar">
-        <a class="wx-nav__logo" href="index.html" aria-label="Wellax anasayfa">${logoHTML()}</a>
-        <nav class="wx-nav__links" aria-label="Ana menü">
-            ${link('index.html', 'anasayfa', 'Anasayfa')}
-            <a href="urunler.html" id="wx-mega-trigger" class="wx-nav__link${active === 'urunler' ? ' is-active' : ''}" aria-expanded="false" aria-controls="wx-mega">Ürünlerimiz ${icon('chevron-down')}</a>
-            ${link('destek.html', 'destek', 'Destek')}
-            ${link('hakkimizda.html', 'hakkimizda', 'Hakkımızda')}
-            ${link('iletisim.html', 'iletisim', 'İletişim')}
+<header class="wl-nav" id="wx-nav">
+    <div class="wl-wrap wl-nav__bar">
+        <a class="wl-nav__logo" href="index.html" aria-label="Wellax anasayfa">${logoHTML()}</a>
+        <nav class="wl-nav__menu" aria-label="Ana menü">
+            <ul>${mega('aerosol', 'A', 'Aerosol', 'urunler.html?cat=aerosol', group === 'aerosol')}${mega('sivi', 'B', 'Sıvı', 'urunler.html?cat=sivi', group === 'sivi')}${mega('fason', 'C·D', 'Fason üretim', 'aerosol-fason-uretim.html', fasonOn)}
+                <li><a class="wl-nav__item${cur(active === 'hakkimizda')}" href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a class="wl-nav__item${cur(active === 'destek')}" href="destek.html">Destek</a></li>
+                <li><a class="wl-nav__item${cur(active === 'iletisim')}" href="iletisim.html">İletişim</a></li>
+            </ul>
         </nav>
-        <div class="wx-nav__end">
-            <a class="wx-nav__phone" href="${PHONE_HREF}">${icon('phone')}<span>${PHONE_LABEL}</span></a>
-            ${brandButtonHTML(active, 'wx-btn--sm')}
-            <button type="button" class="wx-btn wx-btn--red wx-btn--sm wx-nav__contact" data-contact="Genel iletişim talebi">Bize ulaşın</button>
-            <button type="button" class="wx-nav__burger" id="wx-burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="wx-drawer">${icon('menu')}</button>
+        <div class="wl-nav__end">
+            <a class="wl-nav__icon" href="urunler.html#ara" aria-label="Ürün ara">${icon('search')}</a>
+            <a class="wl-nav__phone" href="${PHONE_HREF}">${icon('phone')}<span>${PHONE_LABEL}</span></a>
+            <button type="button" class="wl-btn wl-btn--sm wl-nav__cta" data-contact="Teklif talebi">Teklif al</button>
+            <button type="button" class="wl-nav__burger" id="wx-burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="wx-drawer"><span></span><span></span></button>
         </div>
     </div>
-    <div class="wx-mega" id="wx-mega">
-        <div class="wrap wx-mega__inner">
-            <div>
-                <div class="wx-mega__cats">${cats}</div>
-                <a class="wx-arrowlink wx-mega__all" href="urunler.html">Tüm ürünler (${catalogProducts.length}) <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
-            </div>
-            <div class="wx-mega__feat">${featured}</div>
-        </div>
-    </div>
-    <span class="wx-nav__progress" aria-hidden="true"></span>
-</header>`;
+    ${GROUPS.map(megaPanelHTML).join('')}${megaFasonHTML()}
+</header>
+<div class="wl-scrim" id="wl-scrim" aria-hidden="true"></div>`;
 }
 
-// "Kendi markanı oluştur": the private-label page. A dark plate with a light that runs round its edge.
+// kept for the label studio page (markani-olustur.html), which still links to itself with it
 function brandButtonHTML(active, size) {
     const on = active === 'markani';
-    return `<a class="wx-btn ${size || ''} wx-btn--brand${on ? ' is-active' : ''}" href="markani-olustur.html"${on ? ' aria-current="page"' : ''}><span class="wx-btn__beam" aria-hidden="true"></span><span>Kendi markanı oluştur</span></a>`;
+    return `<a class="wl-btn ${size || ''}${on ? ' is-active' : ''}" href="markani-olustur.html"${on ? ' aria-current="page"' : ''}>Kendi markanı oluştur</a>`;
 }
 
 function drawerHTML(active) {
-    const items = [['index.html', 'anasayfa', 'Anasayfa'], ['urunler.html', 'urunler', 'Ürünlerimiz'], ['destek.html', 'destek', 'Destek'], ['hakkimizda.html', 'hakkimizda', 'Hakkımızda'], ['iletisim.html', 'iletisim', 'İletişim']];
-    const cats = ['sivi', 'aerosol', 'sprey', 'klima', 'koku'].map((key) => `<a class="wx-chip" href="urunler.html?cat=${key}">${CATALOG_FILTERS[key].label} (${countProducts(key)})</a>`).join('');
+    const group = activeGroup(active);
+    const groupBlock = (g) => {
+        const subs = [g.key].concat(g.subs).map((k) => `<a href="urunler.html?cat=${k}">${k === g.key ? 'Tümü' : escapeHTML(CATALOG_FILTERS[k].label)} <small>${countProducts(k)}</small></a>`).join('');
+        const open = group === g.key;
+        return `
+        <div class="wl-drawer__group${open ? ' is-open' : ''}">
+            <button type="button" class="wl-drawer__link" aria-expanded="${open}" data-drawer-toggle><span class="wl-drawer__key">${g.letter}</span>${escapeHTML(g.title)}${icon('chevron-down', 'wl-drawer__chev')}</button>
+            <div class="wl-drawer__subs">${subs}</div>
+        </div>`;
+    };
+    const link = (href, key, letter, label) => `<a class="wl-drawer__link${active === key ? ' is-active' : ''}" href="${href}"${active === key ? ' aria-current="page"' : ''}>${letter ? `<span class="wl-drawer__key">${letter}</span>` : ''}${label}${icon('arrow-right', 'wl-drawer__arrow')}</a>`;
     return `
-<div class="wx-drawer on-ink" id="wx-drawer" role="dialog" aria-modal="true" aria-label="Menü">
-    <div class="wx-drawer__top">
-        ${logoHTML()}
-        <button type="button" class="wx-drawer__close" id="wx-drawer-close" aria-label="Menüyü kapat">${icon('x')}</button>
+<div class="wl-drawer" id="wx-drawer" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true">
+    <div class="wl-drawer__top">
+        <a class="wl-nav__logo" href="index.html" aria-label="Wellax anasayfa">${logoHTML()}</a>
+        <button type="button" class="wl-drawer__close" id="wx-drawer-close" aria-label="Menüyü kapat">${icon('x')}</button>
     </div>
-    <nav class="wx-drawer__nav" aria-label="Mobil menü">
-        ${items.map((it) => `<a class="wx-drawer__link${active === it[1] ? ' is-active' : ''}" href="${it[0]}">${it[2]} ${icon('arrow-right')}</a>`).join('')}
+    <nav class="wl-drawer__nav" aria-label="Mobil menü">
+        ${GROUPS.map(groupBlock).join('')}
+        ${FASON_PAGES.map((f) => link(f.href, f.key, f.letter, f.title)).join('')}
+        ${link('markani-olustur.html', 'markani', '', 'Etiket stüdyosu')}
+        ${link('hakkimizda.html', 'hakkimizda', '', 'Hakkımızda')}
+        ${link('destek.html', 'destek', '', 'Destek')}
+        ${link('iletisim.html', 'iletisim', '', 'İletişim')}
     </nav>
-    <div class="wx-drawer__cats">${cats}</div>
-    <div class="wx-drawer__foot">
-        <a class="wx-nav__phone" href="${PHONE_HREF}">${icon('phone')}<span>${PHONE_LABEL}</span></a>
-        ${brandButtonHTML(active, 'wx-btn--block')}
-        <button type="button" class="wx-btn wx-btn--red wx-btn--block" data-contact="Genel iletişim talebi">Bize ulaşın</button>
+    <div class="wl-drawer__foot">
+        <a class="wl-drawer__phone" href="${PHONE_HREF}">${icon('phone')}<span>${PHONE_LABEL}</span></a>
+        <button type="button" class="wl-btn wl-btn--light wl-btn--block" data-contact="Teklif talebi">Teklif al</button>
     </div>
 </div>`;
 }
 
 function footerHTML() {
-    const cat = (key, label) => `<a href="urunler.html?cat=${key}">${label}</a>`;
+    const col = (title, links) => `<div class="wl-foot__col"><h2 class="wl-foot__h">${title}</h2>${links}</div>`;
+    const groupLinks = (g) => g.subs.map((k) => `<a href="urunler.html?cat=${k}">${escapeHTML(CATALOG_FILTERS[k].label)}</a>`).join('')
+        + `<a href="urunler.html?cat=${g.key}">Tümü (${countProducts(g.key)})</a>`;
     return `
-<footer class="wx-foot">
-    <div class="wrap">
-        <div class="wx-foot__top">
-            <div class="wx-foot__brand">
-                ${logoHTML('Wellax', true)}
-                <p>%100 yerli üretim profesyonel araç yıkama, detay bakım ve aerosol çözümleri.</p>
-                <div class="wx-foot__actions">
-                    <a class="wx-btn wx-btn--red wx-btn--sm" href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu</a>
-                    <img class="wx-foot__yerli" src="assets/yerli-uretim.png" alt="Yerli Üretim" width="111" height="44" loading="lazy">
-                </div>
-            </div>
-            <div class="wx-foot__cols">
-                <div class="wx-foot__col">
-                    <h2 class="wx-foot__h">Ürünler</h2>
-                    ${cat('sivi', 'Sıvı grubu')}${cat('sprey', 'Bakım spreyleri')}${cat('klima', 'Klima bombaları')}${cat('koku', 'Ortam kokuları')}
-                    <a href="urunler.html">Tüm ürünler (${catalogProducts.length})</a>
-                </div>
-                <div class="wx-foot__col">
-                    <h2 class="wx-foot__h">Kurumsal</h2>
-                    <a href="hakkimizda.html">Hakkımızda</a>
-                    <a href="destek.html">Destek ve teknik bilgi</a>
-                    <a href="iletisim.html">İletişim</a>
-                    <a href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik</a>
-                    <a href="markani-olustur.html">Kendi markanı oluştur</a>
-                </div>
-                <div class="wx-foot__col">
-                    <h2 class="wx-foot__h">İletişim</h2>
-                    <p>İnönü, Büyük Atatürk Cd. 17/A, 34750 Ataşehir/İstanbul</p>
-                    <a href="${PHONE_HREF}">${PHONE_LABEL}</a>
-                    <small>Pazartesi – Cuma 09:00–18:00<br>Cumartesi ve Pazar kapalı</small>
-                </div>
+<footer class="wl-foot">
+    <div class="wl-wrap">
+        <div class="wl-foot__cta">
+            <p class="wl-foot__claim">Fabrikadan <span class="wl-outline">rafa</span>, profesyonel bakım.</p>
+            <div class="wl-foot__btns">
+                <button type="button" class="wl-btn wl-btn--light" data-contact="Teklif talebi">Teklif al ${icon('arrow-right')}</button>
+                <a class="wl-btn wl-btn--ghost" href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu</a>
             </div>
         </div>
-        <div class="wx-foot__bottom"><span>© 2026 Wellax. Tüm hakları saklıdır.</span><span>%100 yerli üretim</span></div>
+        <div class="wl-foot__cols">
+            ${GROUPS.map((g) => col(`<span>${g.letter}</span>${escapeHTML(g.title)}`, groupLinks(g))).join('')}
+            ${col('<span>C·D</span>Fason üretim', FASON_PAGES.map((f) => `<a href="${f.href}">${f.title}</a>`).join('') + '<a href="markani-olustur.html">Etiket stüdyosu</a>')}
+            ${col('Kurumsal', '<a href="hakkimizda.html">Hakkımızda</a><a href="destek.html">Destek ve teknik bilgi</a><a href="iletisim.html">İletişim</a><a href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik</a>')}
+            ${col('İletişim', `<p>${escapeHTML(CONTACT.hq.address)}</p><a href="${PHONE_HREF}">${PHONE_LABEL}</a>${CONTACT.groups.map((g) => `<a href="mailto:${g.email}">${g.email}</a>`).join('')}<small>${escapeHTML(CONTACT.hours)}</small>`)}
+        </div>
     </div>
-    <div class="wx-foot__mark" aria-hidden="true">
+    <div class="wl-foot__mark" aria-hidden="true">
         <svg viewBox="0 0 1857 665" focusable="false">
             <defs>
-                <pattern id="foot-hatch" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="5" height="20" fill="#fff"/></pattern>
-                <linearGradient id="foot-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+                <linearGradient id="foot-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#9aa0a8" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
                 <mask id="foot-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1857" height="665"><image href="assets/brand/wellax-script-letters.svg" x="0" y="0" width="1857" height="665"/></mask>
             </defs>
-            <g mask="url(#foot-logo-mask)">
-                <rect width="1857" height="665" fill="url(#foot-fade)"/>
-                <rect width="1857" height="665" fill="url(#foot-hatch)" fill-opacity=".22"/>
-            </g>
+            <rect width="1857" height="665" fill="url(#foot-chrome)" mask="url(#foot-logo-mask)"/>
         </svg>
+    </div>
+    <div class="wl-wrap wl-foot__bottom">
+        <span>© 2026 Wellax. Tüm hakları saklıdır.</span>
+        <img src="assets/yerli-uretim.png" alt="Yerli Üretim" width="111" height="44" loading="lazy">
+        <span>%100 yerli üretim</span>
     </div>
 </footer>`;
 }
 
+function topicOptionsHTML(selected) {
+    return REQUEST_TOPICS.map((t) => `<option value="${t.key}"${t.key === selected ? ' selected' : ''}>${t.label}</option>`).join('');
+}
+
 function modalHTML() {
     return `
-<div class="wx-modal" id="wx-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title" aria-hidden="true">
-    <div class="wx-modal__panel">
-        <button type="button" class="wx-modal__close" data-modal-close aria-label="Kapat">${icon('x')}</button>
-        ${logoHTML('')}
-        <h2 class="t-h3" id="cm-title">Genel iletişim talebi</h2>
-        <p>Bilgilerinizi bırakın; Wellax ekibi en kısa sürede size dönüş yapsın.</p>
-        <form class="wx-form on-ink" id="cm-form">
-            <div class="wx-field"><label for="cm-name">Ad soyad</label><input id="cm-name" name="name" type="text" required autocomplete="name"></div>
-            <div class="wx-field"><label for="cm-phone">Telefon</label><input id="cm-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
-            <div class="wx-field"><label for="cm-message">Mesajınız</label><textarea id="cm-message" name="message" rows="4"></textarea></div>
-            <button type="submit" class="wx-btn wx-btn--red wx-btn--block">Talebi gönder</button>
+<div class="wl-modal" id="wx-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title" aria-hidden="true">
+    <div class="wl-modal__panel">
+        <button type="button" class="wl-modal__close" data-modal-close aria-label="Kapat">${icon('x')}</button>
+        <p class="wl-eyebrow">Wellax · teklif ve bilgi</p>
+        <h2 class="wl-modal__title" id="cm-title">Teklif talebi</h2>
+        <p class="wl-modal__lead">Bilgilerinizi yazın; talebiniz ilgili ekibin e-posta adresine hazırlanır.</p>
+        <form class="wl-form" id="cm-form" data-mail-form novalidate>
+            <div class="wl-form__row">
+                <div class="wl-field"><label for="cm-name">Ad soyad</label><input id="cm-name" name="name" type="text" required autocomplete="name"></div>
+                <div class="wl-field"><label for="cm-phone">Telefon</label><input id="cm-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+            </div>
+            <div class="wl-form__row">
+                <div class="wl-field"><label for="cm-company">Firma <small>(isteğe bağlı)</small></label><input id="cm-company" name="company" type="text" autocomplete="organization"></div>
+                <div class="wl-field"><label for="cm-topic">Konu</label><select id="cm-topic" name="topic">${topicOptionsHTML('aerosol')}</select></div>
+            </div>
+            <div class="wl-field"><label for="cm-message">Mesajınız</label><textarea id="cm-message" name="message" rows="4"></textarea></div>
+            <div class="wl-form__actions">
+                <button type="submit" class="wl-btn">${icon('mail')}E-posta ile gönder</button>
+                ${WHATSAPP_NUMBER ? `<button type="button" class="wl-btn wl-btn--ghost" data-wa>${icon('whatsapp')}WhatsApp ile gönder</button>` : ''}
+            </div>
         </form>
     </div>
 </div>
-<div class="wx-toast" id="wx-toast" role="status" aria-live="polite">${icon('check')}<span id="wx-toast-text"></span></div>
-<button type="button" class="wx-totop" id="wx-totop" aria-label="Sayfanın başına dön">${icon('arrow-up')}</button>`;
+<div class="wl-toast" id="wx-toast" role="status" aria-live="polite">${icon('check')}<span id="wx-toast-text"></span></div>
+<button type="button" class="wl-totop" id="wx-totop" aria-label="Sayfanın başına dön">${icon('arrow-up')}</button>`;
 }
 
 let toastTimer = null;
@@ -765,17 +950,20 @@ function showToast(message) {
     text.textContent = message;
     toast.classList.add('is-open');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('is-open'), 4200);
+    toastTimer = setTimeout(() => toast.classList.remove('is-open'), 5200);
 }
 
 let modalReturnFocus = null;
-function openContactModal(title, message) {
+// title: the request's heading; message: text placed in the message box; topic: a REQUEST_TOPICS key
+function openContactModal(title, message, topic) {
     const modal = document.getElementById('wx-modal');
     if (!modal) return;
     modalReturnFocus = document.activeElement;
-    document.getElementById('cm-title').textContent = title || 'Genel iletişim talebi';
+    document.getElementById('cm-title').textContent = title || 'Teklif talebi';
     const msg = document.getElementById('cm-message');
     if (msg && typeof message === 'string') msg.value = message;
+    const sel = document.getElementById('cm-topic');
+    if (sel && topic && REQUEST_TOPICS.some((t) => t.key === topic)) sel.value = topic;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('is-locked');
@@ -791,127 +979,178 @@ function closeContactModal() {
     if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus();
 }
 
-function handleModalFormSubmit(event) {
-    event.preventDefault();
-    event.target.reset();
-    closeContactModal();
-    showToast('Talebiniz alındı. Wellax ekibi en kısa sürede dönüş yapacaktır.');
+// The forms have no server: a request is composed into an e-mail to the topic's company address
+// (or a WhatsApp message) and opened in the visitor's own app.
+function composeRequest(form) {
+    const get = (n) => { const el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
+    const topic = REQUEST_TOPICS.find((t) => t.key === get('topic')) || REQUEST_TOPICS[REQUEST_TOPICS.length - 1];
+    const heading = (form.closest('.wl-modal') && document.getElementById('cm-title').textContent) || form.getAttribute('data-title') || 'Web sitesi talebi';
+    const lines = [`Konu: ${topic.label}`, `Ad soyad: ${get('name')}`, `Telefon: ${get('phone')}`];
+    if (get('email')) lines.push(`E-posta: ${get('email')}`);
+    if (get('company')) lines.push(`Firma: ${get('company')}`);
+    if (get('message')) lines.push('', get('message'));
+    return { to: topic.to(), subject: `${heading} | ${topic.label}`, body: lines.join('\n') };
 }
 
-function handleInlineFormSubmit(event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast('Formunuz başarıyla gönderildi. En kısa sürede iletişime geçeceğiz.');
+function formIsValid(form) {
+    let ok = true;
+    form.querySelectorAll('[required]').forEach((el) => {
+        const bad = !String(el.value || '').trim();
+        el.closest('.wl-field')?.classList.toggle('is-invalid', bad);
+        if (bad && ok) { el.focus(); ok = false; }
+    });
+    return ok;
 }
+
+function handleMailFormSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    if (!formIsValid(form)) { showToast('Lütfen ad soyad ve telefon alanlarını doldurun.'); return; }
+    const r = composeRequest(form);
+    window.location.href = `mailto:${r.to}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
+    showToast(`E-posta uygulamanız açılıyor (${r.to}). Göndermeniz yeterli.`);
+    if (form.closest('.wl-modal')) setTimeout(closeContactModal, 400);
+}
+
+function handleWhatsAppSend(button) {
+    const form = button.closest('form');
+    if (!form || !formIsValid(form)) { showToast('Lütfen ad soyad ve telefon alanlarını doldurun.'); return; }
+    const r = composeRequest(form);
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`${r.subject}\n\n${r.body}`)}`, '_blank', 'noopener');
+}
+
+// old pages' forms (label studio steps keep their own handler in wellax-brand.js)
+function handleModalFormSubmit(event) { handleMailFormSubmit(event); }
+function handleInlineFormSubmit(event) { handleMailFormSubmit(event); }
 
 function initNav() {
     const nav = document.getElementById('wx-nav');
-    const totop = document.getElementById('wx-totop');
+    if (!nav) return;
     const overlay = document.body.getAttribute('data-nav') === 'overlay';
-    const trigger = document.getElementById('wx-mega-trigger');
-    const mega = document.getElementById('wx-mega');
-    const progress = nav.querySelector('.wx-nav__progress');
-    const desktop = window.matchMedia('(min-width: 1081px)');
-    let closeTimer = null;
-    let openTimer = null;
-
-    // Blurred scrim behind the open mega menu (click on it closes the menu: it is outside the nav)
-    const scrim = document.createElement('div');
-    scrim.className = 'wx-scrim';
-    scrim.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(scrim);
-
-    // The bar itself stays put and solid black; scrolling only drives the progress line
-    let ticking = false;
-    const sync = () => {
-        ticking = false;
-        const y = Math.max(0, window.scrollY);
-        const megaOpen = mega.classList.contains('is-open');
-        nav.classList.toggle('is-top', overlay && y < 12 && !megaOpen);
-        totop.classList.toggle('is-visible', y > 560);
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`;
-    };
-    const requestSync = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
-    const openMega = () => {
-        clearTimeout(closeTimer);
-        mega.classList.add('is-open');
-        nav.classList.add('is-open');
-        scrim.classList.add('is-open');
-        trigger.setAttribute('aria-expanded', 'true');
-        sync();
-    };
-    const closeMega = () => {
-        clearTimeout(closeTimer);
-        clearTimeout(openTimer);
-        mega.classList.remove('is-open');
-        nav.classList.remove('is-open');
-        scrim.classList.remove('is-open');
-        trigger.setAttribute('aria-expanded', 'false');
-        sync();
-    };
-
-    const closeLater = () => { clearTimeout(closeTimer); closeTimer = setTimeout(closeMega, 180); };
-
-    // Hover intent: the menu opens only when the pointer rests on "Ürünlerimiz" for a moment,
-    // so sweeping across the bar never flashes the menu and the blurred scrim
-    trigger.addEventListener('mouseenter', () => {
-        if (!desktop.matches) return;
-        clearTimeout(openTimer);
-        if (mega.classList.contains('is-open')) { clearTimeout(closeTimer); return; }
-        openTimer = setTimeout(openMega, 140);
-    });
-    trigger.addEventListener('mouseleave', () => { clearTimeout(openTimer); closeLater(); });
-    mega.addEventListener('mouseenter', () => clearTimeout(closeTimer));
-    mega.addEventListener('mouseleave', closeLater);
-    trigger.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown' && desktop.matches) {
-            e.preventDefault();
-            openMega();
-            const first = mega.querySelector('a');
-            if (first) first.focus();
-        }
-    });
-    nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) closeMega(); });
-    document.addEventListener('click', (e) => { if (!nav.contains(e.target)) closeMega(); });
-
-    // Mobil menü
+    const scrim = document.getElementById('wl-scrim');
     const drawer = document.getElementById('wx-drawer');
     const burger = document.getElementById('wx-burger');
+    const totop = document.getElementById('wx-totop');
+    const triggers = Array.from(nav.querySelectorAll('[data-mega]'));
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let openKey = '';
+    let openTimer = 0;
+    let closeTimer = 0;
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const panel = (key) => document.getElementById(`mega-${key}`);
+    const wake = (p) => {
+        wakeCuts(p);
+        p.querySelectorAll('img[data-src]').forEach((img) => { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); });
+    };
+    const setOpen = (key) => {
+        if (openKey === key) return;
+        openKey = key;
+        triggers.forEach((t) => {
+            const on = t.getAttribute('data-mega') === key;
+            t.setAttribute('aria-expanded', String(on));
+            t.classList.toggle('is-open', on);
+            const p = panel(t.getAttribute('data-mega'));
+            if (on) wake(p);
+            p.classList.toggle('is-open', on);
+        });
+        nav.classList.toggle('is-mega', !!key);
+        scrim.classList.toggle('is-open', !!key);
+        sync();
+    };
+    const closeLater = () => { clearTimeout(openTimer); clearTimeout(closeTimer); closeTimer = setTimeout(() => setOpen(''), 180); };
+
+    triggers.forEach((t) => {
+        const key = t.getAttribute('data-mega');
+        const p = panel(key);
+        t.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'mouse' || !fine.matches) return;
+            clearTimeout(closeTimer);
+            clearTimeout(openTimer);
+            openTimer = setTimeout(() => setOpen(key), openKey ? 0 : 110);
+        });
+        t.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') closeLater(); });
+        p.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+        p.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') closeLater(); });
+        t.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || ((e.key === 'Enter' || e.key === ' ') && openKey !== key)) {
+                e.preventDefault();
+                setOpen(key);
+                const first = p.querySelector('a');
+                if (first) setTimeout(() => first.focus(), 30);
+            }
+        });
+        // touch on a wide screen: the first tap opens the panel, the second follows the link
+        t.addEventListener('click', (e) => {
+            if (!fine.matches && openKey !== key) { e.preventDefault(); setOpen(key); }
+        });
+    });
+    nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) setOpen(''); });
+    scrim.addEventListener('click', () => setOpen(''));
+
+    const sync = () => {
+        ticking = false;
+        const y = window.scrollY;
+        nav.classList.toggle('is-top', overlay && y < 24 && !openKey);
+        nav.classList.toggle('is-solid', !overlay || y >= 24 || !!openKey);
+        // hide while reading down the page, come back on the way up
+        const hide = y > 520 && y > lastY + 4 && !openKey && !document.body.classList.contains('is-locked');
+        if (hide) nav.classList.add('is-hidden');
+        else if (y < lastY - 4 || y < 520) nav.classList.remove('is-hidden');
+        lastY = y;
+        if (totop) totop.classList.toggle('is-visible', y > 700);
+    };
+    const requestSync = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
+    window.addEventListener('scroll', requestSync, { passive: true });
+    window.addEventListener('resize', requestSync);
+    sync();
+
+    // mobile drawer
     const openDrawer = () => {
+        setOpen('');
         drawer.classList.add('is-open');
-        document.body.classList.add('is-locked');
+        drawer.setAttribute('aria-hidden', 'false');
         burger.setAttribute('aria-expanded', 'true');
-        setTimeout(() => document.getElementById('wx-drawer-close').focus(), 40);
+        document.body.classList.add('is-locked');
+        setTimeout(() => document.getElementById('wx-drawer-close').focus(), 60);
     };
     const closeDrawer = () => {
         if (!drawer.classList.contains('is-open')) return;
         drawer.classList.remove('is-open');
-        document.body.classList.remove('is-locked');
+        drawer.setAttribute('aria-hidden', 'true');
         burger.setAttribute('aria-expanded', 'false');
+        if (!document.getElementById('wx-modal').classList.contains('is-open')) document.body.classList.remove('is-locked');
         burger.focus();
     };
     burger.addEventListener('click', openDrawer);
     document.getElementById('wx-drawer-close').addEventListener('click', closeDrawer);
-    drawer.addEventListener('click', (e) => { if (e.target.closest('a')) closeDrawer(); });
+    drawer.addEventListener('click', (e) => {
+        const toggle = e.target.closest('[data-drawer-toggle]');
+        if (toggle) {
+            const g = toggle.parentElement;
+            const on = !g.classList.contains('is-open');
+            g.classList.toggle('is-open', on);
+            toggle.setAttribute('aria-expanded', String(on));
+            return;
+        }
+        if (e.target.closest('a')) closeDrawer();
+        if (e.target.closest('[data-contact]')) closeDrawer();
+    });
 
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if (document.getElementById('wx-modal').classList.contains('is-open')) { closeContactModal(); return; }
         if (drawer.classList.contains('is-open')) { closeDrawer(); return; }
-        if (mega.classList.contains('is-open')) { closeMega(); trigger.focus(); }
+        if (openKey) {
+            const t = triggers.find((x) => x.getAttribute('data-mega') === openKey);
+            setOpen('');
+            if (t) t.focus();
+        }
     });
-
-    totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', requestSync, { passive: true });
-    window.addEventListener('resize', requestSync);
-    sync();
+    if (totop) totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 }
 
-/* ---------------------------------------------------------------------
-   Cam efekti: ürün sahnelerinde sabit yansımalar + hover'da tek bir ışık
-   geçişi (tamamı CSS). İmleci izleyen parlama, gölge, eğim ya da kayma yok.
-   --------------------------------------------------------------------- */
 function initGlass() {
     // category tiles and step tops get a glass pane here; on product cards the slanted frame
     // itself is the glass (wellax.css, .wx-card__frame)
@@ -1118,6 +1357,7 @@ function syncCountLabels() {
 
 function initWellaxShell(activePage) {
     document.documentElement.classList.add('js');
+    const legacy = document.body.classList.contains('is-legacy');   // the label studio page keeps its v3 sections
     const navMount = document.getElementById('wx-nav-mount');
     const footMount = document.getElementById('wx-footer-mount');
     if (navMount) navMount.outerHTML = navHTML(activePage);
@@ -1128,928 +1368,36 @@ function initWellaxShell(activePage) {
     hydrateCuts();
     syncCountLabels();
     initNav();
-    initGlass();
-    initAurora();
-    initHeadingFit();
     initFaq();
+    if (legacy) {
+        initGlass();
+        initAurora();
+        initHeadingFit();
+    }
 
-    // Form penceresi
+    // Teklif formu penceresi: data-contact="Başlık" (+ data-contact-message, data-topic)
     const modal = document.getElementById('wx-modal');
     modal.addEventListener('click', (e) => {
         if (e.target === modal || e.target.closest('[data-modal-close]')) closeContactModal();
     });
-    document.getElementById('cm-form').addEventListener('submit', handleModalFormSubmit);
     document.addEventListener('click', (e) => {
+        const wa = e.target.closest('[data-wa]');
+        if (wa) { e.preventDefault(); handleWhatsAppSend(wa); return; }
         const trigger = e.target.closest('[data-contact]');
         if (!trigger) return;
         e.preventDefault();
-        openContactModal(trigger.getAttribute('data-contact'), trigger.getAttribute('data-contact-message') || '');
+        openContactModal(trigger.getAttribute('data-contact'), trigger.getAttribute('data-contact-message') || '', trigger.getAttribute('data-topic') || '');
     });
-    document.querySelectorAll('form[data-inline-form]').forEach((form) => form.addEventListener('submit', handleInlineFormSubmit));
+    document.querySelectorAll('form[data-mail-form], form[data-inline-form]').forEach((form) => form.addEventListener('submit', handleMailFormSubmit));
+    document.addEventListener('input', (e) => {
+        const f = e.target.closest && e.target.closest('.wl-field.is-invalid');
+        if (f && String(e.target.value || '').trim()) f.classList.remove('is-invalid');
+    });
 
-    // The reveals belong to wellax-motion.js: GSAP drives them, or its static fallback calls
-    // initReveal(). Only a page without the motion layer starts the CSS reveal here.
-    if (typeof window.loadWellaxMotion !== 'function') initReveal();
+    // v3 reveals belong to wellax-motion.js (label studio page); v4 pages reveal in site.js
+    if (legacy && typeof window.loadWellaxMotion !== 'function') initReveal();
 
     // smooth in-page scrolling once the page has settled (see html.wx-smooth in the CSS)
     const smooth = () => setTimeout(() => document.documentElement.classList.add('wx-smooth'), 0);
     if (document.readyState === 'complete') smooth(); else window.addEventListener('load', smooth, { once: true });
-}
-
-/* ---------------------------------------------------------------------
-   Katalog (anasayfa vitrini + ürünler sayfası)
-   --------------------------------------------------------------------- */
-const catalogState = { filter: 'all', query: '', expanded: false, alwaysExpand: false, shownFilter: null };
-
-function getFilteredProducts() {
-    const filter = CATALOG_FILTERS[catalogState.filter] || CATALOG_FILTERS.all;
-    const tokens = searchTokens(catalogState.query);
-    return catalogProducts.filter((p) => filter.test(p) && tokens.every((t) => productHaystack(p).includes(t)));
-}
-
-function isCatalogCollapsible() {
-    return !catalogState.alwaysExpand && catalogState.filter === 'all' && !catalogState.query.trim();
-}
-
-// On phones the filters are one row that scrolls sideways: to keep the chosen (or keyboard-focused)
-// plate in view only the row is scrolled, never the page
-function revealFilter(btn, { center = false, smooth = false } = {}) {
-    const row = document.getElementById('catalog-filters');
-    if (!row || !btn || row.scrollWidth <= row.clientWidth + 1) return;
-    const r = row.getBoundingClientRect();
-    const b = btn.getBoundingClientRect();
-    const pad = 24;
-    let d = 0;
-    if (center) d = (b.left + b.width / 2) - (r.left + r.width / 2);
-    else if (b.left < r.left + pad) d = b.left - (r.left + pad);
-    else if (b.right > r.right - pad) d = b.right - (r.right - pad);
-    if (Math.abs(d) < 1) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    row.scrollTo({ left: row.scrollLeft + d, behavior: smooth && !still ? 'smooth' : 'auto' });
-}
-
-function syncFilterButtons() {
-    let active = null;
-    document.querySelectorAll('#catalog-filters [data-filter]').forEach((btn) => {
-        const key = btn.getAttribute('data-filter');
-        if (!hasCatalogFilter(key)) return;
-        if (!btn.dataset.ready) {
-            btn.innerHTML = `${CATALOG_FILTERS[key].label} <span class="wx-filter__n">(${countProducts(key)})</span>`;
-            btn.dataset.ready = '1';
-        }
-        const on = key === catalogState.filter;
-        btn.classList.toggle('is-active', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (on) active = btn;
-    });
-    // a new choice (or the first render, e.g. urunler.html?cat=koku) brings its plate into view
-    if (active && catalogState.filter !== catalogState.shownFilter) {
-        revealFilter(active, { center: true, smooth: catalogState.shownFilter !== null });
-        catalogState.shownFilter = catalogState.filter;
-    }
-}
-
-function renderCatalog() {
-    const grid = document.getElementById('catalog-grid');
-    if (!grid) return;
-    const matches = getFilteredProducts();
-    const collapsible = isCatalogCollapsible();
-    let list = matches;
-    if (collapsible && !catalogState.expanded) {
-        list = HOME_SHOWCASE_IDS.map(getProduct).filter(Boolean);
-    }
-    // Same cards as on screen (e.g. typing "sp" → "spr" keeps the same results): leave the grid
-    // alone, so it neither flickers nor replays its entrance on every keystroke
-    const key = list.map((p) => p.id).join(',');
-    const changed = key !== grid.dataset.shown;
-    if (changed) {
-        grid.innerHTML = list.map((p) => productCardHTML(p)).join('');
-        grid.dataset.shown = key;
-    }
-    grid.classList.toggle('is-hidden', matches.length === 0);
-
-    const empty = document.getElementById('catalog-empty');
-    if (empty) empty.classList.toggle('is-hidden', matches.length > 0);
-
-    const status = document.getElementById('catalog-status');
-    if (status) status.textContent = matches.length ? `${list.length} ürün gösteriliyor` : 'Aramanızla eşleşen ürün bulunamadı';
-
-    // home page: under the showcase a link leads to the full catalogue (urunler.html)
-    const band = document.getElementById('catalog-toggle-band');
-    if (band) {
-        band.classList.toggle('is-hidden', !collapsible);
-        const text = document.getElementById('toggle-all-products-text');
-        if (text) text.textContent = `Tüm ürünleri gör (${catalogProducts.length})`;
-    }
-    syncFilterButtons();
-    // let the motion layer animate the new cards and re-measure the page
-    if (changed) document.dispatchEvent(new CustomEvent('wx:render', { detail: { grid } }));
-}
-
-function setCatalogFilter(key, alwaysExpand) {
-    if (!hasCatalogFilter(key)) key = 'all';
-    catalogState.filter = key;
-    if (typeof alwaysExpand === 'boolean') catalogState.alwaysExpand = catalogState.alwaysExpand || alwaysExpand;
-    if (catalogState.alwaysExpand && window.history && history.replaceState) {
-        const url = new URL(location.href);
-        if (key === 'all') url.searchParams.delete('cat'); else url.searchParams.set('cat', key);
-        history.replaceState(null, '', url.pathname + url.search + url.hash);
-    }
-    renderCatalog();
-}
-
-function resetCatalogFilters() {
-    catalogState.query = '';
-    const input = document.getElementById('catalog-search');
-    if (input) input.value = '';
-    setCatalogFilter('all');
-}
-
-// Eski site adresleri (?product=N) doğrudan ürün sayfasına gider
-function redirectLegacyProduct() {
-    const id = Number(new URLSearchParams(location.search).get('product'));
-    if (!id || !getProduct(id)) return false;
-    location.replace(`urun.html?id=${id}`);
-    return true;
-}
-
-function initCatalogPage(alwaysExpand) {
-    if (redirectLegacyProduct()) return;
-    const params = new URLSearchParams(location.search);
-    catalogState.alwaysExpand = !!alwaysExpand;
-    const cat = params.get('cat');
-    if (cat && hasCatalogFilter(cat)) catalogState.filter = cat;
-    const q = params.get('q');
-    const input = document.getElementById('catalog-search');
-    if (q) { catalogState.query = q; if (input) input.value = q; }
-
-    const filters = document.getElementById('catalog-filters');
-    if (filters) {
-        filters.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-filter]');
-            if (btn) setCatalogFilter(btn.getAttribute('data-filter'));
-        });
-        // The strip can change size after the first reveal: the web font arrives (wider plates), the
-        // window is resized or the phone is turned into the one-row layout. Until the visitor moves the
-        // strip themselves (or tabs through it), the chosen plate stays centred; choosing a plate
-        // starts this over.
-        let touched = false;
-        // Tab with a keyboard: after the browser's own scrolling, nudge a half-hidden plate into view.
-        // Keyboard focus only: a tap or click focuses the plate too, and its click centres it.
-        filters.addEventListener('focusin', (e) => {
-            const btn = e.target.closest('[data-filter]');
-            if (!btn || !btn.matches(':focus-visible')) return;
-            touched = true;
-            requestAnimationFrame(() => revealFilter(btn, { smooth: true }));
-        });
-        ['pointerdown', 'touchstart', 'wheel'].forEach((type) => filters.addEventListener(type, () => { touched = true; }, { passive: true }));
-        filters.addEventListener('click', () => { touched = false; });
-        const recentre = () => {
-            const active = filters.querySelector('.is-active');
-            if (!touched && active) revealFilter(active, { center: true });
-        };
-        if ('ResizeObserver' in window) {
-            const ro = new ResizeObserver(() => requestAnimationFrame(recentre));
-            ro.observe(filters);
-            filters.querySelectorAll('[data-filter]').forEach((btn) => ro.observe(btn));
-        }
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(recentre);
-    }
-    if (input) {
-        let t = null;
-        input.addEventListener('input', () => {
-            clearTimeout(t);
-            t = setTimeout(() => { catalogState.query = input.value; renderCatalog(); }, 120);
-        });
-    }
-    renderCatalog();
-}
-
-/* ---------------------------------------------------------------------
-   Ürün rafları (anasayfa, heronun altı): sıvı ve aerosol grupları iki ayrı
-   rafta. Raf yatay kayar: oklar, fareyle sürükleme, dokunma ve klavye; altında
-   konum çubuğu. Aerosol rafının sekmeleri rafı alt gruba göre yerinde süzer.
-   İlk kartların görselleri hemen, ekran dışındakiler raf görününce iner.
-   Plakanın hareketi (sıvı: dalga ve kabarcık, aerosol: sprey buğusu) yalnızca
-   raf ekrandayken oynar; hareket azaltmada durur (CSS).
-   --------------------------------------------------------------------- */
-const SHELF_TABS = ['all', 'sprey', 'klima', 'koku']; // aerosol rafı: CATALOG_FILTERS anahtarları
-const SHELF_EAGER = 4;                                 // görseli hemen inen ilk kart sayısı
-
-// Grubun ürünleri: vitrin ürünleri başta, sonra katalog sırası (sort kararlıdır)
-function shelfProducts(group, tab) {
-    const rank = (p) => {
-        const i = HOME_SHOWCASE_IDS.indexOf(p.id);
-        return i < 0 ? HOME_SHOWCASE_IDS.length : i;
-    };
-    return catalogProducts
-        .filter((p) => p.group === group && (!tab || tab === 'all' || CATALOG_FILTERS[tab].test(p)))
-        .sort((a, b) => rank(a) - rank(b));
-}
-
-// Tekrarlanabilir rastgelelik (mulberry32): kabarcıklar ve damlalar her açılışta aynı yerde
-function seededRandom(seed) {
-    let s = seed >>> 0;
-    return () => {
-        s = (s + 0x6D2B79F5) >>> 0;
-        let t = Math.imul(s ^ (s >>> 15), s | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-}
-
-// Sıvı: iki dalga katmanı (iki kat genişlikte, yarısı kadar kayınca dikişsiz döner) ve yükselen kabarcıklar
-function liquidFxHTML(rand) {
-    const wave = (base, lift) => {
-        let d = `M0 ${base} Q150 ${base - lift} 300 ${base}`;
-        for (let x = 600; x <= 2400; x += 300) d += ` T${x} ${base}`;
-        return d;
-    };
-    const layer = (cls, d, edge) => `<svg class="wx-fx-liquid__wave ${cls}" viewBox="0 0 2400 100" preserveAspectRatio="none" focusable="false">`
-        + `<path d="${d} V100 H0Z"/>${edge ? `<path class="wx-fx-liquid__edge" d="${d}"/>` : ''}</svg>`;
-    let bubbles = '';
-    for (let i = 0; i < 10; i++) {
-        const t = 5 + rand() * 5;
-        bubbles += `<i style="--x:${(3 + rand() * 94).toFixed(1)}%;--s:${(4 + rand() * 6).toFixed(1)}px;--y:${rand().toFixed(2)};--t:${t.toFixed(2)}s;--dl:${(-rand() * t).toFixed(2)}s"></i>`;
-    }
-    return layer('is-back', wave(38, -12), false) + layer('is-front', wave(30, 12), true)
-        + `<span class="wx-fx-liquid__bubbles">${bubbles}</span>`;
-}
-
-// Aerosol: sağ üstteki memeden sola açılan koni, içinde damlacıklar (memeye yakın ve eksende
-// sık) ve koninin ucunda yavaşça dağılan buğu
-function mistFxHTML(rand) {
-    let drops = '';
-    for (let i = 0; i < 64; i++) {
-        const t = 2.2 + rand() * 2.6;
-        const spread = (rand() + rand() - 1) * 34;   // degrees off the axis, most near it
-        const reach = 0.12 + Math.pow(rand(), 1.5) * 0.88;
-        drops += `<i style="--a:${(180 + spread).toFixed(1)}deg;--k:${reach.toFixed(2)};--s:${(1.1 + rand() * 2.2).toFixed(1)}px;--t:${t.toFixed(2)}s;--dl:${(-rand() * t).toFixed(2)}s"></i>`;
-    }
-    let fog = '';
-    [[50, 2, 280], [62, 26, 220], [38, 18, 340]].forEach(([x, y, s]) => {
-        const t = 8 + rand() * 5;
-        fog += `<i style="--x:${x}%;--y:${y}%;--s:${s}px;--t:${t.toFixed(2)}s;--dl:${(-rand() * t).toFixed(2)}s"></i>`;
-    });
-    return `<span class="wx-fx-mist__cone"></span><span class="wx-fx-mist__fog">${fog}</span><span class="wx-fx-mist__jet">${drops}</span>`;
-}
-
-function initShelf(shelf) {
-    const group = shelf.getAttribute('data-shelf');
-    const rail = shelf.querySelector('[data-shelf-rail]');
-    if (!rail || rail.dataset.ready || !CATALOG_FILTERS[group]) return;
-    rail.dataset.ready = '1';
-    const fx = shelf.querySelector('[data-shelf-fx]');
-    const tabsBox = shelf.querySelector('[data-shelf-tabs]');
-    const status = shelf.querySelector('[data-shelf-status]');
-    const prev = shelf.querySelector('[data-shelf-prev]');
-    const next = shelf.querySelector('[data-shelf-next]');
-    const arrows = shelf.querySelector('[data-shelf-arrows]');
-    const bar = shelf.querySelector('[data-shelf-bar]');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const behavior = () => (still.matches ? 'auto' : 'smooth');
-    let tab = 'all';
-    let awake = false;
-    let raf = 0;
-
-    if (fx) {
-        const rand = seededRandom(group === 'sivi' ? 11 : 23);
-        fx.classList.add(group === 'sivi' ? 'wx-fx-liquid' : 'wx-fx-mist');
-        fx.innerHTML = group === 'sivi' ? liquidFxHTML(rand) : mistFxHTML(rand);
-    }
-
-    // arrows and the position bar follow the scroll; both hide when every card fits
-    const update = () => {
-        raf = 0;
-        const max = rail.scrollWidth - rail.clientWidth;
-        const fits = max <= 2;
-        if (arrows) arrows.hidden = fits;
-        if (bar) bar.hidden = fits;
-        if (prev) prev.disabled = rail.scrollLeft <= 2;
-        if (next) next.disabled = rail.scrollLeft >= max - 2;
-        if (bar && !fits) {
-            bar.style.setProperty('--w', (rail.clientWidth / rail.scrollWidth).toFixed(4));
-            bar.style.setProperty('--p', Math.min(1, Math.max(0, rail.scrollLeft / max)).toFixed(4));
-        }
-    };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
-    const wake = () => {
-        if (awake) return;
-        awake = true;
-        wakeCuts(rail);
-    };
-
-    const render = () => {
-        const items = shelfProducts(group, tab);
-        rail.innerHTML = items.map((p, i) => `<li class="wx-shelf__item">${productCardHTML(p, { lazy: !awake && i >= SHELF_EAGER })}</li>`).join('');
-        rail.scrollLeft = 0;
-        queue();
-        return items.length;
-    };
-
-    if (tabsBox) {
-        tabsBox.innerHTML = SHELF_TABS.map((key) => {
-            const n = shelfProducts(group, key).length;
-            const label = key === 'all' ? 'Tümü' : CATALOG_FILTERS[key].label;
-            return n ? `<button type="button" class="wx-filter" data-shelf-tab="${key}" aria-pressed="false">${label} <span class="wx-filter__n">(${n})</span></button>` : '';
-        }).join('');
-        const sync = () => tabsBox.querySelectorAll('[data-shelf-tab]').forEach((btn) => {
-            const on = btn.getAttribute('data-shelf-tab') === tab;
-            btn.classList.toggle('is-active', on);
-            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        tabsBox.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-shelf-tab]');
-            if (!btn || btn.getAttribute('data-shelf-tab') === tab) return;
-            tab = btn.getAttribute('data-shelf-tab');
-            sync();
-            const n = render();
-            if (status) status.textContent = `${n} ürün gösteriliyor`;
-            // let the motion layer bring the new cards in
-            document.dispatchEvent(new CustomEvent('wx:render', { detail: { grid: rail } }));
-        });
-        // the catalogue's sub-group links work here too: index.html?cat=klima
-        const cat = new URLSearchParams(location.search).get('cat');
-        if (cat && SHELF_TABS.includes(cat) && shelfProducts(group, cat).length) tab = cat;
-        sync();
-    }
-    render();
-
-    // one step is one card and its gap; the arrows turn a page of whole cards
-    const step = () => {
-        const items = rail.children;
-        return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : rail.clientWidth;
-    };
-    const lead = () => (rail.firstElementChild ? rail.firstElementChild.offsetLeft : 0);
-    const page = (dir) => {
-        const s = step();
-        const per = Math.max(1, Math.floor((rail.clientWidth - 2 * lead() + s * 0.15) / s));
-        rail.scrollBy({ left: dir * per * s, behavior: behavior() });
-    };
-    if (prev) prev.addEventListener('click', () => page(-1));
-    if (next) next.addEventListener('click', () => page(1));
-
-    // mouse drag (touch and trackpads scroll natively); the rail settles on the nearest card, and a
-    // short flick still moves one card. A drag that started on a card does not open it.
-    let drag = null;
-    let swallowClick = false;
-    rail.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'mouse' || e.button !== 0) return;
-        drag = { id: e.pointerId, x: e.clientX, left: rail.scrollLeft, moved: false };
-    });
-    rail.addEventListener('pointermove', (e) => {
-        if (!drag || e.pointerId !== drag.id) return;
-        const dx = e.clientX - drag.x;
-        if (!drag.moved) {
-            if (Math.abs(dx) < 6) return;
-            drag.moved = true;
-            rail.classList.add('is-dragging');
-            try { rail.setPointerCapture(drag.id); } catch (err) { /* the pointer is gone */ }
-        }
-        rail.scrollLeft = drag.left - dx;
-    });
-    const endDrag = (e) => {
-        if (!drag || e.pointerId !== drag.id) return;
-        const { moved, left, x } = drag;
-        drag = null;
-        if (!moved) return;
-        swallowClick = true;
-        setTimeout(() => { swallowClick = false; }, 0);
-        const s = step();
-        const dx = e.clientX - x;
-        let to = Math.round(rail.scrollLeft / s);
-        if (to === Math.round(left / s) && Math.abs(dx) > 48) to += dx < 0 ? 1 : -1;
-        rail.scrollTo({ left: Math.max(0, to * s), behavior: behavior() });
-        let done = false;
-        const release = () => { if (!done) { done = true; rail.classList.remove('is-dragging'); } };
-        rail.addEventListener('scrollend', release, { once: true });
-        setTimeout(release, 700);
-    };
-    rail.addEventListener('pointerup', endDrag);
-    rail.addEventListener('pointercancel', endDrag);
-    rail.addEventListener('click', (e) => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); } }, true);
-    rail.addEventListener('dragstart', (e) => e.preventDefault());
-
-    rail.addEventListener('scroll', () => { wake(); queue(); }, { passive: true });
-    window.addEventListener('resize', queue);
-    // on screen (or about to be): the plate moves and the remaining pictures come down
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver((entries) => entries.forEach((entry) => {
-            shelf.classList.toggle('is-live', entry.isIntersecting);
-            if (entry.isIntersecting) wake();
-        }), { rootMargin: '0px 0px 25% 0px' }).observe(shelf);
-    } else {
-        shelf.classList.add('is-live');
-        wake();
-    }
-}
-
-function initShelves() {
-    if (redirectLegacyProduct()) return;
-    document.querySelectorAll('[data-shelf]').forEach(initShelf);
-}
-
-/* ---------------------------------------------------------------------
-   Seyreltme hesaplayıcı (anasayfa, "Wellax'ın farkı" bento)
-   Katalogda seyreltmesi tam olarak "1:N" olan konsantreler listelenir;
-   1:N = 1 ölçü ürüne N ölçü su. Oranlar ve ambalaj hacimleri yalnızca
-   katalog verisinden gelir. Oran çubuğu: 1 beyaz (ürün) + N soluk (su).
-   --------------------------------------------------------------------- */
-const TR_NUMBER = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
-
-function doseProducts() {
-    return catalogProducts
-        .map((item) => ({ item, m: /^1:(\d+)$/.exec(String(item.dilution || '').trim()) }))
-        .filter((d) => d.m && Number(d.m[1]) > 0)
-        .map((d) => ({ item: d.item, n: Number(d.m[1]) }))
-        .sort((a, b) => b.n - a.n);
-}
-
-// 166,7 ml → "167 ml"; 3.333 ml → "3,33 L"; 16.667 ml → "16,7 L"
-function doseAmount(ml) {
-    const whole = Math.round(ml);
-    if (whole < 1000) return { num: TR_NUMBER.format(whole), unit: 'ml', spoken: `${TR_NUMBER.format(whole)} mililitre` };
-    const step = ml < 10000 ? 100 : 10;
-    const l = Math.round((ml / 1000) * step) / step;
-    return { num: TR_NUMBER.format(l), unit: 'L', spoken: `${TR_NUMBER.format(l)} litre` };
-}
-
-// "23 L" → 23 (one plain litre value only; "23 L / 5 L" or "600 ml" → null)
-function packLitres(item) {
-    const m = /^(\d+(?:[.,]\d+)?)\s*L$/i.exec(String(item.volume || '').trim());
-    return m ? Number(m[1].replace(',', '.')) : null;
-}
-
-function initDoseCalc() {
-    const root = document.getElementById('dose-calc');
-    if (!root) return;
-    const part = (name) => root.querySelector(`[data-dose="${name}"]`);
-    const list = doseProducts();
-    const opts = part('opts');
-    const range = document.getElementById('dose-water');
-    if (!list.length || !opts || !range) {
-        root.querySelectorAll('.wx-dose__ui').forEach((el) => { el.hidden = true; });
-        return;
-    }
-
-    opts.innerHTML = list.map((d, i) => `
-        <label class="wx-dose__opt">
-            <input type="radio" name="dose-product" value="${d.item.id}"${i === 0 ? ' checked' : ''}>
-            <span><b>${escapeHTML(d.item.short)}</b><em aria-hidden="true">1:${d.n}</em><span class="sr-only">, 1 ölçü ürüne ${d.n} ölçü su</span></span>
-        </label>`).join('');
-
-    let current = list[0];
-    let liveTimer = 0;
-    const amountBox = root.querySelector('.wx-dose__amount');
-    const bar = part('bar');
-    const yieldText = part('yield');
-    const live = part('live');
-
-    // the ratio as hatch: one white bar, then one faint bar per part of water (redrawn on a new product)
-    const paintProduct = (animate) => {
-        const n = current.n;
-        bar.classList.toggle('is-fine', n > 24);
-        bar.style.setProperty('--step', `${(320 / (n + 1)).toFixed(1)}ms`);
-        bar.innerHTML = Array.from({ length: n + 1 }, (_, i) => `<i${i === 0 ? ' class="is-prod"' : ''} style="--i:${i}"></i>`).join('');
-        part('part').textContent = '1 ölçü ürün';
-        part('water-parts').textContent = `${n} ölçü su`;
-        const pack = current.item.group === 'sivi' ? packLitres(current.item) : null;
-        yieldText.hidden = !pack;
-        yieldText.textContent = pack ? `Bir ${TR_NUMBER.format(pack)} L bidondan ${TR_NUMBER.format(pack * (n + 1))} L kullanıma hazır karışım.` : '';
-        // the link reads "Ürün sayfası" next to the product name; screen readers hear the name first
-        part('link').href = productHref(current.item);
-        part('link-name').textContent = `${current.item.short} `;
-        part('name').textContent = current.item.short;
-        if (animate) {
-            [bar, amountBox].forEach((el) => { el.classList.remove('is-anim'); void el.offsetWidth; el.classList.add('is-anim'); });
-        }
-    };
-
-    const paintAmount = (announce) => {
-        const litres = Number(range.value);
-        const min = Number(range.min);
-        const max = Number(range.max);
-        const amount = doseAmount((litres * 1000) / current.n);
-        const water = TR_NUMBER.format(litres);
-        range.style.setProperty('--f', ((litres - min) / (max - min)).toFixed(4));
-        range.setAttribute('aria-valuetext', `${water} litre`);
-        part('water').textContent = `${water} L`;
-        part('for').textContent = `${water} L su için`;
-        part('num').textContent = amount.num;
-        part('unit').textContent = amount.unit;
-        // one calm announcement once the value rests (not one per arrow key or drag step)
-        if (announce) {
-            clearTimeout(liveTimer);
-            liveTimer = setTimeout(() => { live.textContent = `${water} litre su için ${amount.spoken} ${current.item.short}.`; }, 450);
-        }
-    };
-
-    opts.addEventListener('change', (e) => {
-        const next = list.find((d) => String(d.item.id) === e.target.value);
-        if (!next || next === current) return;
-        current = next;
-        paintProduct(true);
-        paintAmount(true);
-    });
-    range.addEventListener('input', () => paintAmount(true));
-
-    paintProduct(false);
-    paintAmount(false);
-}
-
-/* ---------------------------------------------------------------------
-   Ürün poster sayfası (urun.html?id=N)
-   --------------------------------------------------------------------- */
-function splitPosterWord(text) {
-    const words = text.split(' ');
-    if (words.length < 2 || text.length <= 8) return [text];
-    let best = [text];
-    let bestMax = Infinity;
-    for (let i = 1; i < words.length; i++) {
-        const a = words.slice(0, i).join(' ');
-        const b = words.slice(i).join(' ');
-        const m = Math.max(a.length, b.length);
-        if (m < bestMax) { bestMax = m; best = [a, b]; }
-    }
-    return best;
-}
-
-function fitPosterWord(el) {
-    if (!el) return;
-    const box = el.parentElement;
-    el.style.fontSize = '100px';
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
-    if (!w || !h) return;
-    const maxW = box.clientWidth * 0.97;
-    const maxH = box.clientHeight * 0.92;
-    const size = Math.max(48, Math.min((100 * maxW) / w, (100 * maxH) / h, 440));
-    el.style.fontSize = `${size.toFixed(1)}px`;
-}
-
-function calloutHTML(side, y, label, value) {
-    return `<div class="wx-callout wx-callout--${side}" style="--y:${y}%"><span class="wx-callout__line" aria-hidden="true"></span><span class="wx-callout__text"><b>${escapeHTML(label)}</b><span>${escapeHTML(value)}</span></span></div>`;
-}
-
-/* ---------------------------------------------------------------------
-   Uygulama galerisi (anasayfa, heronun hemen altı). Kartlar yan yana durur, kaydırma yok.
-   Fareyle bir kartın üzerine gelince videosu sessiz ve döngüde oynar, çıkınca durur. Dokunmatik
-   ekranda karta dokunmak, klavyede oynat düğmesi oynatır ve durdurur. Aynı anda tek video oynar;
-   bölüm ekrandan çıkınca ya da sekme gizlenince hepsi durur. Hareketi azalt ya da veri tasarrufu
-   açıksa üzerine gelmek oynatmaz (oynat düğmesi kalır). Ses ve tam ekran düğmeleri karttadır.
-   --------------------------------------------------------------------- */
-function initGallery() {
-    const grid = document.querySelector('[data-gal-grid]');
-    if (!grid || grid.dataset.ready) return;
-    grid.dataset.ready = '1';
-    const items = Array.from(grid.children);
-    const cards = items.map((li) => li.querySelector('.wx-gal__card'));
-    const videos = cards.map((card) => (card ? card.querySelector('video') : null));
-    if (!cards.length || cards.includes(null)) return;
-    // how many cards wide the row is (a wide card counts two): CSS sizes the cards from it
-    grid.style.setProperty('--gal-row', String(items.reduce((n, li) => n + (li.classList.contains('wx-gal__item--wide') ? 2 : 1), 0)));
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const saveData = !!(navigator.connection && navigator.connection.saveData);
-    const hoverPlay = () => !still.matches && !saveData;
-    const isFull = (v) => v === (document.fullscreenElement || document.webkitFullscreenElement) || !!v.webkitDisplayingFullscreen;
-    let soundOn = false;
-    let tickRaf = 0;
-    let hoverTimer = 0;
-
-    // video controls; the browser's own controls stay only without this script
-    cards.forEach((card, i) => {
-        const v = videos[i];
-        if (!v) return;
-        const title = ((card.querySelector('.wx-gal__title') || {}).textContent || '').trim();
-        v.removeAttribute('controls');
-        v.defaultMuted = true;
-        v.muted = true;
-        v.setAttribute('tabindex', '-1');
-        card.insertAdjacentHTML('beforeend',
-            '<span class="wx-gal__bar" aria-hidden="true"><i></i></span>'
-            + '<div class="wx-gal__tools">'
-            + `<button type="button" class="wx-gal__tool" data-gal-sound aria-pressed="false" aria-label="Sesi aç">${icon('volume-off')}</button>`
-            + `<button type="button" class="wx-gal__tool" data-gal-full aria-label="Tam ekran izle: ${escapeHTML(title)}">${icon('expand')}</button>`
-            + '</div>'
-            + `<button type="button" class="wx-gal__play" data-gal-play aria-label="Videoyu oynat: ${escapeHTML(title)}">${icon('play')}</button>`);
-        const playBtn = card.querySelector('[data-gal-play]');
-        const mark = () => {
-            const on = !v.paused;
-            playBtn.innerHTML = icon(on ? 'pause' : 'play');
-            playBtn.setAttribute('aria-label', `${on ? 'Videoyu durdur' : 'Videoyu oynat'}: ${title}`);
-        };
-        // starting or buffering: the plate stays and breathes; playing: it steps aside
-        v.addEventListener('play', () => { card.classList.add('is-loading'); mark(); });
-        v.addEventListener('waiting', () => { if (!v.paused) card.classList.replace('is-playing', 'is-loading'); });
-        v.addEventListener('playing', () => { card.classList.remove('is-loading'); card.classList.add('is-playing'); startTick(); });
-        v.addEventListener('pause', () => { card.classList.remove('is-loading', 'is-playing'); mark(); progress(i); });
-        // the native controls of the full-screen player can change the sound: follow them
-        v.addEventListener('volumechange', () => { if (v.muted === soundOn) syncSound(!v.muted); });
-
-        // hover: plays once the pointer rests on the card for a moment, stops when it leaves
-        const rest = () => {
-            clearTimeout(hoverTimer);
-            hoverTimer = setTimeout(() => {
-                hoverTimer = 0;
-                if (v.paused && !v.dataset.state && !document.hidden && card.matches(':hover')) play(i, 'hover');
-            }, 120);
-        };
-        card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && hoverPlay()) rest(); });
-        // still on the card after the tab, the section or the full screen player paused it
-        card.addEventListener('pointermove', (e) => {
-            if (e.pointerType === 'mouse' && hoverPlay() && !hoverTimer && v.paused && !v.dataset.state) rest();
-        }, { passive: true });
-        card.addEventListener('pointerleave', (e) => {
-            if (e.pointerType !== 'mouse') return;
-            clearTimeout(hoverTimer);
-            hoverTimer = 0;
-            if (!hoverPlay() || isFull(v)) return;
-            v.dataset.state = '';
-            if (!v.paused) v.pause();
-        });
-    });
-
-    // state: '' follows the pointer, 'play' was started by hand, 'hold' was paused by hand
-    function play(i, by) {
-        const v = videos[i];
-        if (!v) return;
-        videos.forEach((o) => { if (o && o !== v && !o.paused) { o.dataset.state = ''; o.pause(); } });
-        v.dataset.state = by === 'hand' ? 'play' : '';
-        v.muted = !soundOn;
-        const run = v.play();
-        if (run && run.catch) {
-            run.catch((err) => {
-                // sound refused before any gesture: retry silently; refused again (power saving): the play plate stays
-                if (err && err.name === 'NotAllowedError' && !v.muted) { syncSound(false); v.play().catch(() => {}); }
-            });
-        }
-    }
-
-    function stopAll() {
-        clearTimeout(hoverTimer);
-        hoverTimer = 0;
-        videos.forEach((v) => { if (v && !isFull(v)) { v.dataset.state = ''; if (!v.paused) v.pause(); } });
-    }
-
-    function syncSound(on) {
-        soundOn = on;
-        videos.forEach((v) => { if (v) v.muted = !on; });
-        grid.querySelectorAll('[data-gal-sound]').forEach((btn) => {
-            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            btn.setAttribute('aria-label', on ? 'Sesi kapat' : 'Sesi aç');
-            btn.innerHTML = icon(on ? 'volume' : 'volume-off');
-        });
-    }
-
-    function toggleSound(i) {
-        syncSound(!soundOn);
-        if (soundOn && videos[i].paused) play(i, 'hand');
-    }
-
-    function fullScreen(i) {
-        const v = videos[i];
-        // watching full screen is a choice to listen too
-        syncSound(true);
-        play(i, 'hand');
-        if (v.requestFullscreen) {
-            v.requestFullscreen().catch(() => {});
-        } else if (v.webkitRequestFullscreen) {
-            v.webkitRequestFullscreen();
-        } else if (v.webkitEnterFullscreen) {
-            try { v.webkitEnterFullscreen(); } catch (err) { /* not ready yet: it keeps playing in the card */ }
-        }
-    }
-    const onFullScreen = () => {
-        const el = document.fullscreenElement || document.webkitFullscreenElement;
-        videos.forEach((v) => { if (v) v.controls = v === el; });
-    };
-    document.addEventListener('fullscreenchange', onFullScreen);
-    document.addEventListener('webkitfullscreenchange', onFullScreen);
-    videos.forEach((v) => {
-        if (!v) return;
-        v.addEventListener('webkitbeginfullscreen', () => { v.controls = true; });
-        v.addEventListener('webkitendfullscreen', () => { v.controls = false; });
-    });
-
-    // progress bars of the playing video
-    function progress(i) {
-        const v = videos[i];
-        if (v && v.duration) cards[i].style.setProperty('--p', (v.currentTime / v.duration).toFixed(4));
-    }
-    function tick() {
-        tickRaf = 0;
-        let running = false;
-        videos.forEach((v, i) => { if (v && !v.paused) { running = true; progress(i); } });
-        if (running) tickRaf = requestAnimationFrame(tick);
-    }
-    function startTick() { if (!tickRaf) tickRaf = requestAnimationFrame(tick); }
-
-    // a click or a tap on the card (not on its links) plays and pauses; the tools do their own job
-    grid.addEventListener('click', (e) => {
-        const card = e.target.closest('.wx-gal__card');
-        if (!card || e.target.closest('a')) return;
-        const i = cards.indexOf(card);
-        const v = videos[i];
-        if (!v) return;
-        if (e.target.closest('[data-gal-sound]')) { toggleSound(i); return; }
-        if (e.target.closest('[data-gal-full]')) { fullScreen(i); return; }
-        if (v.paused) play(i, 'hand');
-        else { v.dataset.state = 'hold'; v.pause(); }
-    });
-
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
-    if ('IntersectionObserver' in window) {
-        let warmed = false;
-        new IntersectionObserver((entries) => {
-            const shown = entries[entries.length - 1].isIntersecting;
-            if (!shown) { stopAll(); return; }
-            // with a mouse the first frames are a hover away: read the videos' headers (a few kB) in advance
-            if (!warmed && !saveData && window.matchMedia('(any-hover: hover)').matches) {
-                warmed = true;
-                videos.forEach((v) => { if (v && v.preload === 'none') v.preload = 'metadata'; });
-            }
-        }).observe(grid);
-    }
-}
-
-// Bayilik bandı: üç avantaj ve çelik şerit üzerinde duran ürünler
-const CTA_DEFAULT_IDS = [2, 17, 14];
-const CTA_PERKS = [
-    ['Toptan sipariş', '23 L konsantrelerden 150 ml klima bombalarına'],
-    ['Bayilik avantajları', 'Servis, yıkama merkezi ve satış noktaları için'],
-    ['Fason aerosol dolum', 'Markanıza özel aerosol üretim çözümleri']
-];
-
-function perksHTML() {
-    return `<ul class="wx-perks">${CTA_PERKS.map((p) => `<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join('')}</ul>`;
-}
-
-function ctaStageHTML(ids) {
-    const items = ids.map(getProduct).filter((p) => p && productSlug(p));
-    return `<div class="wx-cta__stage${items.length === 1 ? ' wx-cta__stage--solo' : ''}" aria-hidden="true"><span class="wx-cta__floor"></span>`
-        + items.map((p, i) => `<div class="wx-cta__prod wx-cta__prod--${i + 1}"><div class="wx-cutbox" style="--ar:${cutRatio(p).toFixed(4)}">${cutSVG(p, { decorative: true })}</div></div>`).join('')
-        + '</div>';
-}
-
-function relatedProducts(item) {
-    const same = catalogProducts.filter((p) => p.id !== item.id && p.category === item.category);
-    const more = catalogProducts.filter((p) => p.id !== item.id && p.category !== item.category && p.group === item.group);
-    const withImageFirst = (list) => list.filter((p) => productSlug(p)).concat(list.filter((p) => !productSlug(p)));
-    // four: two full rows of two on phones and tablets; the three-column grid shows the first three
-    return withImageFirst(same).concat(withImageFirst(more)).slice(0, 4);
-}
-
-function productPageHTML(item) {
-    const n = catalogProducts.length;
-    const idx = catalogProducts.indexOf(item);
-    const prev = catalogProducts[(idx - 1 + n) % n];
-    const next = catalogProducts[(idx + 1) % n];
-    const catLabel = CATALOG_FILTERS[item.category].label;
-    const lines = splitPosterWord(posterCase(item.short || item.name));
-    const hasImage = !!productSlug(item);
-    const specs = item.specs || [];
-    const callouts = hasImage ? [
-        specs[0] ? calloutHTML('l', 30, specs[0][0], specs[0][1]) : '',
-        specs[1] ? calloutHTML('l', 64, specs[1][0], specs[1][1]) : '',
-        calloutHTML('r', 42, 'Ürün tipi', item.type),
-        calloutHTML('r', 78, 'Üretim', '%100 yerli')
-    ].join('') : '';
-    const thumbs = (item.images || []).length > 1
-        ? `<div class="wx-poster__thumbs" role="group" aria-label="Ürün görselleri">${item.images.map((f, i) => `<button type="button" class="wx-thumb" data-index="${i}" aria-pressed="${i === 0}" aria-label="${i + 1}. görsel"><span class="wx-cutbox">${cutSVG(item, { index: i, decorative: true })}</span></button>`).join('')}</div>`
-        : '';
-    const chips = [item.volume ? chipHTML(item.volume, 'ink') : '', item.dilution ? chipHTML(`Seyreltme ${item.dilution}`) : '', badgesHTML(item)].join('');
-    const rows = [['Ürün tipi', item.type], ['Kategori', catLabel], ['Ambalaj', GROUP_LABELS[item.group]]];
-    if (item.volume) rows.push(['Hacim', item.volume]);
-    if (item.dilution) rows.push(['Seyreltme', item.dilution]);
-    specs.forEach((s) => { if (!['Hacim', 'Seyreltme'].includes(s[0])) rows.push(s); });
-    rows.push(['Etiket adı', item.packName]);
-    const related = relatedProducts(item);
-    const contactTitle = `${item.name} için teklif talebi`;
-    const contactMsg = `Merhaba, ${item.name}${item.volume ? ` (${item.volume})` : ''} ürünü için teklif almak istiyorum.`;
-
-    return `
-<section class="wx-poster" aria-labelledby="product-title">
-    <div class="wrap wx-poster__top">
-        <ol class="wx-crumbs" aria-label="Sayfa yolu">
-            <li><a href="index.html">Anasayfa</a></li>
-            <li><a href="urunler.html">Ürünlerimiz</a></li>
-            <li><a href="urunler.html?cat=${item.category}">${catLabel}</a></li>
-        </ol>
-        <p class="wx-poster__no">Ürün <em>${String(item.id).padStart(4, '0')}</em></p>
-    </div>
-    <div class="wx-poster__stage">
-        <p class="wx-poster__word t-poster" id="poster-word" aria-hidden="true">${lines.map((l) => `<span>${escapeHTML(l)}</span>`).join('')}</p>
-        <div class="wx-poster__product" style="--ar:${cutRatio(item).toFixed(4)}">
-            <div class="wx-cutbox">${cutSVG(item, { size: 'lg', shine: true })}</div>
-            ${callouts}
-        </div>
-    </div>
-    <div class="wrap wx-poster__bottom">
-        <div>
-            <p class="wx-card__type">${escapeHTML(item.type)}</p>
-            <h1 class="wx-poster__title" id="product-title">${escapeHTML(item.name)}</h1>
-            <div class="wx-poster__type">${chips}</div>
-            ${thumbs}
-        </div>
-        <div class="wx-poster__actions">
-            <button type="button" class="wx-btn wx-btn--red wx-btn--lg" data-contact="${escapeHTML(contactTitle)}" data-contact-message="${escapeHTML(contactMsg)}">Teklif al</button>
-            <a class="wx-btn wx-btn--ghost wx-btn--lg" href="urunler.html?cat=${item.category}">Benzer ürünler</a>
-        </div>
-    </div>
-</section>
-
-<section class="sec sec--tight" aria-label="Ürün bilgileri">
-    <div class="wrap wx-specs">
-        <div class="wx-specs__col">
-            <h2 class="t-label">Ürün hakkında:</h2>
-            <p class="t-lead">${escapeHTML(item.summary)}</p>
-        </div>
-        <div class="wx-specs__col">
-            <h2 class="t-label">Özellikler:</h2>
-            <ul class="wx-specs__list">${(item.features || []).map((f) => `<li>${icon('check')}<span>${escapeHTML(f)}</span></li>`).join('')}</ul>
-        </div>
-        <div class="wx-specs__col">
-            <h2 class="t-label">Teknik bilgi:</h2>
-            <dl class="wx-specs__table">${rows.map((r) => `<div><dt>${escapeHTML(r[0])}</dt><dd>${escapeHTML(r[1])}</dd></div>`).join('')}</dl>
-        </div>
-    </div>
-</section>
-
-<section class="wx-cta sec on-ink" aria-labelledby="cta-title">
-    <div class="wx-cta__bg" aria-hidden="true">
-        <span class="wx-cta__word t-poster">Toptan</span>
-        <span class="wx-cta__stripe"></span>
-        <span class="wx-cta__stripe wx-cta__stripe--thin"></span>
-    </div>
-    <div class="wrap wx-cta__inner">
-        <div class="wx-cta__text">
-            <h2 class="wx-cta__title t-poster" id="cta-title" style="--fit:10.2">Toplu sipariş ve bayilik</h2>
-            <p class="t-lead">${escapeHTML(item.short)} ve tüm Wellax ürünleri için toplu sipariş, bayilik ve fason üretim taleplerinizi ekibimize iletin.</p>
-            ${perksHTML()}
-            <div class="wx-cta__actions">
-                <button type="button" class="wx-btn wx-btn--white wx-btn--lg" data-contact="${escapeHTML(contactTitle)}" data-contact-message="${escapeHTML(contactMsg)}">Teklif al</button>
-                <a class="wx-btn wx-btn--ghost-w" href="${PHONE_HREF}">${icon('phone')} ${PHONE_LABEL}</a>
-            </div>
-        </div>
-        ${ctaStageHTML(hasImage ? [item.id] : CTA_DEFAULT_IDS)}
-    </div>
-</section>
-
-<section class="sec" aria-labelledby="related-title">
-    <div class="wrap">
-        <div class="head">
-            <div class="head__text"><h2 class="t-h2" id="related-title">Aynı gruptaki diğer ürünler</h2></div>
-            <a class="wx-arrowlink" href="urunler.html?cat=${item.category}">${catLabel} (${countProducts(item.category)}) <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
-        </div>
-        <div class="wx-grid wx-grid--related">${related.map((p) => productCardHTML(p)).join('')}</div>
-        <nav class="wx-pager" aria-label="Ürünler arasında gezin" style="margin-top:clamp(64px,7vw,104px)">
-            <a href="${productHref(prev)}"><small>${icon('arrow-left')} Önceki ürün</small><strong>${escapeHTML(posterCase(prev.short))}</strong></a>
-            <a href="${productHref(next)}"><small>Sonraki ürün ${icon('arrow-right')}</small><strong>${escapeHTML(posterCase(next.short))}</strong></a>
-        </nav>
-    </div>
-</section>`;
-}
-
-function productMissingHTML() {
-    return `
-<section class="wx-missing">
-    <h1 class="t-h2">Ürün bulunamadı</h1>
-    <p class="t-lead">Bağlantı eksik ya da bu ürün artık katalogda değil. Aradığınız ürünü tüm ürünler sayfasında bulabilirsiniz.</p>
-    <a class="wx-btn wx-btn--red wx-btn--lg" href="urunler.html">Tüm ürünleri gör</a>
-</section>`;
-}
-
-function initProductPage() {
-    const root = document.getElementById('product-root');
-    if (!root) return;
-    const item = getProduct(Number(new URLSearchParams(location.search).get('id')));
-    if (!item) {
-        root.innerHTML = productMissingHTML();
-        document.title = 'Ürün bulunamadı | Wellax';
-        return;
-    }
-    document.title = `${item.name} | Wellax`;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', `${item.name}: ${item.summary}`);
-    root.innerHTML = productPageHTML(item);
-    // the shell decorated the sections that existed before this render; add the CTA's light here
-    initAurora();
-
-    const word = document.getElementById('poster-word');
-    const fit = () => fitPosterWord(word);
-    fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    let raf = 0;
-    window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
-
-    root.querySelectorAll('.wx-thumb').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const i = Number(btn.getAttribute('data-index'));
-            const holder = root.querySelector('.wx-poster__product');
-            holder.style.setProperty('--ar', cutRatio(item, i).toFixed(4));
-            holder.querySelector('.wx-cutbox').innerHTML = cutSVG(item, { size: 'lg', index: i, shine: true });
-            root.querySelectorAll('.wx-thumb').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-            document.dispatchEvent(new CustomEvent('wx:poster', { detail: { holder } }));
-        });
-    });
 }

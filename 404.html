@@ -18,9 +18,8 @@
     <!-- SEO:END -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/wellax.css?v=12">
+    <link rel="stylesheet" href="assets/site.css?v=1">
     <style>
         .wx-404 { min-height: min(100svh, 1000px); display: flex; flex-direction: column; justify-content: flex-end; }
         .wx-404__code {
@@ -43,47 +42,49 @@
         .wx-404__cats a.wx-chip:hover { color: var(--ink); }
         .wx-404__cats a.wx-chip:hover::before { background: #fff; }
     </style>
-    <script>(function(h){h.classList.add('js');try{var t=+sessionStorage.getItem('wx-shift');sessionStorage.removeItem('wx-shift');if(t&&Date.now()-t<6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('wx-shifting');}catch(e){}})(document.documentElement);</script>
+    <script>(function(h){h.classList.add('js');setTimeout(function(){if(!h.classList.contains('wl-ready'))h.classList.add('wl-noreveal')},3500)})(document.documentElement);</script>
 </head>
 <body data-nav="overlay">
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <div id="wx-nav-mount"></div>
 
 <main id="main">
-    <section class="wx-phead wx-404 on-ink" aria-labelledby="nf-title">
-        <div class="wrap">
-            <ol class="wx-crumbs" aria-label="Sayfa yolu" data-intro>
+
+    <header class="wl-phead wl-phead--tall wl-dark wl-404" aria-labelledby="page-title">
+        <div class="wl-phead__media" aria-hidden="true"><img src="assets/media/fabrika/depo.webp" srcset="assets/media/fabrika/depo-800.webp 800w, assets/media/fabrika/depo.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" decoding="async"></div>
+        <span class="wl-bgword" aria-hidden="true">404</span>
+        <div class="wl-wrap wl-phead__inner">
+            <ol class="wx-crumbs wl-crumbs" aria-label="Sayfa yolu">
                 <li><a href="index.html">Anasayfa</a></li>
                 <li aria-current="page">Sayfa bulunamadı</li>
             </ol>
-            <p class="wx-404__code t-poster" aria-hidden="true" data-fit="off" data-intro>4<b>0</b>4</p>
-            <h1 class="wx-phead__title t-poster" id="nf-title" data-intro>Sayfa bulunamadı</h1>
-            <p class="wx-phead__lead" data-intro>Aradığınız sayfa taşınmış, adı değişmiş ya da hiç var olmamış olabilir. Aşağıdaki bağlantılarla devam edebilir ya da bize doğrudan ulaşabilirsiniz.</p>
-            <div class="wx-404__actions" data-intro>
-                <a class="wx-btn wx-btn--red wx-btn--lg" href="index.html">Anasayfaya dön</a>
-                <a class="wx-btn wx-btn--ghost-w wx-btn--lg" href="urunler.html">Tüm ürünler</a>
-                <a class="wx-btn wx-btn--ghost-w wx-btn--lg" href="iletisim.html">İletişim</a>
+            <p class="wl-eyebrow" data-rise>Hata 404</p>
+            <h1 class="wl-display" id="page-title"><span class="wl-split-line"><span>Sayfa</span></span><span class="wl-split-line"><span class="wl-outline" style="--d:.1s">bulunamadı</span></span></h1>
+            <p class="wl-lead" data-rise style="--d:.2s">Aradığınız sayfa taşınmış, adı değişmiş ya da hiç var olmamış olabilir. Aşağıdaki bağlantılarla devam edebilir ya da bize doğrudan ulaşabilirsiniz.</p>
+            <div class="wl-phead__btns" data-rise style="--d:.26s">
+                <a class="wl-btn wl-btn--light" href="index.html">Anasayfaya dön</a>
+                <a class="wl-btn wl-btn--ghost" href="urunler.html">Tüm ürünler</a>
+                <a class="wl-btn wl-btn--ghost" href="iletisim.html">İletişim</a>
             </div>
-            <nav class="wx-404__cats" aria-label="Ürün grupları" data-intro>
-                <span class="t-label">Ürün grupları</span>
-                <a class="wx-chip" href="urunler.html?cat=sivi">Sıvı grubu</a>
-                <a class="wx-chip" href="urunler.html?cat=sprey">Bakım spreyleri</a>
-                <a class="wx-chip" href="urunler.html?cat=klima">Klima bombaları</a>
-                <a class="wx-chip" href="urunler.html?cat=koku">Ortam kokuları</a>
-                <a class="wx-chip" href="destek.html">Destek ve teknik bilgi</a>
-                <a class="wx-chip" href="markani-olustur.html">Kendi markanı oluştur</a>
+            <nav class="wl-404__groups" aria-label="Ürün grupları ve fason üretim" data-rise style="--d:.32s">
+                <a href="urunler.html?cat=aerosol"><b>A</b>Aerosol ürünler</a>
+                <a href="urunler.html?cat=sivi"><b>B</b>Sıvı ürünler</a>
+                <a href="aerosol-fason-uretim.html"><b>C</b>Aerosol fason üretim</a>
+                <a href="sivi-fason-uretim.html"><b>D</b>Sıvı fason üretim</a>
             </nav>
         </div>
-    </section>
+    </header>
+
 </main>
 
 <div id="wx-footer-mount"></div>
+
 <script>
-    // <base href="/"> yüzünden "#main" anasayfaya gitmesin: atlama bağlantısı bu adreste kalsın
-    document.querySelector('.skip-link').setAttribute('href', location.pathname + location.search + '#main');
+// <base href="/"> yüzünden "#main" anasayfaya gitmesin: atlama bağlantısı bu adreste kalsın
+document.querySelector('.skip-link').setAttribute('href', location.pathname + location.search + '#main');
 </script>
-<script src="assets/wellax.js?v=12"></script>
-<script src="assets/wellax-motion.js?v=12"></script>
-<script>initWellaxShell(''); loadWellaxMotion();</script>
+<script src="assets/wellax.js?v=13"></script>
+<script src="assets/site.js?v=1"></script>
+<script>initWellaxShell(''); initPage();</script>
 </body>
 </html>

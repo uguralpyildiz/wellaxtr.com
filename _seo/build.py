@@ -89,17 +89,34 @@ PAGE_TYPES = {
     'iletisim.html': 'ContactPage',
     'destek.html': 'WebPage',
     'markani-olustur.html': 'WebPage',
+    'aerosol-fason-uretim.html': 'WebPage',
+    'sivi-fason-uretim.html': 'WebPage',
 }
 # Kanonik adresini ürüne göre assets/wellax-seo.js kuran sayfa
 DYNAMIC = {'urun.html'}
 # Dizine girmemesi gereken sayfalar
 NOINDEX = {'404.html'}
 # Sitemap sırası (geri kalanlar alfabetik)
-ORDER = ['index.html', 'urunler.html', 'markani-olustur.html', 'hakkimizda.html', 'destek.html', 'iletisim.html']
+ORDER = ['index.html', 'urunler.html', 'aerosol-fason-uretim.html', 'sivi-fason-uretim.html', 'markani-olustur.html',
+         'hakkimizda.html', 'destek.html', 'iletisim.html']
 # Doğrulama dosyaları gibi dokunulmayacak sayfalar
 SKIP = re.compile(r'^(google[0-9a-f]+|yandex_[0-9a-f]+)\.html$', re.I)
 
 SERVICES = {
+    'aerosol-fason-uretim.html': {
+        '@type': 'Service',
+        'name': 'Aerosol fason üretim',
+        'serviceType': 'Fason (private label) aerosol üretim ve dolum',
+        'provider': {'@id': ORG_ID},
+        'areaServed': {'@type': 'Country', 'name': 'Türkiye'},
+    },
+    'sivi-fason-uretim.html': {
+        '@type': 'Service',
+        'name': 'Sıvı fason üretim',
+        'serviceType': 'Fason (private label) sıvı araç bakım ve temizlik ürünü üretimi',
+        'provider': {'@id': ORG_ID},
+        'areaServed': {'@type': 'Country', 'name': 'Türkiye'},
+    },
     'markani-olustur.html': {
         '@type': 'Service',
         'name': 'Kendi markanızla fason üretim ve aerosol dolum',
@@ -443,7 +460,7 @@ def build_block(page, doc, products, faq_seen):
                      + jsonld({'@context': 'https://schema.org', '@graph': graph}) + '</script>')
 
     if page in DYNAMIC:
-        lines.append('<script src="assets/wellax-seo.js?v=1" defer></script>')
+        lines.append('<script src="assets/wellax-seo.js?v=2" defer></script>')
     return lines
 
 

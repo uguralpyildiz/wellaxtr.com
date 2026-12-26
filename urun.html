@@ -23,14 +23,13 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wellaxtr.com/#organization","name":"Wellax","url":"https://wellaxtr.com/","logo":{"@type":"ImageObject","url":"https://wellaxtr.com/assets/brand/wellax-shield.png","width":439,"height":504},"image":"https://wellaxtr.com/assets/og/wellax-og.jpg","description":"%100 yerli üretim profesyonel araç yıkama, detay bakım ve aerosol çözümleri.","telephone":"+90 532 453 60 23","address":{"@type":"PostalAddress","streetAddress":"İnönü, Büyük Atatürk Cd. 17/A","addressLocality":"Ataşehir","addressRegion":"İstanbul","postalCode":"34750","addressCountry":"TR"},"contactPoint":[{"@type":"ContactPoint","telephone":"+90 532 453 60 23","contactType":"customer service","areaServed":"TR","availableLanguage":["Turkish"],"hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}}],"areaServed":{"@type":"Country","name":"Türkiye"}},{"@type":"WebSite","@id":"https://wellaxtr.com/#website","url":"https://wellaxtr.com/","name":"Wellax","inLanguage":"tr-TR","publisher":{"@id":"https://wellaxtr.com/#organization"}}]}</script>
-    <script src="assets/wellax-seo.js?v=1" defer></script>
+    <script src="assets/wellax-seo.js?v=2" defer></script>
     <!-- SEO:END -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/wellax.css?v=12">
-    <script>(function(h){h.classList.add('js');try{var t=+sessionStorage.getItem('wx-shift');sessionStorage.removeItem('wx-shift');if(t&&Date.now()-t<6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('wx-shifting');}catch(e){}})(document.documentElement);</script>
+    <link rel="stylesheet" href="assets/site.css?v=1">
+    <script>(function(h){h.classList.add('js');setTimeout(function(){if(!h.classList.contains('wl-ready'))h.classList.add('wl-noreveal')},3500)})(document.documentElement);</script>
 </head>
 <body>
 <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -39,18 +38,21 @@
 <main id="main">
     <div id="product-root">
         <noscript>
-            <section class="wx-missing">
-                <h1 class="t-h2">Ürün detayı</h1>
-                <p class="t-lead">Ürün bilgilerini görmek için tarayıcınızda JavaScript açık olmalı.</p>
-                <a class="wx-btn wx-btn--red" href="urunler.html">Tüm ürünler</a>
+            <section class="wl-prod">
+                <div class="wl-wrap">
+                    <h1 class="wl-h1">Ürün detayı</h1>
+                    <p class="wl-lead">Ürün bilgilerini görmek için tarayıcınızda JavaScript açık olmalı.</p>
+                    <p><a class="wl-btn" href="urunler.html">Tüm ürünler</a></p>
+                </div>
             </section>
         </noscript>
     </div>
 </main>
 
 <div id="wx-footer-mount"></div>
-<script src="assets/wellax.js?v=12"></script>
-<script src="assets/wellax-motion.js?v=12"></script>
-<script>initWellaxShell('urunler'); initProductPage(); loadWellaxMotion();</script>
+
+<script src="assets/wellax.js?v=13"></script>
+<script src="assets/site.js?v=1"></script>
+<script>initWellaxShell('urunler'); initProductPage();</script>
 </body>
 </html>

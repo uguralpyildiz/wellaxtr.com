@@ -28,227 +28,212 @@
     <!-- SEO:END -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/wellax.css?v=12">
-    <link rel="stylesheet" href="assets/wellax-pages.css?v=11">
-    <script>(function(h){h.classList.add('js');try{var t=+sessionStorage.getItem('wx-shift');sessionStorage.removeItem('wx-shift');if(t&&Date.now()-t<6000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('wx-shifting');}catch(e){}})(document.documentElement);</script>
+    <link rel="stylesheet" href="assets/site.css?v=1">
+    <script>(function(h){h.classList.add('js');setTimeout(function(){if(!h.classList.contains('wl-ready'))h.classList.add('wl-noreveal')},3500)})(document.documentElement);</script>
 </head>
 <body data-nav="overlay">
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <div id="wx-nav-mount"></div>
 
 <main id="main">
-    <section class="wx-phead wx-pg-ahead">
-        <div class="wrap">
-            <ol class="wx-crumbs" aria-label="Sayfa yolu" data-intro>
+
+    <header class="wl-phead wl-phead--tall wl-dark" aria-labelledby="page-title">
+        <div class="wl-phead__media" aria-hidden="true"><img src="assets/media/fabrika/hat-uzun.webp" srcset="assets/media/fabrika/hat-uzun-800.webp 800w, assets/media/fabrika/hat-uzun.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high" decoding="async"></div>
+        <span class="wl-bgword" aria-hidden="true" data-drift>Wellax</span>
+        <div class="wl-wrap wl-phead__inner">
+            <ol class="wx-crumbs wl-crumbs" aria-label="Sayfa yolu">
                 <li><a href="index.html">Anasayfa</a></li>
                 <li aria-current="page">Hakkımızda</li>
             </ol>
-            <h1 class="wx-phead__title t-poster" data-intro style="--fit:8.9">Hakkımızda</h1>
-            <p class="wx-phead__lead" data-intro>20 yıllık sektör tecrübemiz ve %100 yerli üretim gücümüzle araç bakımında güvenilir ortağınız.</p>
+            <p class="wl-eyebrow" data-rise>Wellax hakkında</p>
+            <h1 class="wl-display" id="page-title"><span class="wl-split-line"><span>20 yıllık</span></span><span class="wl-split-line"><span class="wl-outline" style="--d:.1s">yerli üretim</span></span></h1>
+            <p class="wl-lead" data-rise style="--d:.2s">20 yıllık sektör tecrübemiz ve %100 yerli üretim gücümüzle araç bakımında güvenilir ortağınız.</p>
+            <div class="wl-phead__btns" data-rise style="--d:.26s">
+                <a class="wl-btn wl-btn--light" href="urunler.html">Ürün kataloğu <span data-icon="arrow-right"></span></a>
+                <a class="wl-btn wl-btn--ghost" href="index.html#tesis">Tesisimizi izleyin</a>
+            </div>
         </div>
-    </section>
+    </header>
 
-    <!-- Üretim fotoğrafı, kısa bilgiler ve tanıtım -->
-    <section class="wx-pg-showcase" aria-labelledby="about-title">
-        <div class="wrap">
-            <figure class="wx-pg-shot reveal">
-                <div class="wx-pg-shot__frame">
-                    <img src="assets/about-production.jpg" alt="Wellax aerosol üretim ve dolum hattı" width="1264" height="848" decoding="async">
+    <!-- Giriş ve kısa bilgiler -->
+    <section class="wl-sec" aria-labelledby="about-title">
+        <div class="wl-wrap">
+            <div class="wl-facility__head">
+                <div>
+                    <p class="wl-eyebrow" data-rise>Biz kimiz?</p>
+                    <h2 class="wl-h2" id="about-title" data-rise style="--d:.06s">Araç bakımında <span class="wl-outline">güvenilir ortağınız</span></h2>
                 </div>
-                <span class="wx-pg-shot__hatch" aria-hidden="true"></span>
-                <span class="wx-pg-shot__bar" aria-hidden="true"></span>
-                <figcaption>Aerosol üretim ve fason dolum hattı <em>%100 yerli</em></figcaption>
-            </figure>
-            <ul class="wx-pg-facts reveal" aria-label="Kısaca Wellax">
-                <li><span class="wx-pg-fact__n t-poster" aria-hidden="true" style="--fit:2.9"><span>20<small>yıl</small></span></span><span class="wx-pg-fact__t"><span class="sr-only">20 yıllık </span>Sektör tecrübesi</span><span class="wx-pg-fact__s">Araç yıkama ve bakım ürünlerinde</span></li>
-                <li><span class="wx-pg-fact__n t-poster" aria-hidden="true" style="--fit:3.8"><span>%100</span></span><span class="wx-pg-fact__t"><span class="sr-only">%100 </span>Yerli üretim</span><span class="wx-pg-fact__s">Araç yıkama, detay bakım ve aerosol çözümlerinde</span></li>
-                <li><span class="wx-pg-fact__n t-poster" aria-hidden="true" style="--fit:1.8"><span data-wx-count="all">27</span></span><span class="wx-pg-fact__t"><span class="sr-only"><span data-wx-count="all">27</span> </span>Katalogdaki ürün</span><span class="wx-pg-fact__s"><span data-pg-families>4</span> ürün ailesinde</span></li>
-                <li><span class="wx-pg-fact__n t-poster" aria-hidden="true" style="--fit:4.9"><span>Fason</span></span><span class="wx-pg-fact__t">Aerosol üretim ve dolum hattı</span><span class="wx-pg-fact__s">Markanıza özel aerosol üretimi</span></li>
-            </ul>
-            <div class="wx-pg-intro">
-                <div class="wx-pg-intro__h reveal">
-                    <p class="wx-pg-kicker t-label">Wellax hakkında</p>
-                    <h2 class="t-h2" id="about-title">Araç bakımında güvenilir ortağınız</h2>
-                </div>
-                <div class="wx-pg-intro__text reveal">
-                    <p class="t-lead">Wellax, araç yıkama ve bakım ürünleri alanında liderdir. 20 yıllık sektör tecrübemizle oto bakım, endüstriyel temizlik, yat ve marin ile fason aerosol dolum çözümlerinde yüksek standartlar sunuyoruz.</p>
-                    <div class="wx-btns">
-                        <a class="wx-btn wx-btn--red" href="urunler.html">Ürün kataloğu</a>
-                        <a class="wx-btn wx-btn--brand" href="markani-olustur.html"><span class="wx-btn__beam" aria-hidden="true"></span><span>Kendi markanı oluştur</span></a>
-                    </div>
-                </div>
+                <p class="wl-lead" data-rise style="--d:.12s">Wellax, araç yıkama ve bakım ürünleri alanında liderdir. 20 yıllık sektör tecrübemizle oto bakım, endüstriyel temizlik, yat ve marin ile fason aerosol dolum çözümlerinde yüksek standartlar sunuyoruz.</p>
+            </div>
+            <div class="wl-stats">
+                <div class="wl-stat" data-rise><b data-count-up>20</b><span>yıllık sektör tecrübesi</span></div>
+                <div class="wl-stat" data-rise style="--d:.08s"><b>%100</b><span>yerli üretim</span></div>
+                <div class="wl-stat" data-rise style="--d:.16s"><b data-wx-count="all" data-count-up></b><span>katalogdaki ürün</span></div>
+                <div class="wl-stat" data-rise style="--d:.24s"><b>A–D</b><span>aerosol, sıvı ve fason üretim</span></div>
             </div>
         </div>
     </section>
 
-    <section class="sec sec--fog" aria-labelledby="lines-title">
-        <div class="wrap">
-            <div class="head reveal">
-                <div class="head__text">
-                    <h2 class="t-h2" id="lines-title">Faaliyet alanlarımız</h2>
+    <!-- Faaliyet alanları -->
+    <section class="wl-sec wl-sec--alt" aria-labelledby="lines-title">
+        <div class="wl-wrap">
+            <div class="wl-facility__head">
+                <div>
+                    <p class="wl-eyebrow" data-rise>Neler yapıyoruz?</p>
+                    <h2 class="wl-h2" id="lines-title" data-rise style="--d:.06s">Faaliyet <span class="wl-outline">alanlarımız</span></h2>
                 </div>
+                <p class="wl-lead" data-rise style="--d:.12s">Oto bakımdan marine, aerosol ve sıvı fason üretime kadar dört alanda üretim yapıyoruz.</p>
             </div>
-            <ul class="wx-pg-areas">
-                <li class="wx-pg-area reveal">
-                    <div class="wx-pg-area__stage" aria-hidden="true">
-                        <span class="wx-pg-area__no t-poster">01</span>
-                        <span class="wx-pg-area__frame"></span>
-                        <svg class="wx-pg-area__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 32H4.6A1.6 1.6 0 0 1 3 30.4v-4.3a2.2 2.2 0 0 1 1.8-2.2l8.6-1.8 5.9-6.8a3.4 3.4 0 0 1 2.6-1.2h10.4a3.4 3.4 0 0 1 2.6 1.2l5.6 6.8 3 .7A2.2 2.2 0 0 1 45.2 25v5.4a1.6 1.6 0 0 1-1.6 1.6h-2.8"/><path d="M32.8 32H15.2"/><circle cx="11.2" cy="32" r="4"/><circle cx="36.8" cy="32" r="4"/><path d="M13.6 22.1h26.6M27 15.4v6.7"/><path d="M3.5 37.5h41" opacity=".35"/></svg>
-                    </div>
-                    <div class="wx-pg-area__body">
-                        <h3><a class="wx-pg-area__link" href="urunler.html">Oto bakım ürünleri<span class="sr-only">: ürün kataloğu</span></a></h3>
-                        <p>Yıkama, koruma, iç mekan ve aerosol grubunda profesyonel otomotiv formülleri.</p>
-                        <span class="wx-arrowlink" aria-hidden="true"><span>Ürün kataloğu (<span data-wx-count="all">27</span>)</span> <span class="wx-arrowlink__line"></span></span>
-                    </div>
+            <ul class="wl-areas">
+                <li class="wl-area" data-rise>
+                    <span class="wl-area__no" aria-hidden="true">01</span>
+                    <svg class="wl-area__ico" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 32H4.6A1.6 1.6 0 0 1 3 30.4v-4.3a2.2 2.2 0 0 1 1.8-2.2l8.6-1.8 5.9-6.8a3.4 3.4 0 0 1 2.6-1.2h10.4a3.4 3.4 0 0 1 2.6 1.2l5.6 6.8 3 .7A2.2 2.2 0 0 1 45.2 25v5.4a1.6 1.6 0 0 1-1.6 1.6h-2.8"/><path d="M32.8 32H15.2"/><circle cx="11.2" cy="32" r="4"/><circle cx="36.8" cy="32" r="4"/><path d="M13.6 22.1h26.6M27 15.4v6.7"/><path d="M3.5 37.5h41" opacity=".35"/></svg>
+                    <h3><a href="urunler.html">Oto bakım ürünleri<span class="sr-only">: ürün kataloğu</span></a></h3>
+                    <p>Yıkama, koruma, iç mekan ve aerosol grubunda profesyonel otomotiv formülleri.</p>
+                    <span class="wl-link" aria-hidden="true">Ürün kataloğu (<span data-wx-count="all">29</span>) <span data-icon="arrow-right"></span></span>
                 </li>
-                <li class="wx-pg-area reveal">
-                    <div class="wx-pg-area__stage" aria-hidden="true">
-                        <span class="wx-pg-area__no t-poster">02</span>
-                        <span class="wx-pg-area__frame"></span>
-                        <svg class="wx-pg-area__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5A3.5 3.5 0 0 1 13.5 12h14.2l10.3 7.6v21A3.4 3.4 0 0 1 34.6 44H13.4A3.4 3.4 0 0 1 10 40.6Z"/><path d="M14.5 12V7.6A1.6 1.6 0 0 1 16.1 6h7.8a1.6 1.6 0 0 1 1.6 1.6V12"/><path d="M31.6 14.9l2.8-4.3 4.1 2.7-2.6 4"/><path d="M15 24.5h18v12.5H15Z"/><path d="M24 27.6c-1.6 2-2.4 3.3-2.4 4.3a2.4 2.4 0 0 0 4.8 0c0-1-.8-2.3-2.4-4.3Z"/></svg>
-                    </div>
-                    <div class="wx-pg-area__body">
-                        <h3><a class="wx-pg-area__link" href="iletisim.html?konu=siparis#iletisim-formu">Endüstriyel temizlik ürünleri<span class="sr-only">: teklif iste</span></a></h3>
-                        <p>Atölye, servis ve işletmeler için yüksek çözücülüğe sahip konsantre çözümler.</p>
-                        <span class="wx-arrowlink" aria-hidden="true">Teklif iste <span class="wx-arrowlink__line"></span></span>
-                    </div>
+                <li class="wl-area" data-rise style="--d:.06s">
+                    <span class="wl-area__no" aria-hidden="true">02</span>
+                    <svg class="wl-area__ico" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5A3.5 3.5 0 0 1 13.5 12h14.2l10.3 7.6v21A3.4 3.4 0 0 1 34.6 44H13.4A3.4 3.4 0 0 1 10 40.6Z"/><path d="M14.5 12V7.6A1.6 1.6 0 0 1 16.1 6h7.8a1.6 1.6 0 0 1 1.6 1.6V12"/><path d="M31.6 14.9l2.8-4.3 4.1 2.7-2.6 4"/><path d="M15 24.5h18v12.5H15Z"/><path d="M24 27.6c-1.6 2-2.4 3.3-2.4 4.3a2.4 2.4 0 0 0 4.8 0c0-1-.8-2.3-2.4-4.3Z"/></svg>
+                    <h3><button type="button" data-contact="Endüstriyel temizlik ürünleri" data-topic="diger">Endüstriyel temizlik ürünleri<span class="sr-only">: teklif iste</span></button></h3>
+                    <p>Atölye, servis ve işletmeler için yüksek çözücülüğe sahip konsantre çözümler.</p>
+                    <span class="wl-link" aria-hidden="true">Teklif iste <span data-icon="arrow-right"></span></span>
                 </li>
-                <li class="wx-pg-area reveal">
-                    <div class="wx-pg-area__stage" aria-hidden="true">
-                        <span class="wx-pg-area__no t-poster">03</span>
-                        <span class="wx-pg-area__frame"></span>
-                        <svg class="wx-pg-area__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 29.5h41l-4.6 7.3a3.2 3.2 0 0 1-2.7 1.5H10.6a3.2 3.2 0 0 1-2.7-1.5Z"/><path d="M11 29.5v-5.3a2.2 2.2 0 0 1 2.2-2.2h15.4l6.4 7.5"/><path d="M15.5 25.8h3.5M22.5 25.8h3.5"/><path d="M19.5 22v-11.5l8.5 7"/><path d="M3.5 43.2c2.4 0 2.4-1.5 4.8-1.5s2.4 1.5 4.8 1.5 2.4-1.5 4.8-1.5 2.4 1.5 4.8 1.5 2.4-1.5 4.8-1.5 2.4 1.5 4.8 1.5 2.4-1.5 4.8-1.5 2.4 1.5 4.8 1.5"/></svg>
-                    </div>
-                    <div class="wx-pg-area__body">
-                        <h3><a class="wx-pg-area__link" href="iletisim.html?konu=urun#iletisim-formu">Yat ve marin ürünleri<span class="sr-only">: bilgi al</span></a></h3>
-                        <p>Deniz koşullarına ve dış etkenlere dayanıklı özel yüzey temizlik ve bakım serisi.</p>
-                        <span class="wx-arrowlink" aria-hidden="true">Bilgi al <span class="wx-arrowlink__line"></span></span>
-                    </div>
+                <li class="wl-area" data-rise style="--d:.12s">
+                    <span class="wl-area__no" aria-hidden="true">03</span>
+                    <svg class="wl-area__ico" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 29.5h41l-4.6 7.3a3.2 3.2 0 0 1-2.7 1.5H10.6a3.2 3.2 0 0 1-2.7-1.5Z"/><path d="M11 29.5v-5.3a2.2 2.2 0 0 1 2.2-2.2h15.4l6.4 7.5"/><path d="M15.5 25.8h3.5M22.5 25.8h3.5"/><path d="M19.5 22v-11.5l8.5 7"/><path d="M3.5 43.2c2.4 0 2.4-1.5 4.8-1.5s2.4 1.5 4.8 1.5 2.4-1.5 4.8-1.5 2.4 1.5 4.8 1.5 2.4-1.5 4.8-1.5 2.4 1.5 4.8 1.5 2.4-1.5 4.8-1.5 2.4 1.5 4.8 1.5"/></svg>
+                    <h3><button type="button" data-contact="Yat ve marin ürünleri" data-topic="diger">Yat ve marin ürünleri<span class="sr-only">: bilgi al</span></button></h3>
+                    <p>Deniz koşullarına ve dış etkenlere dayanıklı özel yüzey temizlik ve bakım serisi.</p>
+                    <span class="wl-link" aria-hidden="true">Bilgi al <span data-icon="arrow-right"></span></span>
                 </li>
-                <li class="wx-pg-area wx-pg-area--red reveal">
-                    <div class="wx-pg-area__stage" aria-hidden="true">
-                        <span class="wx-pg-area__no t-poster">04</span>
-                        <span class="wx-pg-area__frame"></span>
-                        <svg class="wx-pg-area__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 19.5a3.5 3.5 0 0 1 3.5-3.5h12a3.5 3.5 0 0 1 3.5 3.5v21.1a3.4 3.4 0 0 1-3.4 3.4H17.9a3.4 3.4 0 0 1-3.4-3.4Z"/><path d="M18 16v-3.4a1.6 1.6 0 0 1 1.6-1.6h8.8a1.6 1.6 0 0 1 1.6 1.6V16"/><path d="M21.5 11V7.4h5V11M26.5 8.6h2.8"/><path d="M14.5 24h19M14.5 36h19"/><path d="M33.8 6.2h.01M37.4 4.4h.01M37.4 8.6h.01M41 6.5h.01" stroke-width="2.4"/></svg>
-                    </div>
-                    <div class="wx-pg-area__body">
-                        <h3><a class="wx-pg-area__link" href="markani-olustur.html">Aerosol üretim ve dolum<span class="sr-only">: kendi markanı oluştur</span></a></h3>
-                        <p>Markalara ve işletmelere özel yüksek standartlarda aerosol üretim ve fason dolum.</p>
-                        <span class="wx-arrowlink" aria-hidden="true">Kendi markanı oluştur <span class="wx-arrowlink__line"></span></span>
-                    </div>
+                <li class="wl-area wl-area--dark" data-rise style="--d:.18s">
+                    <span class="wl-area__no" aria-hidden="true">04</span>
+                    <svg class="wl-area__ico" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 19.5a3.5 3.5 0 0 1 3.5-3.5h12a3.5 3.5 0 0 1 3.5 3.5v21.1a3.4 3.4 0 0 1-3.4 3.4H17.9a3.4 3.4 0 0 1-3.4-3.4Z"/><path d="M18 16v-3.4a1.6 1.6 0 0 1 1.6-1.6h8.8a1.6 1.6 0 0 1 1.6 1.6V16"/><path d="M21.5 11V7.4h5V11M26.5 8.6h2.8"/><path d="M14.5 24h19M14.5 36h19"/><path d="M33.8 6.2h.01M37.4 4.4h.01M37.4 8.6h.01M41 6.5h.01" stroke-width="2.4"/></svg>
+                    <h3><a href="aerosol-fason-uretim.html">Aerosol ve sıvı fason üretim<span class="sr-only">: fason üretim sayfası</span></a></h3>
+                    <p>Markalara ve işletmelere özel, yüksek standartlarda aerosol üretim ve fason dolum; sıvı ürünlerde tanktan bidona üretim.</p>
+                    <span class="wl-link" aria-hidden="true">Fason üretim <span data-icon="arrow-right"></span></span>
                 </li>
             </ul>
         </div>
     </section>
 
-    <section class="sec" aria-labelledby="how-title">
-        <div class="wrap wx-pg-how">
-            <div class="wx-pg-how__head reveal">
-                <p class="wx-pg-kicker t-label">Çalışma biçimimiz</p>
-                <h2 class="t-h2" id="how-title">Nasıl çalışıyoruz?</h2>
-                <p class="t-lead">Üretimden teknik desteğe, dört başlıkta.</p>
+    <!-- Nasıl çalışıyoruz -->
+    <section class="wl-sec wl-dark" aria-labelledby="how-title">
+        <span class="wl-bgword wl-bgword--br" aria-hidden="true" data-drift>Kalite</span>
+        <div class="wl-wrap">
+            <div class="wl-facility__head">
+                <div>
+                    <p class="wl-eyebrow" data-rise>Çalışma biçimimiz</p>
+                    <h2 class="wl-h2" id="how-title" data-rise style="--d:.06s">Nasıl <span class="wl-outline">çalışıyoruz?</span></h2>
+                </div>
+                <p class="wl-lead" data-rise style="--d:.12s">Üretimden teknik desteğe, dört başlıkta.</p>
             </div>
-            <ol class="wx-pg-how__list">
-                <li class="reveal">
-                    <span class="wx-pg-how__no t-poster" aria-hidden="true">01</span>
+            <ol class="wl-how">
+                <li data-rise>
                     <h3>Yerli üretim</h3>
                     <p>Ürünlerimizi %100 yerli üretimle hazırlıyoruz. Aerosol üretim ve fason dolum hattımızda markalara ve işletmelere özel üretim de yapıyoruz.</p>
-                    <div class="wx-pg-tags"><span class="wx-chip">%100 yerli üretim</span><span class="wx-chip">Aerosol üretim ve dolum hattı</span></div>
+                    <div class="wl-how__tags"><span class="wl-chip">%100 yerli üretim</span><span class="wl-chip">Aerosol üretim ve dolum hattı</span></div>
                 </li>
-                <li class="reveal">
-                    <span class="wx-pg-how__no t-poster" aria-hidden="true">02</span>
+                <li data-rise style="--d:.06s">
                     <h3>Konsantre formül, açık oran</h3>
                     <p>Konsantre ürünlerimizin seyreltme oranını açıkça yazıyoruz; 1 ölçü ürüne kaç ölçü su ekleneceğini baştan bilirsiniz.</p>
-                    <div class="wx-pg-tags"><span class="wx-chip">1:60</span><span class="wx-chip">1:15</span><span class="wx-chip">1:3</span></div>
-                    <a class="wx-arrowlink" href="destek.html#seyreltme">Seyreltme tablosu <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                    <div class="wl-how__tags"><span class="wl-chip">1:60</span><span class="wl-chip">1:15</span><span class="wl-chip">1:3</span></div>
+                    <a class="wl-link" href="destek.html#seyreltme">Seyreltme tablosu <span data-icon="arrow-right"></span></a>
                 </li>
-                <li class="reveal">
-                    <span class="wx-pg-how__no t-poster" aria-hidden="true">03</span>
+                <li data-rise style="--d:.12s">
                     <h3>İhtiyaca göre ambalaj</h3>
                     <p>23 L konsantrelerden 150 ml klima bombalarına kadar farklı hacimlerde ürün sunuyoruz.</p>
-                    <div class="wx-pg-tags"><span class="wx-chip">23 L</span><span class="wx-chip">5 L</span><span class="wx-chip">1 L</span><span class="wx-chip">600 ml</span><span class="wx-chip">500 ml</span><span class="wx-chip">150 ml</span></div>
+                    <div class="wl-how__tags"><span class="wl-chip">23 L</span><span class="wl-chip">5 L</span><span class="wl-chip">1 L</span><span class="wl-chip">600 ml</span><span class="wl-chip">500 ml</span><span class="wl-chip">150 ml</span></div>
                 </li>
-                <li class="reveal">
-                    <span class="wx-pg-how__no t-poster" aria-hidden="true">04</span>
+                <li data-rise style="--d:.18s">
                     <h3>Doğrudan teknik destek</h3>
                     <p>Ürün seçimi, seyreltme ve kullanım sorularınızı telefonda ya da WhatsApp’ta doğrudan ekibimize sorabilirsiniz.</p>
-                    <a class="wx-arrowlink" href="destek.html">Destek kanalları <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                    <a class="wl-link" href="destek.html">Destek kanalları <span data-icon="arrow-right"></span></a>
                 </li>
             </ol>
         </div>
     </section>
 
-    <section class="sec sec--line" id="ozel-seriler" aria-labelledby="series-title">
-        <div class="wrap wx-pg-wall">
-            <div class="wx-pg-wall__head reveal">
-                <h2 class="t-h2" id="series-title">Özel seriler ve arşiv</h2>
-                <p class="t-lead">Katalogdaki ürünlerin yanında özel seri ürünlerimiz ve bilgi alınabilen önceki dönem serilerimiz.</p>
+    <!-- Tesis fotoğrafları -->
+    <section class="wl-sec wl-sec--white" aria-labelledby="plant-title">
+        <div class="wl-wrap">
+            <div class="wl-facility__head">
+                <div>
+                    <p class="wl-eyebrow" data-rise>Tesisimiz</p>
+                    <h2 class="wl-h2" id="plant-title" data-rise style="--d:.06s">Laboratuvardan <span class="wl-outline">depoya</span></h2>
+                </div>
+                <p class="wl-lead" data-rise style="--d:.12s">Formül çalışmaları, aerosol ve sıvı üretimi, depolama ve sevkiyat aynı çatı altında.</p>
             </div>
-            <div class="wx-pg-wall__groups">
-                <div class="wx-pg-wall__group reveal">
+            <div class="wl-photos">
+                <figure data-rise><img src="assets/media/fabrika/lab-800.webp" alt="Formül çalışmalarının yapıldığı laboratuvar" width="800" height="600" loading="lazy" decoding="async"><figcaption><b>Laboratuvar</b><span>Formül ve numune çalışmaları</span></figcaption></figure>
+                <figure data-rise style="--d:.06s"><img src="assets/media/fabrika/dolum-makinesi-800.webp" alt="Otomatik aerosol dolum makinesi" width="800" height="600" loading="lazy" decoding="async"><figcaption><b>Aerosol üretim</b><span>Dolum ve kapaklama hattı</span></figcaption></figure>
+                <figure data-rise style="--d:.12s"><img src="assets/media/fabrika/sivi-tank-3-800.webp" alt="Paslanmaz çelik sıvı karışım tankları" width="800" height="600" loading="lazy" decoding="async"><figcaption><b>Sıvı üretim</b><span>Paslanmaz karışım tankları</span></figcaption></figure>
+                <figure data-rise style="--d:.18s"><img src="assets/media/fabrika/depo-2-800.webp" alt="Paletlenmiş ürünlerin beklediği depo" width="800" height="600" loading="lazy" decoding="async"><figcaption><b>Depo</b><span>Sevkiyata hazır ürünler</span></figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Özel seriler ve arşiv -->
+    <section class="wl-sec" id="ozel-seriler" aria-labelledby="series-title">
+        <div class="wl-wrap">
+            <div class="wl-facility__head">
+                <div>
+                    <p class="wl-eyebrow" data-rise>Seriler</p>
+                    <h2 class="wl-h2" id="series-title" data-rise style="--d:.06s">Özel seriler <span class="wl-outline">ve arşiv</span></h2>
+                </div>
+                <p class="wl-lead" data-rise style="--d:.12s">Katalogdaki ürünlerin yanında özel seri ürünlerimiz ve bilgi alınabilen önceki dönem serilerimiz.</p>
+            </div>
+            <div class="wl-series">
+                <div class="wl-series__group" data-rise>
                     <h3>Özel seri ürünler</h3>
                     <p>Öne çıkan özel bakım ve geniş alan koku çözümlerimiz:</p>
-                    <ul class="wx-pg-chips">
-                        <li><span class="wx-pg-chip">Pink Gel Lastik Parlatıcı</span></li>
-                        <li><a class="wx-pg-chip" href="urun.html?id=28">Large Area Odour Eliminator Cherry <i data-icon="arrow-right"></i></a></li>
-                        <li><a class="wx-pg-chip" href="urunler.html?cat=koku">Araç İçi Parfümler <i data-icon="arrow-right"></i></a></li>
+                    <ul class="wl-series__chips">
+                        <li><span class="wl-chip">Pink Gel Lastik Parlatıcı</span></li>
+                        <li><a class="wl-chip wl-chip--link" href="urun.html?id=28">Large Area Odour Eliminator Cherry <span data-icon="arrow-right"></span></a></li>
+                        <li><a class="wl-chip wl-chip--link" href="urunler.html?cat=koku">Araç İçi Parfümler <span data-icon="arrow-right"></span></a></li>
                     </ul>
                 </div>
-                <div class="wx-pg-wall__group wx-pg-wall__group--archive reveal">
+                <div class="wl-series__group wl-series__group--archive" data-rise style="--d:.08s">
                     <h3>Önceki dönem ürün arşivi</h3>
                     <p>Önceki dönem ürün arşivimizde yer alan ve kurumsal taleplerde bilgi alınabilen seriler:</p>
-                    <ul class="wx-pg-chips">
-                        <li><span class="wx-pg-chip wx-pg-chip--archive">Ultra Shampoo</span></li>
-                        <li><span class="wx-pg-chip wx-pg-chip--archive">Eco Jet Shampoo</span></li>
-                        <li><span class="wx-pg-chip wx-pg-chip--archive">Wx Premium Shampoo</span></li>
-                        <li><span class="wx-pg-chip wx-pg-chip--archive">Black Shine Lastik Parlatıcı</span></li>
-                        <li><span class="wx-pg-chip wx-pg-chip--archive">Pink Jel Lastik Parlatıcı</span></li>
-                        <li><span class="wx-pg-chip wx-pg-chip--archive">Genel Temizleyici</span></li>
-                        <li><span class="wx-pg-chip wx-pg-chip--archive">Silikon Motor Koruma</span></li>
+                    <ul class="wl-series__chips">
+                        <li><span class="wl-chip">Ultra Shampoo</span></li>
+                        <li><span class="wl-chip">Eco Jet Shampoo</span></li>
+                        <li><span class="wl-chip">Wx Premium Shampoo</span></li>
+                        <li><span class="wl-chip">Black Shine Lastik Parlatıcı</span></li>
+                        <li><span class="wl-chip">Pink Jel Lastik Parlatıcı</span></li>
+                        <li><span class="wl-chip">Genel Temizleyici</span></li>
+                        <li><span class="wl-chip">Silikon Motor Koruma</span></li>
                     </ul>
-                    <a class="wx-arrowlink" href="iletisim.html?konu=urun#iletisim-formu">Arşiv ürünü için bilgi al <span class="wx-arrowlink__line" aria-hidden="true"></span></a>
+                    <button type="button" class="wl-link" data-contact="Arşiv ürünü için bilgi" data-topic="diger">Arşiv ürünü için bilgi al <span data-icon="arrow-right"></span></button>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="wx-cta wx-pg-cta sec on-ink" aria-labelledby="cta-title">
-        <div class="wx-cta__bg" aria-hidden="true">
-            <span class="wx-cta__word t-poster">Fason</span>
-            <span class="wx-cta__stripe"></span>
-            <span class="wx-cta__stripe wx-cta__stripe--thin"></span>
-        </div>
-        <div class="wrap wx-cta__inner">
-            <div class="wx-cta__text">
-                <h2 class="wx-cta__title t-poster" id="cta-title" style="--fit:13.2">Özel aerosol üretim ve bayilik</h2>
-                <p class="t-lead">Markanız için özel aerosol üretim ve bayilik çözümleri: 20 yıllık üretim altyapımızla kurumsal iş birlikleri için doğrudan ekibimizle görüşün.</p>
-                <ul class="wx-perks">
-                    <li><b>Fason aerosol dolum</b><span>Markanıza özel aerosol üretim çözümleri</span></li>
-                    <li><b>Bayilik avantajları</b><span>Servis, yıkama merkezi ve satış noktaları için</span></li>
-                    <li><b>Toptan sipariş</b><span>23 L konsantrelerden 150 ml klima bombalarına</span></li>
-                </ul>
-                <div class="wx-cta__actions">
-                    <a class="wx-btn wx-btn--white wx-btn--lg" href="markani-olustur.html">Kendi markanı oluştur</a>
-                    <a class="wx-btn wx-btn--ghost-w" href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu</a>
-                </div>
-                <p class="wx-pg-cta-call reveal">Doğrudan görüşmek için: <a href="tel:+905324536023">0532 453 60 23</a></p>
+    <!-- Fason üretim ve bayilik -->
+    <section class="wl-sec wl-sec--white wl-endcta" aria-labelledby="cta-title">
+        <span class="wl-bgword wl-bgword--br" aria-hidden="true" data-drift>Fason</span>
+        <div class="wl-wrap wl-endcta__inner">
+            <p class="wl-eyebrow" data-rise>C · D · Bayilik</p>
+            <h2 class="wl-h1" id="cta-title" data-rise style="--d:.06s">Özel üretim <span class="wl-outline">ve bayilik</span></h2>
+            <p class="wl-lead" data-rise style="--d:.12s">Markanız için aerosol ve sıvı fason üretim, servis, yıkama merkezi ve satış noktaları için bayilik: 20 yıllık üretim altyapımızla kurumsal iş birlikleri için doğrudan ekibimizle görüşün.</p>
+            <div class="wl-endcta__btns" data-rise style="--d:.18s">
+                <a class="wl-btn" href="aerosol-fason-uretim.html"><b>C</b>Aerosol fason üretim</a>
+                <a class="wl-btn" href="sivi-fason-uretim.html"><b>D</b>Sıvı fason üretim</a>
+                <button type="button" class="wl-btn wl-btn--ghost" data-contact="Bayilik başvurusu" data-topic="bayilik">Bayilik başvurusu</button>
             </div>
-            <div class="wx-cta__stage" aria-hidden="true">
-                <span class="wx-cta__floor"></span>
-                <div class="wx-cta__prod wx-cta__prod--1"><div class="wx-cutbox" data-cut="20" data-cut-decorative></div></div>
-                <div class="wx-cta__prod wx-cta__prod--2"><div class="wx-cutbox" data-cut="29" data-cut-decorative></div></div>
-                <div class="wx-cta__prod wx-cta__prod--3"><div class="wx-cutbox" data-cut="16" data-cut-decorative></div></div>
-            </div>
+            <p class="wl-endcta__call" data-rise style="--d:.22s">Doğrudan görüşmek için: <a href="tel:+905324536023">0532 453 60 23</a></p>
         </div>
     </section>
+
 </main>
 
 <div id="wx-footer-mount"></div>
-<script src="assets/wellax.js?v=12"></script>
-<script src="assets/wellax-motion.js?v=12"></script>
-<script src="assets/wellax-pages.js?v=11"></script>
-<script>initWellaxShell('hakkimizda'); loadWellaxMotion();</script>
+
+<script src="assets/wellax.js?v=13"></script>
+<script src="assets/site.js?v=1"></script>
+<script>initWellaxShell('hakkimizda'); initPage();</script>
 </body>
 </html>
