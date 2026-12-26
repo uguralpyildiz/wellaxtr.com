@@ -1,5 +1,5 @@
 /* =====================================================================
-   WELLAX · Kendi markanı oluştur (wellax-brand.js)
+   WELLAX · Etiket stüdyosu ve fason üretim başvurusu (wellax-brand.js)
    - Hero: etiketsiz ambalaj ailesi zemine oturur, sonra her birine sırayla
      etiketi sarılır ve taze baskının üzerinden bir ışık geçer (bir kez)
    - Etiket stüdyosu: marka, ürün adı, renkler, yüzey, ambalaj → canlı önizleme;
@@ -97,7 +97,7 @@
        At the end the extra layers are removed: what stays is exactly the
        static family that reduced motion shows at once.
        --------------------------------------------------------------- */
-    const SHELF_LOOK = { brand: PLACEHOLDER, label: '#F4F4F2', cap: '#141416', env: 'dark' };
+    const SHELF_LOOK = { brand: PLACEHOLDER, label: '#F4F4F2', cap: '#141416', env: 'light' };
     const forced = window.matchMedia('(forced-colors: active)');
     const pc = (v) => `${Math.round(v * 1e5) / 1e3}%`;
     const later = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
@@ -307,7 +307,7 @@
         }
         function draw() {
             raf = 0;
-            const look = Object.assign({ env: 'dark' }, lookOf(studio));
+            const look = Object.assign({ env: 'light' }, lookOf(studio));
             art.style.setProperty('--k', STAGE_K[studio.type]);
             wxPack.render(art, studio.type, look);
             stage.setAttribute('aria-label', wxPack.alt(studio.type, studio.brand));
@@ -568,7 +568,7 @@
                 + `<dl>${b.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd${v ? '' : ' class="is-empty"'}>${v ? esc(v) : 'Belirtilmedi'}</dd>`).join('')}</dl></div>`).join('');
         }
         function waText() {
-            const lines = ['Merhaba Wellax, “Kendi markanı oluştur” başvurum:'];
+            const lines = ['Merhaba Wellax, etiket stüdyosundan fason üretim başvurum:'];
             blocks().forEach((b) => {
                 const rows = b.rows.filter((r) => r[1]);
                 if (!rows.length) return;
@@ -585,7 +585,7 @@
             if (applied && window.wxPack) {
                 box.hidden = false;
                 byId('own-design-text').textContent = designText(applied);
-                wxPack.render(byId('own-design-art'), applied.type, Object.assign({ env: 'dark' }, lookOf(applied), { brand: brand || applied.brand }));
+                wxPack.render(byId('own-design-art'), applied.type, Object.assign({ env: 'light' }, lookOf(applied), { brand: brand || applied.brand }));
             } else {
                 box.hidden = true;
             }
@@ -595,8 +595,8 @@
             if (mini && window.wxPack) {
                 const d = applied || studio;
                 const look = ownDesign && !applied
-                    ? { env: 'dark', label: '#F4F4F2', bare: true, cap: '#141416' }
-                    : Object.assign({ env: 'dark' }, lookOf(d), { brand: brand || d.brand });
+                    ? { env: 'light', label: '#F4F4F2', bare: true, cap: '#141416' }
+                    : Object.assign({ env: 'light' }, lookOf(d), { brand: brand || d.brand });
                 mini.innerHTML = FAMILY.map((t) => `<span class="wx-own-mini__item wx-own-mini__item--${t}">${wxPack.svg(t, look)}</span>`).join('');
                 wxPack.fit(mini);
             }
@@ -835,7 +835,7 @@
             $$('.wx-own-opt__art[data-pack]', form).forEach((el) => {
                 const t = el.getAttribute('data-pack');
                 el.style.setProperty('--k', THUMB_K[t]);
-                wxPack.render(el, t, { blank: true, env: 'dark' });
+                wxPack.render(el, t, { blank: true, env: 'light' });
             });
         }
 

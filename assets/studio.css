@@ -1,0 +1,388 @@
+@charset "UTF-8";
+/* =====================================================================
+   WELLAX · Etiket stüdyosu ve fason üretim başvurusu (markani-olustur.html)
+   site.css'ten sonra yüklenir; sitenin açık tasarımını kullanır (köşe 0,
+   büyük harf ve italik yok). Ambalaj çizimleri wellax-pack.js, davranış
+   wellax-brand.js. Sınıflar eski sayfadan kalan wx-own- önekini korur,
+   çünkü betik bu adlarla çalışır.
+   ===================================================================== */
+
+/* hidden always wins over the display of a component class */
+.wx-own-studio [hidden], .wx-own-apply [hidden] { display: none !important; }
+
+.wl-studio { padding-bottom: var(--sec); }
+
+.wx-own-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0 0 12px;
+    padding: 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+}
+.wx-own-legend__now { color: var(--mute); font-weight: 400; }
+.wx-own-tag { margin-left: 4px; color: var(--mute); font-size: 13px; font-weight: 400; }
+.wx-own-hint { color: var(--mute); font-size: 13.5px; line-height: 1.5; }
+.wx-own-textbtn {
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 500 14.5px/1.3 var(--font);
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: text-decoration-color .2s;
+}
+.wx-own-textbtn:hover { text-decoration-color: var(--ink); }
+
+/* =====================================================================
+   1 · Stüdyo: büyük önizleme solda, seçenekler sağda
+   ===================================================================== */
+.wx-own-studio__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+    grid-template-areas: "stage names" "stage looks" "pick go";
+    grid-template-rows: auto 1fr auto;
+    border: 1px solid var(--line);
+    background: var(--bg);
+}
+.wx-own-studio__panel { grid-column: 2; grid-row: 1 / -1; border-left: 1px solid var(--line); pointer-events: none; }
+.wx-own-names, .wx-own-looks, .wx-own-studio__go { position: relative; min-width: 0; padding-inline: clamp(22px, 2.6vw, 40px); }
+.wx-own-names { grid-area: names; display: grid; gap: 16px; padding-top: clamp(22px, 2.6vw, 36px); }
+.wx-own-looks { grid-area: looks; display: grid; align-content: start; gap: 24px; padding-block: 28px; }
+.wx-own-studio__go { grid-area: go; align-self: end; display: grid; gap: 12px; padding-top: 4px; padding-bottom: clamp(22px, 2.6vw, 36px); }
+.wx-own-studio__go .wl-btns { display: grid; gap: 10px; }
+.wx-own-studio__go .wl-btn { width: 100%; }
+
+.wx-own-stage {
+    grid-area: stage;
+    position: relative;
+    margin: 0;
+    min-height: clamp(380px, 40vw, 580px);
+    overflow: hidden;
+    background: radial-gradient(56% 62% at 50% 34%, #FFFFFF 0%, rgba(255, 255, 255, 0) 72%), var(--tile);
+}
+/* the floor the container stands on */
+.wx-own-stage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 11%;
+    background: linear-gradient(180deg, rgba(43, 47, 52, .045), rgba(43, 47, 52, 0));
+    pointer-events: none;
+}
+.wx-own-stage__art {
+    position: absolute;
+    inset: 7% 6% 11%;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.wx-own-stage__art .wxp { width: auto; max-width: 100%; height: calc(var(--k, .88) * 100%); }
+.wx-own-stage__cap { position: absolute; left: 20px; bottom: 16px; z-index: 1; color: var(--mute); font-size: 13.5px; }
+
+/* container picker: the same label on every container */
+.wx-own-pick { grid-area: pick; min-width: 0; margin: 0; padding: 16px 12px 0; border: 0; border-top: 1px solid var(--line); background: var(--bg); }
+.wx-own-pick > .wx-own-legend { float: left; width: 100%; padding-left: 8px; }
+.wx-own-pick__list { clear: both; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.wx-own-pick__item {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    gap: 2px;
+    min-width: 0;
+    padding: 10px 4px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+.wx-own-pick__item input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wx-own-pick__art { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(62px, 7vw, 96px); margin-bottom: 8px; pointer-events: none; }
+.wx-own-pick__art .wxp { width: auto; max-width: 100%; height: calc(var(--k, .9) * 100%); }
+.wx-own-pick__name { color: var(--ink); font-size: 13px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.wx-own-pick__vol { color: var(--mute); font-size: 12.5px; }
+.wx-own-pick__item:hover { background: var(--alt); }
+.wx-own-pick__item:has(input:checked) { background: var(--tile); }
+.wx-own-pick__item:has(input:checked)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); }
+.wx-own-pick__item:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+/* colour swatches */
+.wx-own-sw, .wx-own-seg { min-width: 0; margin: 0; padding: 0; border: 0; }
+.wx-own-sw__list { display: flex; flex-wrap: wrap; gap: 6px; }
+.wx-own-sw__item { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.wx-own-sw__item input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wx-own-sw__chip {
+    width: 34px;
+    height: 34px;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(43, 47, 52, .16);
+    transition: box-shadow .2s var(--ease);
+    pointer-events: none;
+    forced-color-adjust: none;
+}
+.wx-own-sw__item:hover .wx-own-sw__chip { box-shadow: inset 0 0 0 1px rgba(43, 47, 52, .16), 0 0 0 3px #fff, 0 0 0 4px var(--line-2); }
+.wx-own-sw__item input:checked + .wx-own-sw__chip { box-shadow: inset 0 0 0 1px rgba(43, 47, 52, .16), 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+.wx-own-sw__item input:focus-visible + .wx-own-sw__chip { outline: 2px solid var(--ink); outline-offset: 7px; }
+
+/* finish: one row of plates */
+.wx-own-seg__list { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.wx-own-seg__item {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--line-2);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+.wx-own-seg__item + .wx-own-seg__item { margin-left: -1px; }
+.wx-own-seg__item input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wx-own-seg__item:hover { z-index: 1; border-color: var(--mute-2); }
+.wx-own-seg__item:has(input:checked) { z-index: 2; border-color: var(--ink); background: var(--ink); color: #fff; }
+.wx-own-seg__item:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wx-own-seg:disabled .wx-own-seg__list { opacity: .45; }
+.wx-own-seg:disabled .wx-own-seg__item { cursor: not-allowed; }
+.wx-own-seg .wx-own-hint { margin-top: 8px; }
+
+@media (max-width: 1000px) {
+    .wx-own-studio__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "names" "stage" "pick" "looks" "go"; grid-template-rows: none; }
+    .wx-own-studio__panel { display: none; }
+    .wx-own-names { padding-bottom: 24px; }
+    .wx-own-looks { border-top: 1px solid var(--line); }
+    .wx-own-studio__go { padding-top: 0; }
+    .wx-own-stage { min-height: clamp(320px, 62vw, 520px); }
+}
+@media (max-width: 560px) {
+    /* five packs in a swipeable row: wide enough for two-line names */
+    .wx-own-pick { padding-inline: 0; }
+    .wx-own-pick > .wx-own-legend { padding-left: 20px; }
+    .wx-own-pick__list { display: flex; gap: 4px; padding-inline: 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 12px; scrollbar-width: none; }
+    .wx-own-pick__list::-webkit-scrollbar { display: none; }
+    .wx-own-pick__item { flex: 0 0 max(92px, 28%); scroll-snap-align: start; }
+    .wx-own-pick__art { height: 72px; }
+    .wx-own-pick__name { font-size: 12.5px; overflow-wrap: normal; }
+    .wx-own-stage__cap { left: 14px; bottom: 12px; font-size: 12.5px; }
+}
+
+/* =====================================================================
+   2 · Başvuru: beş adım tek kartta
+   ===================================================================== */
+/* source order = reading and tab order: heading, form, then phone and WhatsApp (left column on wide screens) */
+.wx-own-apply__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "side card" "talk card";
+    grid-template-rows: auto 1fr;
+    gap: 36px clamp(40px, 5vw, 88px);
+    align-items: start;
+}
+.wx-own-apply__side { grid-area: side; display: grid; gap: 16px; }
+.wx-own-card { grid-area: card; min-width: 0; padding: clamp(22px, 3vw, 44px); border: 1px solid var(--line); background: var(--bg); }
+.wx-own-talk { grid-area: talk; display: grid; justify-items: start; gap: 10px; padding-top: 22px; border-top: 1px solid var(--line-2); }
+.wx-own-talk h3 { color: var(--ink); font-size: 17px; font-weight: 600; }
+.wx-own-talk p { color: var(--mute); font-size: 14.5px; }
+.wx-own-talk__phone { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-size: clamp(22px, 2vw, 27px); font-weight: 600; letter-spacing: -.01em; transition: color .2s; }
+.wx-own-talk__phone .wx-ico { width: 22px; height: 22px; color: var(--mute); }
+.wx-own-talk__phone:hover { color: var(--ink-2); }
+.wx-own-talk .wl-btns { margin-top: 6px; }
+
+/* the family wearing the current studio design, at true relative sizes */
+.wx-own-mini {
+    --u: min(.84px, calc(100cqw / 450));
+    container-type: inline-size;
+    display: flex;
+    align-items: flex-end;
+    margin-top: 12px;
+    padding-bottom: 8px;
+}
+.wx-own-mini__item { display: block; flex: none; }
+.wx-own-mini .wxp { display: block; width: auto; height: calc(var(--vh) * var(--u)); }
+.wx-own-mini__item + .wx-own-mini__item { margin-left: calc(14 * var(--u)); }
+.wx-own-mini__item--jerry5 { margin-right: calc(-30 * var(--u)); translate: 0 calc(-12 * var(--u)); }
+.wx-own-mini__item--aerosol { position: relative; z-index: 1; }
+
+@media (max-width: 1000px) {
+    .wx-own-apply__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "side" "card" "talk"; grid-template-rows: none; }
+    .wx-own-mini { display: none; }
+}
+
+.wx-own-form { display: grid; gap: 28px; }
+.wx-own-form__top { display: grid; gap: 14px; }
+.wx-own-form__count { color: var(--mute); font-size: 14px; }
+.wx-own-form__countname { margin-left: 6px; color: var(--ink); font-weight: 500; }
+.wx-own-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.wx-own-steps li { display: grid; gap: 10px; color: var(--mute); font-size: 13px; line-height: 1.25; }
+.wx-own-steps li::before { content: ""; height: 3px; background: var(--line); transition: background-color .4s var(--ease); }
+.wx-own-steps li.is-done::before { background: var(--mute-2); }
+.wx-own-steps li.is-current { color: var(--ink); }
+.wx-own-steps li.is-current::before { background: var(--ink); }
+@media (max-width: 620px) {
+    .wx-own-steps__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+.wx-own-draft {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 18px;
+    padding: 4px 4px 4px 16px;
+    border-left: 3px solid var(--ink);
+    background: var(--alt);
+    color: var(--ink);
+    font-size: 14.5px;
+}
+
+.wx-own-step { display: grid; gap: 22px; min-width: 0; }
+.wx-own-step__h { color: var(--ink); font-size: clamp(22px, 2vw, 27px); font-weight: 600; line-height: 1.2; letter-spacing: -.018em; text-wrap: balance; }
+.wx-own-step__h:focus { outline: none; }
+.wx-own-step > .wx-own-hint { margin-top: -10px; }
+.wx-own-group { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.wx-own-group > .wx-own-legend { margin-bottom: 0; }
+.wx-own-group > .wx-own-hint { margin-top: -4px; }
+
+/* choice cards */
+.wx-own-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wx-own-opt {
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-content: start;
+    column-gap: 14px;
+    row-gap: 3px;
+    min-height: 56px;
+    padding: 16px 18px;
+    border: 1px solid var(--line-2);
+    background: var(--bg);
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.wx-own-opt--wide { grid-column: 1 / -1; }
+.wx-own-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wx-own-opt__box {
+    grid-row: 1 / span 2;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    border: 1.5px solid var(--mute-2);
+    background: var(--bg);
+    transition: background-color .15s, border-color .15s;
+}
+.wx-own-opt__t { color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.3; }
+.wx-own-opt__d { grid-column: 2; color: var(--mute); font-size: 14px; line-height: 1.45; }
+.wx-own-opt:hover { border-color: var(--mute-2); }
+.wx-own-opt:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.wx-own-opt:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wx-own-opt input:checked ~ .wx-own-opt__box, .wx-own-check input:checked ~ .wx-own-opt__box { border-color: var(--ink); background: var(--ink); }
+/* check mark and radio dot drawn in CSS */
+.wx-own-opt input[type="checkbox"]:checked ~ .wx-own-opt__box::after,
+.wx-own-check input:checked ~ .wx-own-opt__box::after {
+    content: "";
+    position: absolute;
+    left: 5.5px;
+    top: 1.5px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.wx-own-opt input[type="radio"]:checked ~ .wx-own-opt__box { background: var(--bg); }
+.wx-own-opt input[type="radio"]:checked ~ .wx-own-opt__box::after { content: ""; position: absolute; inset: 3.5px; background: var(--ink); }
+.wx-own-group.is-invalid .wx-own-opt { border-color: var(--ink); background: var(--alt); }
+
+/* container cards: a small blank container above the name */
+.wx-own-opts--pack { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.wx-own-opt--pack { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: end; row-gap: 8px; padding: 36px 8px 14px; text-align: center; }
+/* grid-row auto: an absolute box placed on grid lines would sit in that grid area, not in the card corner */
+.wx-own-opt--pack .wx-own-opt__box { position: absolute; top: 10px; left: 10px; grid-row: auto; width: 18px; height: 18px; margin: 0; }
+.wx-own-opt--pack .wx-own-opt__t { font-size: 14px; line-height: 1.25; }
+.wx-own-opt__art { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 74px; pointer-events: none; }
+.wx-own-opt__art .wxp { width: auto; max-width: 100%; height: calc(var(--k, .9) * 100%); }
+.wx-own-opt__art--none::before { content: ""; width: 34px; height: 58px; margin-bottom: 4px; border: 1.5px dashed var(--line-2); }
+@media (max-width: 760px) {
+    .wx-own-opts { grid-template-columns: minmax(0, 1fr); }
+    .wx-own-opts--pack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 400px) {
+    .wx-own-opts--pack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wx-own-opt { padding: 14px; }
+}
+
+.wx-own-req { color: var(--mute); }
+.wx-own-err { display: flex; align-items: flex-start; gap: 10px; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.45; }
+.wx-own-err::before { content: ""; flex: none; width: 3px; height: 1.1em; margin-top: .15em; background: currentColor; }
+.wx-own-form .wl-field input[aria-invalid="true"], .wx-own-form .wl-field select[aria-invalid="true"] { border-color: var(--ink); box-shadow: inset 4px 0 0 var(--ink); background: var(--alt); }
+.wx-own-form .wl-field .wx-own-hint { margin-top: -2px; }
+/* a message under one field of a row must not stretch the field beside it */
+.wx-own-form .wl-field { align-content: start; }
+
+.wx-own-consent { display: grid; gap: 8px; }
+.wx-own-check { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 14px; align-items: start; color: var(--ink); font-size: 15px; line-height: 1.5; cursor: pointer; }
+.wx-own-check input { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: 0; opacity: 0; cursor: pointer; }
+.wx-own-check .wx-own-opt__box { grid-row: auto; margin-top: 2px; }
+.wx-own-check input:focus-visible ~ .wx-own-opt__box { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wx-own-check__note { display: block; margin-top: 4px; color: var(--mute); font-size: 13.5px; }
+
+/* the studio design carried into the form */
+.wx-own-design { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 18px; padding: 14px 18px 10px; background: var(--alt); }
+.wx-own-design__art { grid-row: 1 / span 2; display: flex; align-items: flex-end; justify-content: center; min-width: 56px; height: 96px; }
+.wx-own-design__art .wxp { width: auto; height: 100%; }
+.wx-own-design p { color: var(--mute); font-size: 14.5px; line-height: 1.45; }
+.wx-own-design p strong { display: block; color: var(--ink); font-weight: 500; }
+.wx-own-design .wx-own-textbtn { justify-self: start; }
+
+/* summary */
+.wx-own-sum { border-top: 1px solid var(--ink); }
+.wx-own-sum__block { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 14px 0 18px; border-bottom: 1px solid var(--line); }
+.wx-own-sum__block h4 { color: var(--ink); font-size: 15.5px; font-weight: 600; }
+.wx-own-sum__block dl { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(110px, .42fr) minmax(0, 1fr); gap: 6px 18px; margin: 0; font-size: 15px; line-height: 1.45; }
+.wx-own-sum__block dt { color: var(--mute); }
+.wx-own-sum__block dd { margin: 0; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.wx-own-sum__block dd.is-empty { color: var(--mute); font-weight: 400; }
+@media (max-width: 480px) {
+    .wx-own-sum__block dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .wx-own-sum__block dd + dt { margin-top: 8px; }
+}
+
+.wx-own-form__nav { padding-top: 4px; }
+.wx-own-form__nav .wl-btn { min-width: 160px; }
+
+/* success */
+.wx-own-done { display: grid; justify-items: start; gap: 20px; }
+.wx-own-done > p { max-width: 36em; color: var(--text); }
+.wx-own-done .wx-own-sum { width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+    .wx-own-step.is-entering, .wx-own-done.is-entering { animation: wx-own-in .45s var(--ease) both; }
+}
+@keyframes wx-own-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* =====================================================================
+   Forced colours: selection must not depend on backgrounds
+   ===================================================================== */
+@media (forced-colors: active) {
+    .wx-own-pick__item:has(input:checked) { outline: 3px solid Highlight; outline-offset: -3px; }
+    .wx-own-sw__item input:checked + .wx-own-sw__chip { outline: 3px solid Highlight; outline-offset: 3px; }
+    .wx-own-seg__item:has(input:checked) { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+    .wx-own-seg:disabled .wx-own-seg__item { color: GrayText; }
+    .wx-own-opt:has(input:checked) { outline: 2px solid Highlight; }
+    .wx-own-opt input:checked ~ .wx-own-opt__box, .wx-own-check input:checked ~ .wx-own-opt__box { background: Highlight; }
+    .wx-own-steps li::before { background: CanvasText; }
+    .wx-own-steps li.is-current::before { background: Highlight; }
+}

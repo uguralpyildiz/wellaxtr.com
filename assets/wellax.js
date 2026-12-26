@@ -1,6 +1,6 @@
 /* =====================================================================
-   WELLAX v3: ortak veri, site kabuğu (menü, alt bilgi, form penceresi),
-   katalog kartları ve ürün poster sayfası.
+   WELLAX: ortak veri, site kabuğu (menü, alt bilgi, form penceresi),
+   ürün görselleri ve yardımcılar. Sayfa betikleri assets/site.js içinde.
    Fiyat bilgisi hiçbir yerde yoktur: veride, kartlarda, ürün sayfasında ve menüde.
    ===================================================================== */
 
@@ -15,7 +15,7 @@ const PHONE_LABEL = '0532 453 60 23';
 function logoHTML(alt = 'Wellax', lazy = false) {
     const load = lazy ? ' loading="lazy"' : '';
     return `<span class="wx-logo"><img class="wx-logo__shield" src="assets/brand/wellax-shield-144.png" alt="" width="125" height="144"${load}>`
-        + `<img class="wx-logo__script" src="assets/brand/wellax-script.svg" alt="${alt}" width="186" height="67"${load}></span>`;
+        + `<img class="wx-logo__script" src="assets/brand/wellax-script-letters.svg" alt="${alt}" width="186" height="67"${load}></span>`;
 }
 
 /*
@@ -44,7 +44,7 @@ const catalogProducts = [
         name: 'Wellax Radiant Torpido Parlatıcı',
         packName: 'Radiant Super Shine & VRP',
         volume: '', dilution: '',
-        badges: ['%20 extra'],
+        badges: ['%20 ekstra'],
         specs: [['Form', 'Aerosol'], ['Etki', 'Antistatik']],
         summary: 'Torpido, kapı içi ve plastiklerde parlaklık; antistatik etkiyle tozu geciktirir.',
         features: ['Torpido, kapı içi ve plastik yüzeyler için', 'Antistatik etki, tozlanmayı geciktirir', 'Vinil, kauçuk ve plastikle uyumlu, SiO₂ teknolojili', '%20 ekstra ürün'],
@@ -56,7 +56,7 @@ const catalogProducts = [
         name: 'Wellax Susuz Motor Temizleyici',
         packName: 'Engine Cleaner, Waterless',
         volume: '600 ml', dilution: '',
-        badges: ['%20 extra'],
+        badges: ['%20 ekstra'],
         specs: [['Hacim', '600 ml'], ['Kullanım', 'Susuz']],
         summary: 'Su kullanmadan motor temizliği; elektrik aksamına güvenli, hızlı kurur.',
         features: ['Su gerektirmeyen motor temizliği', 'Elektrik aksamına güvenli', 'Hızlı kurur', '%20 ekstra ürün'],
@@ -112,7 +112,7 @@ const catalogProducts = [
         name: 'Wellax WX-40 Çok Amaçlı Yağlayıcı',
         packName: 'WX-40 Multi-Purpose Lubricant',
         volume: '500 ml', dilution: '',
-        badges: ['%20 extra'],
+        badges: ['%20 ekstra'],
         specs: [['Hacim', '500 ml'], ['Kullanım', 'Çok amaçlı']],
         summary: 'Gıcırtıyı keser, nemi uzaklaştırır; paslı parçaları ve sıkışan mekanizmaları çözer.',
         features: ['Gıcırtıları keser', 'Nemi uzaklaştırır', 'Temizler ve korur', 'Paslı parçaları gevşetir', 'Sıkışan mekanizmaları serbest bırakır'],
@@ -202,12 +202,12 @@ const catalogProducts = [
     },
     {
         id: 33, group: 'aerosol', category: 'koku', short: 'Biscotto',
-        type: 'Geniş alan koku giderici',
+        type: 'Geniş alan kokusu',
         name: 'Wellax Biscotto Geniş Alan Koku Giderici',
         packName: 'Biscotto, Large Area Odour Eliminator',
         volume: '', dilution: '',
         specs: [['Form', 'Aerosol'], ['Koku', 'Biscotto']],
-        summary: 'Bisküvi (biscotto) kokulu geniş alan koku giderici; kötü kokulara karşı geniş alanları ferahlatır.',
+        summary: 'Bisküvi kokulu geniş alan koku giderici; showroom, servis ve ofisler için.',
         features: ['Biscotto (bisküvi) kokusu', 'Geniş alanlarda kötü kokuya karşı', 'Showroom, servis, ofis ve otopark için'],
         images: ['wx-biscotto.jpg']
     },
@@ -285,7 +285,7 @@ const catalogProducts = [
     {
         id: 5, group: 'sivi', category: 'sivi', sub: 'jant', short: 'Wheel & Engine',
         type: 'Jant ve motor',
-        name: 'Wx Wheel And Engine Jant Ve Motor Temizleyici',
+        name: 'Wx Wheel and Engine Jant ve Motor Temizleyici',
         packName: 'Wx Wheel and Engine, Jant ve Motor Temizleyici',
         volume: '23 L', dilution: '1:3',
         specs: [['Hacim', '23 L'], ['Seyreltme', '1:3']],
@@ -300,10 +300,10 @@ const catalogProducts = [
         type: 'Demir tozu temizleyici',
         name: 'Wx Iron Remover Demir Tozu Temizleyici',
         packName: 'WX Iron Remover, Demir Tozu Temizleyici',
-        volume: '1 L / 5 L', dilution: 'Saf – 1:2',
-        specs: [['Hacim', '1 L / 5 L'], ['Seyreltme', 'Saf – 1:2']],
+        volume: '1 L / 5 L', dilution: 'Saf ile 1:2 arası',
+        specs: [['Hacim', '1 L / 5 L'], ['Seyreltme', 'Saf ile 1:2 arası']],
         summary: 'Balata ve metal tozlarını çözer; demir tozuna temas ettiğinde kırmızıya döner.',
-        features: ['Kaportaya yapışan balata ve metal tozlarını çözer', 'Demir tozuna temas ettiği bölgede kırmızı renge döner', 'Kirin durumuna göre saf veya 1:1 – 1:2 oranında sulandırılır', '1 L ve 5 L ambalaj seçeneği'],
+        features: ['Kaportaya yapışan balata ve metal tozlarını çözer', 'Demir tozuna temas ettiği bölgede kırmızı renge döner', 'Kirin durumuna göre saf ya da 1:1 ile 1:2 arasında sulandırılır', '1 L ve 5 L ambalaj seçeneği'],
         images: ['wx-iron-remover.jpg']
     },
     {
@@ -314,7 +314,7 @@ const catalogProducts = [
         volume: '5 L', dilution: '',
         specs: [['Hacim', '5 L'], ['Formül', 'Seramik bazlı']],
         summary: 'Seramik bazlı hızlı cila; anında parlaklık, kadifemsi doku ve su iticilik sağlar.',
-        features: ['Seramik bazlı, SiO₂ teknolojili formül', 'Boyada ekstra parlaklık ve kadifemsi doku', 'Güçlü su iticilik', '3–4 yıkamaya kadar kalıcılık'],
+        features: ['Seramik bazlı, SiO₂ teknolojili formül', 'Boyada ekstra parlaklık ve kadifemsi doku', 'Güçlü su iticilik', '3 ila 4 yıkamaya kadar kalıcılık'],
         images: ['wx-hizli-cila.jpg']
     },
     {
@@ -337,7 +337,7 @@ const catalogProducts = [
         specs: [['Hacim', '23 L'], ['Kullanım', 'Araç içi']],
         summary: 'Döşemedeki leke ve kire karşı yüksek çözücülük; yoğun kullanım için 23 L ambalaj.',
         features: ['Döşemedeki leke ve kire karşı yüksek çözücülük', 'Hijyen odaklı araç içi temizlik', 'Yıkama ve detay merkezleri için 23 L ambalaj'],
-        usage: '1:2–1:3 oranında sulandırılıp döşemeye püskürtülür; yumuşak bir fırça veya bezle temizlenir. Antibakteriyel formül, tüm döşeme tiplerine uygundur.',
+        usage: '1:2 ile 1:3 arasında sulandırılıp döşemeye püskürtülür; yumuşak bir fırça veya bezle temizlenir. Antibakteriyel formül, tüm döşeme tiplerine uygundur.',
         warn: 'El, vücut, yüz ve gıda temizliğinde kullanmayınız. Göz ile temasında bol suyla yıkayınız. Serin ve kuru yerde muhafaza ediniz.',
         images: ['wx-premium-detailing.jpg']
     },
@@ -382,14 +382,14 @@ const CUT_SIZES = {
 };
 
 // Katalog filtreleri: etiketler ve ürün sayıları buradan üretilir. Sıralama müşterinin isteğiyle:
-// A aerosol grubu, B sıvı grubu (fason üretim sayfaları C ve D ayrıdır).
+// önce aerosol, sonra sıvı ürünler (aerosol ve sıvı fason üretim sayfaları ayrıdır).
 const CATALOG_FILTERS = {
     all: { label: 'Tümü', test: () => true },
-    aerosol: { label: 'Aerosol grubu', test: (p) => p.group === 'aerosol' },
+    aerosol: { label: 'Aerosol ürünler', test: (p) => p.group === 'aerosol' },
     sprey: { label: 'Bakım spreyleri', group: 'aerosol', test: (p) => p.category === 'sprey' },
     klima: { label: 'Klima bombaları', group: 'aerosol', test: (p) => p.category === 'klima' },
     koku: { label: 'Ortam kokuları', group: 'aerosol', test: (p) => p.group === 'aerosol' && p.category === 'koku' },
-    sivi: { label: 'Sıvı grubu', test: (p) => p.group === 'sivi' },
+    sivi: { label: 'Sıvı ürünler', test: (p) => p.group === 'sivi' },
     yikama: { label: 'Yıkama ve köpük', group: 'sivi', test: (p) => p.sub === 'yikama' },
     jant: { label: 'Jant ve motor', group: 'sivi', test: (p) => p.sub === 'jant' },
     bakim: { label: 'Bakım, cila ve koku', group: 'sivi', test: (p) => p.sub === 'bakim' }
@@ -404,13 +404,13 @@ const CATEGORY_INFO = {
     bakim: { title: 'Bakım, cila ve koku', desc: 'İç temizlik, torpido bakımı, hızlı cila ve ortam kokusu' }
 };
 const GROUP_LABELS = { sivi: 'Sıvı (bidon)', aerosol: 'Aerosol (sprey kutu)' };
-// Gruplar ve alt sekmeler (A: aerosol, B: sıvı). Kartlar, raflar, menü ve katalog bu listeyi izler.
+// Gruplar ve alt sekmeler (önce aerosol, sonra sıvı). Menü, ana sayfa ve katalog bu listeyi izler.
 const GROUPS = [
-    { key: 'aerosol', letter: 'A', title: 'Aerosol ürünler', short: 'Aerosol', subs: ['sprey', 'klima', 'koku'] },
-    { key: 'sivi', letter: 'B', title: 'Sıvı ürünler', short: 'Sıvı', subs: ['yikama', 'jant', 'bakim'] }
+    { key: 'aerosol', title: 'Aerosol ürünler', short: 'Aerosol', desc: 'Bakım spreyleri, klima bombaları ve ortam kokuları', subs: ['sprey', 'klima', 'koku'] },
+    { key: 'sivi', title: 'Sıvı ürünler', short: 'Sıvı', desc: 'Yıkama köpükleri, jant ve motor temizleyiciler, bakım ürünleri', subs: ['yikama', 'jant', 'bakim'] }
 ];
 
-// Vitrin ürünleri: rafların başında durur (aerosol: 17, 14, 29; sıvı: 2, 6, 1). Müşteri ürün
+// Ana sayfa vitrini: her grubun üç ürünü (aerosol: 17, 14, 29; sıvı: 2, 6, 1). Müşteri ürün
 // sıralamasını gönderdiğinde catalogProducts dizisinin sırası ve bu liste güncellenir.
 const HOME_SHOWCASE_IDS = [17, 14, 29, 2, 6, 1];
 const MEGA_FEATURED_IDS = [2, 17, 14];
@@ -479,15 +479,15 @@ function volumeLabel(item) {
    --------------------------------------------------------------------- */
 const CONTACT = {
     hq: { title: 'Merkez ofis', address: 'İnönü Mah. Büyük Atatürk Cd. No:17/A, 34750 Ataşehir/İstanbul' },
-    hours: 'Pazartesi – Cuma 09:00–18:00',
+    hours: 'Pazartesi-Cuma 09:00-18:00',
     email: 'info@wellaxtr.com',
     groups: [
         {
-            key: 'aerosol', letter: 'A', title: 'Aerosol ürünler', email: 'aerosol@wellaxtr.com',
+            key: 'aerosol', title: 'Aerosol ürünler', email: 'aerosol@wellaxtr.com',
             sites: [{ kind: 'Üretim tesisi', address: '' }, { kind: 'Depo', address: '' }]
         },
         {
-            key: 'sivi', letter: 'B', title: 'Sıvı ürünler', email: 'sivi@wellaxtr.com',
+            key: 'sivi', title: 'Sıvı ürünler', email: 'sivi@wellaxtr.com',
             sites: [{ kind: 'Üretim tesisi', address: '' }, { kind: 'Depo', address: '' }]
         }
     ],
@@ -547,11 +547,6 @@ function productHaystack(item) {
         searchIndex.set(item.id, foldSearchText(parts.join(' ')));
     }
     return searchIndex.get(item.id);
-}
-
-// Büyük harf: Türkçe kelimede Türkçe kural (HIZLI CİLA), İngilizce marka adında İngilizce kural (CASINO)
-function posterCase(text) {
-    return /[ıİşŞğĞçÇöÖüÜ]/.test(text) ? text.toLocaleUpperCase('tr') : text.toLocaleUpperCase('en');
 }
 
 /* ---------------------------------------------------------------------
@@ -695,20 +690,20 @@ function badgesHTML(item) {
 }
 
 /* ---------------------------------------------------------------------
-   Site kabuğu (v4): üst menü ve mega paneller (A aerosol, B sıvı, C·D fason),
+   Site kabuğu: üst menü ve mega paneller (aerosol, sıvı, fason üretim),
    mobil çekmece, alt bilgi, teklif formu penceresi, bildirim ve "başa dön".
-   Sıralama müşterinin isteğiyle her yerde aynıdır: A aerosol ürünler,
-   B sıvı ürünler, C aerosol fason üretim, D sıvı fason üretim.
+   Sıralama müşterinin isteğiyle her yerde aynıdır: aerosol ürünler,
+   sıvı ürünler, aerosol fason üretim, sıvı fason üretim.
    --------------------------------------------------------------------- */
 // "WhatsApp ile gönder" düğmesinin numarası (ülke koduyla). Numara WhatsApp'ta değilse '' yapın.
 const WHATSAPP_NUMBER = '905324536023';
 const MEDIA_DIR = 'assets/media/';
 
 const FASON_PAGES = [
-    { key: 'aerosol-fason', letter: 'C', title: 'Aerosol fason üretim', href: 'aerosol-fason-uretim.html',
-      desc: 'Formül, dolum, kapak ve etiket: markanız için aerosol üretimi', img: 'fabrika/dolum-makinesi-800.webp' },
-    { key: 'sivi-fason', letter: 'D', title: 'Sıvı fason üretim', href: 'sivi-fason-uretim.html',
-      desc: 'Karışım tanklarından 1 L, 5 L ve 23 L ambalaja sıvı ürün üretimi', img: 'fabrika/sivi-tank-800.webp' }
+    { key: 'aerosol-fason', title: 'Aerosol fason üretim', href: 'aerosol-fason-uretim.html',
+      desc: 'Markanız için formül, dolum, kapak ve etiket', img: 'fabrika/dolum-makinesi-800.webp' },
+    { key: 'sivi-fason', title: 'Sıvı fason üretim', href: 'sivi-fason-uretim.html',
+      desc: 'Markanız için 1 L, 5 L ve 23 L ambalajda üretim', img: 'fabrika/sivi-tank-800.webp' }
 ];
 
 // Teklif formunun konuları ve gittiği adres (CONTACT içinden)
@@ -721,15 +716,21 @@ const REQUEST_TOPICS = [
     { key: 'diger', label: 'Diğer', to: () => CONTACT.email }
 ];
 
-function figStyle(item, extra) {
-    return `--s:${sizeScale(item).toFixed(3)};--ar:${cutRatio(item).toFixed(4)}${extra || ''}`;
+// uniform: every product at one height (menu, product page, fason pages); otherwise the true
+// relative height of its volume (product cards only, see sizeScale)
+function figStyle(item, uniform) {
+    return `--s:${uniform ? '1' : sizeScale(item).toFixed(3)};--ar:${cutRatio(item).toFixed(4)}`;
 }
 
-// a product cut-out standing on the shared floor line, at its true relative height
 function figHTML(item, opts) {
     const o = opts || {};
     if (!productSlug(item)) return `<span class="wl-fig wl-fig--none">${noImageHTML()}</span>`;
-    return `<span class="wl-fig${o.cls ? ' ' + o.cls : ''}" style="${figStyle(item)}">${cutSVG(item, { decorative: o.decorative !== false, lazy: o.lazy, size: o.size, shine: o.shine })}</span>`;
+    return `<span class="wl-fig${o.cls ? ' ' + o.cls : ''}" style="${figStyle(item, o.uniform)}">${cutSVG(item, { decorative: o.decorative !== false, lazy: o.lazy, size: o.size, shine: o.shine })}</span>`;
+}
+
+// a row of products at one height; --sumw (their widths in heights) lets the CSS fit the row to its box
+function figRowStyle(items) {
+    return `--n:${items.length};--sumw:${items.reduce((a, p) => a + cutRatio(p), 0).toFixed(3)}`;
 }
 
 function megaTileHTML(sub) {
@@ -738,24 +739,22 @@ function megaTileHTML(sub) {
     const picks = items.filter((p) => productSlug(p)).slice(0, 3);
     return `
         <a class="wl-mega__tile" href="urunler.html?cat=${sub}">
+            <strong class="wl-mega__title">${escapeHTML(f.label)}</strong>
             <span class="wl-mega__count">${items.length} ürün</span>
-            <strong class="wl-mega__title">${escapeHTML(CATEGORY_INFO[sub].title)}</strong>
             <span class="wl-mega__desc">${escapeHTML(CATEGORY_INFO[sub].desc)}</span>
-            <span class="wl-mega__shelf" aria-hidden="true">${picks.map((p) => figHTML(p, { lazy: true, shine: false })).join('')}</span>
-            <span class="wl-mega__go" aria-hidden="true">${icon('arrow-right')}</span>
+            <span class="wl-mega__shelf" style="${figRowStyle(picks)}" aria-hidden="true">${picks.map((p) => figHTML(p, { lazy: true, shine: false, uniform: true })).join('')}</span>
         </a>`;
 }
 
 function megaPanelHTML(g) {
-    const total = catalogProducts.filter(CATALOG_FILTERS[g.key].test).length;
+    const total = countProducts(g.key);
     return `
     <div class="wl-mega" id="mega-${g.key}" data-panel="${g.key}">
         <div class="wl-wrap wl-mega__inner">
             <div class="wl-mega__head">
-                <span class="wl-eyebrow">${g.letter} · ${g.short} grubu</span>
                 <p class="wl-mega__lead">${escapeHTML(g.title)}</p>
-                <p class="wl-mega__note">Ürünler kartlarda gerçek oranlarıyla durur: büyük bidon büyük, küçük kutu küçük.</p>
-                <a class="wl-link" href="urunler.html?cat=${g.key}">Tüm ${g.short.toLocaleLowerCase('tr')} ürünler (${total}) ${icon('arrow-right')}</a>
+                <p class="wl-mega__note">${escapeHTML(g.desc)}.</p>
+                <a class="wl-link" href="urunler.html?cat=${g.key}">Tümünü görün (${total}) ${icon('arrow-right')}</a>
             </div>
             <div class="wl-mega__tiles">${g.subs.map(megaTileHTML).join('')}</div>
         </div>
@@ -766,27 +765,22 @@ function megaFasonHTML() {
     const tiles = FASON_PAGES.map((f) => `
         <a class="wl-mega__tile wl-mega__tile--photo" href="${f.href}">
             <img data-src="${MEDIA_DIR}${f.img}" alt="" width="800" height="600" decoding="async">
-            <span class="wl-mega__count">${f.letter}</span>
             <strong class="wl-mega__title">${f.title}</strong>
             <span class="wl-mega__desc">${f.desc}</span>
-            <span class="wl-mega__go" aria-hidden="true">${icon('arrow-right')}</span>
         </a>`).join('');
     return `
     <div class="wl-mega" id="mega-fason" data-panel="fason">
         <div class="wl-wrap wl-mega__inner">
             <div class="wl-mega__head">
-                <span class="wl-eyebrow">C · D · Fason üretim</span>
-                <p class="wl-mega__lead">Markanız, bizim üretimimiz</p>
-                <p class="wl-mega__note">Aerosol ve sıvı ürünlerde formülden ambalaja, kendi markanız için üretim.</p>
-                <a class="wl-link" href="markani-olustur.html">Etiket stüdyosunu aç ${icon('arrow-right')}</a>
+                <p class="wl-mega__lead">Fason üretim</p>
+                <p class="wl-mega__note">Aerosol ve sıvı ürünlerinizi kendi markanızla üretiyoruz.</p>
+                <a class="wl-link" href="iletisim.html?konu=aerosol-fason#iletisim-formu">Teklif isteyin ${icon('arrow-right')}</a>
             </div>
             <div class="wl-mega__tiles">${tiles}
                 <a class="wl-mega__tile wl-mega__tile--studio" href="markani-olustur.html">
-                    <span class="wl-mega__count">Etiket stüdyosu</span>
-                    <strong class="wl-mega__title">Kendi markanı oluştur</strong>
-                    <span class="wl-mega__desc">Ambalajı seç, etiketini tasarla, başvurunu aynı sayfadan gönder.</span>
+                    <strong class="wl-mega__title">Etiket stüdyosu</strong>
+                    <span class="wl-mega__desc">Ambalajınızı seçin, etiketinizi deneyin.</span>
                     ${icon('can', 'wl-mega__icon')}
-                    <span class="wl-mega__go" aria-hidden="true">${icon('arrow-right')}</span>
                 </a>
             </div>
         </div>
@@ -806,15 +800,15 @@ function activeGroup(active) {
 function navHTML(active) {
     const group = activeGroup(active);
     const cur = (on) => (on ? ' is-active" aria-current="page' : '');
-    const mega = (key, letter, label, href, on) => `
-            <li><a class="wl-nav__item${on ? ' is-active' : ''}" href="${href}" data-mega="${key}" aria-expanded="false" aria-controls="mega-${key}"><span class="wl-nav__key">${letter}</span>${label}${icon('chevron-down', 'wl-nav__chev')}</a></li>`;
+    const mega = (key, label, href, on) => `
+            <li><a class="wl-nav__item${on ? ' is-active' : ''}" href="${href}" data-mega="${key}" aria-expanded="false" aria-controls="mega-${key}">${label}${icon('chevron-down', 'wl-nav__chev')}</a></li>`;
     const fasonOn = ['aerosol-fason', 'sivi-fason', 'markani'].includes(active);
     return `
 <header class="wl-nav" id="wx-nav">
     <div class="wl-wrap wl-nav__bar">
         <a class="wl-nav__logo" href="index.html" aria-label="Wellax anasayfa">${logoHTML()}</a>
         <nav class="wl-nav__menu" aria-label="Ana menü">
-            <ul>${mega('aerosol', 'A', 'Aerosol', 'urunler.html?cat=aerosol', group === 'aerosol')}${mega('sivi', 'B', 'Sıvı', 'urunler.html?cat=sivi', group === 'sivi')}${mega('fason', 'C·D', 'Fason üretim', 'aerosol-fason-uretim.html', fasonOn)}
+            <ul>${mega('aerosol', 'Aerosol ürünler', 'urunler.html?cat=aerosol', group === 'aerosol')}${mega('sivi', 'Sıvı ürünler', 'urunler.html?cat=sivi', group === 'sivi')}${mega('fason', 'Fason üretim', 'aerosol-fason-uretim.html', fasonOn)}
                 <li><a class="wl-nav__item${cur(active === 'hakkimizda')}" href="hakkimizda.html">Hakkımızda</a></li>
                 <li><a class="wl-nav__item${cur(active === 'destek')}" href="destek.html">Destek</a></li>
                 <li><a class="wl-nav__item${cur(active === 'iletisim')}" href="iletisim.html">İletişim</a></li>
@@ -822,7 +816,6 @@ function navHTML(active) {
         </nav>
         <div class="wl-nav__end">
             <a class="wl-nav__icon" href="urunler.html#ara" aria-label="Ürün ara">${icon('search')}</a>
-            <a class="wl-nav__phone" href="${PHONE_HREF}">${icon('phone')}<span>${PHONE_LABEL}</span></a>
             <button type="button" class="wl-btn wl-btn--sm wl-nav__cta" data-contact="Teklif talebi">Teklif al</button>
             <button type="button" class="wl-nav__burger" id="wx-burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="wx-drawer"><span></span><span></span></button>
         </div>
@@ -845,11 +838,11 @@ function drawerHTML(active) {
         const open = group === g.key;
         return `
         <div class="wl-drawer__group${open ? ' is-open' : ''}">
-            <button type="button" class="wl-drawer__link" aria-expanded="${open}" data-drawer-toggle><span class="wl-drawer__key">${g.letter}</span>${escapeHTML(g.title)}${icon('chevron-down', 'wl-drawer__chev')}</button>
+            <button type="button" class="wl-drawer__link" aria-expanded="${open}" data-drawer-toggle>${escapeHTML(g.title)}${icon('chevron-down', 'wl-drawer__chev')}</button>
             <div class="wl-drawer__subs">${subs}</div>
         </div>`;
     };
-    const link = (href, key, letter, label) => `<a class="wl-drawer__link${active === key ? ' is-active' : ''}" href="${href}"${active === key ? ' aria-current="page"' : ''}>${letter ? `<span class="wl-drawer__key">${letter}</span>` : ''}${label}${icon('arrow-right', 'wl-drawer__arrow')}</a>`;
+    const link = (href, key, label) => `<a class="wl-drawer__link${active === key ? ' is-active' : ''}" href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}${icon('arrow-right', 'wl-drawer__arrow')}</a>`;
     return `
 <div class="wl-drawer" id="wx-drawer" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true">
     <div class="wl-drawer__top">
@@ -858,15 +851,15 @@ function drawerHTML(active) {
     </div>
     <nav class="wl-drawer__nav" aria-label="Mobil menü">
         ${GROUPS.map(groupBlock).join('')}
-        ${FASON_PAGES.map((f) => link(f.href, f.key, f.letter, f.title)).join('')}
-        ${link('markani-olustur.html', 'markani', '', 'Etiket stüdyosu')}
-        ${link('hakkimizda.html', 'hakkimizda', '', 'Hakkımızda')}
-        ${link('destek.html', 'destek', '', 'Destek')}
-        ${link('iletisim.html', 'iletisim', '', 'İletişim')}
+        ${FASON_PAGES.map((f) => link(f.href, f.key, f.title)).join('')}
+        ${link('markani-olustur.html', 'markani', 'Etiket stüdyosu')}
+        ${link('hakkimizda.html', 'hakkimizda', 'Hakkımızda')}
+        ${link('destek.html', 'destek', 'Destek')}
+        ${link('iletisim.html', 'iletisim', 'İletişim')}
     </nav>
     <div class="wl-drawer__foot">
         <a class="wl-drawer__phone" href="${PHONE_HREF}">${icon('phone')}<span>${PHONE_LABEL}</span></a>
-        <button type="button" class="wl-btn wl-btn--light wl-btn--block" data-contact="Teklif talebi">Teklif al</button>
+        <button type="button" class="wl-btn wl-btn--block" data-contact="Teklif talebi">Teklif al</button>
     </div>
 </div>`;
 }
@@ -877,34 +870,24 @@ function footerHTML() {
         + `<a href="urunler.html?cat=${g.key}">Tümü (${countProducts(g.key)})</a>`;
     return `
 <footer class="wl-foot">
-    <div class="wl-wrap">
-        <div class="wl-foot__cta">
-            <p class="wl-foot__claim">Fabrikadan <span class="wl-outline">rafa</span>, profesyonel bakım.</p>
-            <div class="wl-foot__btns">
-                <button type="button" class="wl-btn wl-btn--light" data-contact="Teklif talebi">Teklif al ${icon('arrow-right')}</button>
-                <a class="wl-btn wl-btn--ghost" href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu</a>
+    <div class="wl-wrap wl-foot__grid">
+        <div class="wl-foot__brand">
+            <a href="index.html" aria-label="Wellax anasayfa">${logoHTML('Wellax', true)}</a>
+            <p>Aerosol ve sıvı araç bakım ürünleri. 20 yıldır kendi tesisimizde, %100 yerli üretim.</p>
+            <div class="wl-foot__contact">
+                <span>${escapeHTML(CONTACT.hq.address)}</span>
+                <a href="${PHONE_HREF}">${PHONE_LABEL}</a>
+                <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>
+                <span>${escapeHTML(CONTACT.hours)}</span>
             </div>
         </div>
-        <div class="wl-foot__cols">
-            ${GROUPS.map((g) => col(`<span>${g.letter}</span>${escapeHTML(g.title)}`, groupLinks(g))).join('')}
-            ${col('<span>C·D</span>Fason üretim', FASON_PAGES.map((f) => `<a href="${f.href}">${f.title}</a>`).join('') + '<a href="markani-olustur.html">Etiket stüdyosu</a>')}
-            ${col('Kurumsal', '<a href="hakkimizda.html">Hakkımızda</a><a href="destek.html">Destek ve teknik bilgi</a><a href="iletisim.html">İletişim</a><a href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik</a>')}
-            ${col('İletişim', `<p>${escapeHTML(CONTACT.hq.address)}</p><a href="${PHONE_HREF}">${PHONE_LABEL}</a>${CONTACT.groups.map((g) => `<a href="mailto:${g.email}">${g.email}</a>`).join('')}<small>${escapeHTML(CONTACT.hours)}</small>`)}
-        </div>
-    </div>
-    <div class="wl-foot__mark" aria-hidden="true">
-        <svg viewBox="0 0 1857 665" focusable="false">
-            <defs>
-                <linearGradient id="foot-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#9aa0a8" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
-                <mask id="foot-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1857" height="665"><image href="assets/brand/wellax-script-letters.svg" x="0" y="0" width="1857" height="665"/></mask>
-            </defs>
-            <rect width="1857" height="665" fill="url(#foot-chrome)" mask="url(#foot-logo-mask)"/>
-        </svg>
+        ${GROUPS.map((g) => col(escapeHTML(g.title), groupLinks(g))).join('')}
+        ${col('Fason üretim', FASON_PAGES.map((f) => `<a href="${f.href}">${f.title}</a>`).join('') + '<a href="markani-olustur.html">Etiket stüdyosu</a>')}
+        ${col('Kurumsal', '<a href="hakkimizda.html">Hakkımızda</a><a href="destek.html">Destek</a><a href="iletisim.html">İletişim</a><a href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu</a>')}
     </div>
     <div class="wl-wrap wl-foot__bottom">
-        <span>© 2026 Wellax. Tüm hakları saklıdır.</span>
         <img src="assets/yerli-uretim.png" alt="Yerli Üretim" width="111" height="44" loading="lazy">
-        <span>%100 yerli üretim</span>
+        <span>© 2026 Wellax. Tüm hakları saklıdır.</span>
     </div>
 </footer>`;
 }
@@ -918,9 +901,8 @@ function modalHTML() {
 <div class="wl-modal" id="wx-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title" aria-hidden="true">
     <div class="wl-modal__panel">
         <button type="button" class="wl-modal__close" data-modal-close aria-label="Kapat">${icon('x')}</button>
-        <p class="wl-eyebrow">Wellax · teklif ve bilgi</p>
         <h2 class="wl-modal__title" id="cm-title">Teklif talebi</h2>
-        <p class="wl-modal__lead">Bilgilerinizi yazın; talebiniz ilgili ekibin e-posta adresine hazırlanır.</p>
+        <p class="wl-modal__lead">Bilgilerinizi yazın, talebiniz ilgili ekibin e-posta adresine hazırlansın.</p>
         <form class="wl-form" id="cm-form" data-mail-form novalidate>
             <div class="wl-form__row">
                 <div class="wl-field"><label for="cm-name">Ad soyad</label><input id="cm-name" name="name" type="text" required autocomplete="name"></div>
@@ -1026,7 +1008,6 @@ function handleInlineFormSubmit(event) { handleMailFormSubmit(event); }
 function initNav() {
     const nav = document.getElementById('wx-nav');
     if (!nav) return;
-    const overlay = document.body.getAttribute('data-nav') === 'overlay';
     const scrim = document.getElementById('wl-scrim');
     const drawer = document.getElementById('wx-drawer');
     const burger = document.getElementById('wx-burger');
@@ -1092,12 +1073,11 @@ function initNav() {
     const sync = () => {
         ticking = false;
         const y = window.scrollY;
-        nav.classList.toggle('is-top', overlay && y < 24 && !openKey);
-        nav.classList.toggle('is-solid', !overlay || y >= 24 || !!openKey);
         // hide while reading down the page, come back on the way up
         const hide = y > 520 && y > lastY + 4 && !openKey && !document.body.classList.contains('is-locked');
         if (hide) nav.classList.add('is-hidden');
         else if (y < lastY - 4 || y < 520) nav.classList.remove('is-hidden');
+        document.documentElement.classList.toggle('wl-nav-hidden', nav.classList.contains('is-hidden'));
         lastY = y;
         if (totop) totop.classList.toggle('is-visible', y > 700);
     };
@@ -1151,123 +1131,6 @@ function initNav() {
     if (totop) totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 }
 
-function initGlass() {
-    // category tiles and step tops get a glass pane here; on product cards the slanted frame
-    // itself is the glass (wellax.css, .wx-card__frame)
-    document.querySelectorAll('.wx-tile, .wx-step__top').forEach((el) => {
-        if (!el.querySelector(':scope > .wx-glass')) el.insertAdjacentHTML('beforeend', '<span class="wx-glass" aria-hidden="true"></span>');
-    });
-}
-
-/* ---------------------------------------------------------------------
-   Başlıklar en fazla iki satır: h1-h3 ya da poster yazısı üç veya daha
-   çok satıra kırılacaksa yazı boyutu iki satıra sığana kadar küçülür
-   (CSS boyutunun en az %55'i). Ölçüm, başlığın bölünmemiş gizli bir
-   kopyasında yapılır; GSAP SplitText satırlara bölmüş olsa da sonuç
-   aynıdır. İlk ölçüm sayfanın kendi betikleri çizdikten hemen sonra, GSAP
-   gelmeden yapılır; yazı tipleri yüklenince ve pencere genişliği
-   değişince yinelenir (SplitText kendi bölmesini bundan sonra yapar).
-   --------------------------------------------------------------------- */
-const FIT_SEL = 'main h1, main h2, main h3, main .t-poster';
-const FIT_SKIP = '.wx-poster__word, .wx-lineup__word, .wx-cta__word, [data-fit="off"]';
-const fitSource = new WeakMap();
-const fitBase = new WeakMap();
-
-// distinct line boxes of the visible text (sr-only text is a 1 px box: left out)
-function visualLines(el) {
-    const tops = [];
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-        if (!n.textContent.trim() || n.parentElement.closest('.sr-only')) continue;
-        const range = document.createRange();
-        range.selectNodeContents(n);
-        for (const r of range.getClientRects()) {
-            if (r.width >= 1 && !tops.some((t) => Math.abs(t - r.top) < r.height * 0.5)) tops.push(r.top);
-        }
-    }
-    return tops.length;
-}
-
-function fitHeading(el) {
-    if (el.matches(FIT_SKIP)) return;
-    const split = !!el.querySelector('.wx-line');
-    if (!split) fitSource.set(el, el.innerHTML); // not split: the live markup is the source
-    const source = fitSource.get(el);
-    if (source == null) return;
-    const was = el.style.fontSize;
-    applyFit(el, source);
-    // lines split by wellax-motion.js at the old size are split again at the new one
-    if (split && el.style.fontSize !== was && el._wxSplit) el._wxSplit.split();
-}
-
-function applyFit(el, source) {
-    el.style.removeProperty('font-size');
-    const cs = getComputedStyle(el);
-    const base = parseFloat(cs.fontSize);
-    if (!base || cs.display === 'none' || el.getBoundingClientRect().width < 2) return;
-    fitBase.set(el, base);
-    // a hidden copy beside it: same container, same inherited styles, same width
-    const probe = el.cloneNode(false);
-    probe.removeAttribute('id');
-    probe.setAttribute('aria-hidden', 'true');
-    probe.innerHTML = source;
-    probe.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-    Object.assign(probe.style, { position: 'absolute', left: '0', top: '0', width: cs.width, margin: '0', visibility: 'hidden', pointerEvents: 'none', animation: 'none', transition: 'none' });
-    el.after(probe);
-    const lines = (px) => { probe.style.fontSize = `${px}px`; return visualLines(probe); };
-    let size = base;
-    if (lines(base) > 2) {
-        let lo = Math.max(14, base * 0.55);
-        let hi = base;
-        if (lines(lo) <= 2) {
-            for (let i = 0; i < 8; i++) {
-                const mid = (lo + hi) / 2;
-                if (lines(mid) > 2) hi = mid; else lo = mid;
-            }
-        }
-        size = lo;
-    }
-    probe.remove();
-    if (size < base) el.style.fontSize = `${Math.floor(size * 10) / 10}px`;
-}
-
-function fitHeadings(root) {
-    (root || document).querySelectorAll(FIT_SEL).forEach(fitHeading);
-}
-
-// One step smaller (3 %, not below the floor). GSAP SplitText can break a line a hair earlier than
-// the browser does; wellax-motion.js calls this when its split of a fitted heading has three lines
-// and splits again. False for headings the fit does not manage and at the floor.
-function fitStep(el) {
-    const base = fitBase.get(el);
-    if (!base) return false;
-    const floor = Math.max(14, base * 0.55);
-    const now = parseFloat(getComputedStyle(el).fontSize);
-    if (!(now > floor + 0.1)) return false;
-    el.style.fontSize = `${Math.max(floor, Math.floor(now * 0.97 * 10) / 10)}px`;
-    return true;
-}
-
-function initHeadingFit() {
-    window.wxFitHeadings = fitHeadings;
-    window.wxFitHeading = fitHeading;
-    window.wxFitStep = fitStep;
-    // after the page's own inline script has drawn its content, before GSAP can split a line
-    Promise.resolve().then(() => fitHeadings());
-    if (document.fonts) {
-        document.fonts.addEventListener('loadingdone', () => fitHeadings());
-        document.fonts.ready.then(() => fitHeadings());
-    }
-    // in the resize event itself, so the splits that follow (on the width change) use the new size
-    let vw = window.innerWidth;
-    window.addEventListener('resize', () => {
-        if (window.innerWidth === vw) return;
-        vw = window.innerWidth;
-        fitHeadings();
-    });
-    document.addEventListener('wx:render', (e) => fitHeadings(e.detail && e.detail.grid));
-}
-
 /* ---------------------------------------------------------------------
    SSS: soru açılırken ve kapanırken yükseklik yumuşakça değişir, cevap
    hafifçe belirir. Klavye (Enter, Boşluk) aynı tıklama yolundan geçer;
@@ -1318,37 +1181,6 @@ function initFaq() {
     });
 }
 
-/* ---------------------------------------------------------------------
-   Aurora: siyah bölümlerin arkasında yavaşça kayan beyaz ve gümüş ışık.
-   Ekranda olmayan bölümlerde animasyon durur.
-   --------------------------------------------------------------------- */
-function initAurora() {
-    const hosts = document.querySelectorAll('.sec--ink, .wx-phead, .wx-lineup, .wx-cta, .wx-foot');
-    hosts.forEach((el) => {
-        if (el.querySelector(':scope > .wx-aurora')) return;
-        el.insertAdjacentHTML('afterbegin', '<div class="wx-aurora" aria-hidden="true"><i></i><i></i><i></i></div>');
-        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-        if (getComputedStyle(el).isolation !== 'isolate') el.style.isolation = 'isolate';
-    });
-    const layers = document.querySelectorAll('.wx-aurora');
-    if (!('IntersectionObserver' in window)) { layers.forEach((a) => a.classList.add('is-live')); return; }
-    const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => entry.target.classList.toggle('is-live', entry.isIntersecting));
-    }, { rootMargin: '120px 0px' });
-    layers.forEach((a) => io.observe(a));
-}
-
-function initReveal() {
-    const els = document.querySelectorAll('.reveal:not(.is-in)');
-    if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
-    const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
-        });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    els.forEach((el) => io.observe(el));
-}
-
 function syncCountLabels() {
     document.querySelectorAll('[data-wx-count]').forEach((el) => {
         el.textContent = String(countProducts(el.getAttribute('data-wx-count')));
@@ -1357,7 +1189,6 @@ function syncCountLabels() {
 
 function initWellaxShell(activePage) {
     document.documentElement.classList.add('js');
-    const legacy = document.body.classList.contains('is-legacy');   // the label studio page keeps its v3 sections
     const navMount = document.getElementById('wx-nav-mount');
     const footMount = document.getElementById('wx-footer-mount');
     if (navMount) navMount.outerHTML = navHTML(activePage);
@@ -1369,11 +1200,6 @@ function initWellaxShell(activePage) {
     syncCountLabels();
     initNav();
     initFaq();
-    if (legacy) {
-        initGlass();
-        initAurora();
-        initHeadingFit();
-    }
 
     // Teklif formu penceresi: data-contact="Başlık" (+ data-contact-message, data-topic)
     const modal = document.getElementById('wx-modal');
@@ -1393,9 +1219,6 @@ function initWellaxShell(activePage) {
         const f = e.target.closest && e.target.closest('.wl-field.is-invalid');
         if (f && String(e.target.value || '').trim()) f.classList.remove('is-invalid');
     });
-
-    // v3 reveals belong to wellax-motion.js (label studio page); v4 pages reveal in site.js
-    if (legacy && typeof window.loadWellaxMotion !== 'function') initReveal();
 
     // smooth in-page scrolling once the page has settled (see html.wx-smooth in the CSS)
     const smooth = () => setTimeout(() => document.documentElement.classList.add('wx-smooth'), 0);

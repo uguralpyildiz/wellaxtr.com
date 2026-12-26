@@ -8,7 +8,7 @@
     <base href="/">
     <title>Sayfa bulunamadı (404) | Wellax</title>
     <meta name="description" content="Aradığınız sayfa bulunamadı. Wellax profesyonel araç bakım ürünleri için anasayfaya, ürün kataloğuna ya da iletişim sayfasına göz atın.">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#ffffff">
     <!-- SEO:START (bu blok _seo/build.py ile üretilir; elle değiştirmeyin, betiği yeniden çalıştırın) -->
     <meta name="robots" content="noindex, follow">
     <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -18,59 +18,35 @@
     <!-- SEO:END -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site.css?v=1">
-    <style>
-        .wx-404 { min-height: min(100svh, 1000px); display: flex; flex-direction: column; justify-content: flex-end; }
-        .wx-404__code {
-            display: block;
-            font-size: clamp(110px, 15vw, 220px);
-            line-height: .78;
-            color: transparent;
-            -webkit-text-stroke: 2px rgba(255, 255, 255, .26);
-            margin: 0 0 clamp(14px, 1.6vw, 22px) -.04em;
-            user-select: none;
-        }
-        .wx-404__code b { color: #fff; -webkit-text-stroke: 0; font-weight: inherit; }
-        /* geniş ekranda başlık tek satır: butonlar ilk ekranda kalsın */
-        .wx-404 .wx-phead__title { --fit: 9.6; }
-        @media (min-width: 760px) { .wx-404 .wx-phead__title { --fit: 16; } }
-        .wx-404__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 3.4vw, 44px); }
-        .wx-404__cats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 4px; margin-top: clamp(30px, 3.6vw, 48px); }
-        .wx-404__cats .t-label { color: var(--steel); margin-right: 10px; }
-        .wx-404__cats a.wx-chip { transition: color .2s; }
-        .wx-404__cats a.wx-chip:hover { color: var(--ink); }
-        .wx-404__cats a.wx-chip:hover::before { background: #fff; }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css?v=2">
     <script>(function(h){h.classList.add('js');setTimeout(function(){if(!h.classList.contains('wl-ready'))h.classList.add('wl-noreveal')},3500)})(document.documentElement);</script>
 </head>
-<body data-nav="overlay">
+<body>
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <div id="wx-nav-mount"></div>
 
 <main id="main">
 
-    <header class="wl-phead wl-phead--tall wl-dark wl-404" aria-labelledby="page-title">
-        <div class="wl-phead__media" aria-hidden="true"><img src="assets/media/fabrika/depo.webp" srcset="assets/media/fabrika/depo-800.webp 800w, assets/media/fabrika/depo.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" decoding="async"></div>
-        <span class="wl-bgword" aria-hidden="true">404</span>
-        <div class="wl-wrap wl-phead__inner">
+    <header class="wl-phead wl-404" aria-labelledby="page-title">
+        <div class="wl-wrap">
             <ol class="wx-crumbs wl-crumbs" aria-label="Sayfa yolu">
                 <li><a href="index.html">Anasayfa</a></li>
                 <li aria-current="page">Sayfa bulunamadı</li>
             </ol>
-            <p class="wl-eyebrow" data-rise>Hata 404</p>
-            <h1 class="wl-display" id="page-title"><span class="wl-split-line"><span>Sayfa</span></span><span class="wl-split-line"><span class="wl-outline" style="--d:.1s">bulunamadı</span></span></h1>
-            <p class="wl-lead" data-rise style="--d:.2s">Aradığınız sayfa taşınmış, adı değişmiş ya da hiç var olmamış olabilir. Aşağıdaki bağlantılarla devam edebilir ya da bize doğrudan ulaşabilirsiniz.</p>
-            <div class="wl-phead__btns" data-rise style="--d:.26s">
-                <a class="wl-btn wl-btn--light" href="index.html">Anasayfaya dön</a>
-                <a class="wl-btn wl-btn--ghost" href="urunler.html">Tüm ürünler</a>
+            <h1 class="wl-h1" id="page-title">Sayfa bulunamadı</h1>
+            <p class="wl-lead" style="margin-top:16px;max-width:60ch">Aradığınız sayfa taşınmış ya da adı değişmiş olabilir. Aşağıdaki bağlantılardan devam edebilir ya da bize ulaşabilirsiniz.</p>
+            <div class="wl-btns">
+                <a class="wl-btn" href="index.html">Anasayfaya dönün</a>
                 <a class="wl-btn wl-btn--ghost" href="iletisim.html">İletişim</a>
             </div>
-            <nav class="wl-404__groups" aria-label="Ürün grupları ve fason üretim" data-rise style="--d:.32s">
-                <a href="urunler.html?cat=aerosol"><b>A</b>Aerosol ürünler</a>
-                <a href="urunler.html?cat=sivi"><b>B</b>Sıvı ürünler</a>
-                <a href="aerosol-fason-uretim.html"><b>C</b>Aerosol fason üretim</a>
-                <a href="sivi-fason-uretim.html"><b>D</b>Sıvı fason üretim</a>
+            <nav aria-label="Ürün grupları ve fason üretim">
+                <ul class="wl-404__links">
+                    <li><a href="urunler.html?cat=aerosol">Aerosol ürünler <span data-icon="arrow-right"></span></a></li>
+                    <li><a href="urunler.html?cat=sivi">Sıvı ürünler <span data-icon="arrow-right"></span></a></li>
+                    <li><a href="aerosol-fason-uretim.html">Aerosol fason üretim <span data-icon="arrow-right"></span></a></li>
+                    <li><a href="sivi-fason-uretim.html">Sıvı fason üretim <span data-icon="arrow-right"></span></a></li>
+                </ul>
             </nav>
         </div>
     </header>
@@ -83,8 +59,8 @@
 // <base href="/"> yüzünden "#main" anasayfaya gitmesin: atlama bağlantısı bu adreste kalsın
 document.querySelector('.skip-link').setAttribute('href', location.pathname + location.search + '#main');
 </script>
-<script src="assets/wellax.js?v=13"></script>
-<script src="assets/site.js?v=1"></script>
+<script src="assets/wellax.js?v=14"></script>
+<script src="assets/site.js?v=2"></script>
 <script>initWellaxShell(''); initPage();</script>
 </body>
 </html>
