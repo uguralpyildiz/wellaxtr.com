@@ -1,0 +1,232 @@
+@charset "UTF-8";
+/* =====================================================================
+   WELLAX · Fason üretim başvurusu (markani-olustur.html)
+   site.css'ten sonra yüklenir; sitenin açık tasarımını kullanır (köşe 0,
+   büyük harf ve italik yok). Solda tesisten fotoğraf ve videolar
+   (.wl-slider, site.css ve site.js), sağda beş adımlı form
+   (wellax-brand.js); ambalaj kartlarındaki çizimler wellax-pack.js.
+   Sınıflar eski sayfadan kalan wx-own- önekini korur, çünkü betik bu
+   adlarla çalışır.
+   ===================================================================== */
+
+/* hidden always wins over the display of a component class */
+.wx-own-apply [hidden] { display: none !important; }
+
+.wx-own-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0 0 12px;
+    padding: 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+}
+.wx-own-tag { margin-left: 4px; color: var(--mute); font-size: 13px; font-weight: 400; }
+.wx-own-hint { color: var(--mute); font-size: 13.5px; line-height: 1.5; }
+.wx-own-textbtn {
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 500 14.5px/1.3 var(--font);
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: text-decoration-color .2s;
+}
+.wx-own-textbtn:hover { text-decoration-color: var(--ink); }
+
+/* =====================================================================
+   2 · Başvuru: beş adım tek kartta
+   ===================================================================== */
+/* source order = reading and tab order: slider, form, then phone and WhatsApp.
+   Wide screens: the slider stays in view beside the form while it is filled in. */
+.wx-own-apply { padding-top: 0; }
+.wx-own-apply__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-areas: "media card" "media talk";
+    grid-template-rows: auto 1fr;
+    gap: 28px clamp(32px, 4vw, 72px);
+    align-items: start;
+}
+.wx-own-apply__media { grid-area: media; align-self: stretch; min-width: 0; }
+.wx-own-apply__media .wl-slider { position: sticky; top: calc(var(--nav-h) + 24px); }
+.wx-own-apply .wl-slider__stage { aspect-ratio: 3 / 2; }
+.wx-own-card { grid-area: card; min-width: 0; padding: clamp(22px, 3vw, 44px); border: 1px solid var(--line); background: var(--bg); }
+.wx-own-talk { grid-area: talk; display: grid; justify-items: start; gap: 10px; padding-top: 22px; border-top: 1px solid var(--line-2); }
+.wx-own-talk h2 { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.wx-own-talk p { color: var(--mute); font-size: 14.5px; }
+.wx-own-talk__phone { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-size: clamp(22px, 2vw, 27px); font-weight: 600; letter-spacing: -.01em; transition: color .2s; }
+.wx-own-talk__phone .wx-ico { width: 22px; height: 22px; color: var(--mute); }
+.wx-own-talk__phone:hover { color: var(--ink-2); }
+.wx-own-talk .wl-btns { margin-top: 6px; }
+
+/* stacked: slider, form, then the phone; the slider a little wider than tall */
+@media (max-width: 1100px) {
+    .wx-own-apply__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "card" "talk"; grid-template-rows: none; }
+    .wx-own-apply__media .wl-slider { position: static; }
+    .wx-own-apply .wl-slider__stage { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 680px) {
+    .wx-own-apply .wl-slider__stage { aspect-ratio: 4 / 3; }
+}
+
+.wx-own-form { display: grid; gap: 28px; }
+.wx-own-form__top { display: grid; gap: 14px; }
+.wx-own-form__count { color: var(--mute); font-size: 14px; }
+.wx-own-form__countname { margin-left: 6px; color: var(--ink); font-weight: 500; }
+.wx-own-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.wx-own-steps li { display: grid; gap: 10px; color: var(--mute); font-size: 13px; line-height: 1.25; }
+.wx-own-steps li::before { content: ""; height: 3px; background: var(--line); transition: background-color .4s var(--ease); }
+.wx-own-steps li.is-done::before { background: var(--mute-2); }
+.wx-own-steps li.is-current { color: var(--ink); }
+.wx-own-steps li.is-current::before { background: var(--ink); }
+@media (max-width: 620px) {
+    .wx-own-steps__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+.wx-own-draft {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 18px;
+    padding: 4px 4px 4px 16px;
+    border-left: 3px solid var(--ink);
+    background: var(--alt);
+    color: var(--ink);
+    font-size: 14.5px;
+}
+
+.wx-own-step { display: grid; gap: 22px; min-width: 0; }
+.wx-own-step__h { color: var(--ink); font-size: clamp(22px, 2vw, 27px); font-weight: 600; line-height: 1.2; letter-spacing: -.018em; text-wrap: balance; }
+.wx-own-step__h:focus { outline: none; }
+.wx-own-step > .wx-own-hint { margin-top: -10px; }
+.wx-own-group { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.wx-own-group > .wx-own-legend { margin-bottom: 0; }
+.wx-own-group > .wx-own-hint { margin-top: -4px; }
+
+/* choice cards */
+.wx-own-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wx-own-opt {
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-content: start;
+    column-gap: 14px;
+    row-gap: 3px;
+    min-height: 56px;
+    padding: 16px 18px;
+    border: 1px solid var(--line-2);
+    background: var(--bg);
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.wx-own-opt--wide { grid-column: 1 / -1; }
+.wx-own-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wx-own-opt__box {
+    grid-row: 1 / span 2;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    border: 1.5px solid var(--mute-2);
+    background: var(--bg);
+    transition: background-color .15s, border-color .15s;
+}
+.wx-own-opt__t { color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.3; }
+.wx-own-opt__d { grid-column: 2; color: var(--mute); font-size: 14px; line-height: 1.45; }
+.wx-own-opt:hover { border-color: var(--mute-2); }
+.wx-own-opt:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.wx-own-opt:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wx-own-opt input:checked ~ .wx-own-opt__box, .wx-own-check input:checked ~ .wx-own-opt__box { border-color: var(--ink); background: var(--ink); }
+/* check mark and radio dot drawn in CSS */
+.wx-own-opt input[type="checkbox"]:checked ~ .wx-own-opt__box::after,
+.wx-own-check input:checked ~ .wx-own-opt__box::after {
+    content: "";
+    position: absolute;
+    left: 5.5px;
+    top: 1.5px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.wx-own-opt input[type="radio"]:checked ~ .wx-own-opt__box { background: var(--bg); }
+.wx-own-opt input[type="radio"]:checked ~ .wx-own-opt__box::after { content: ""; position: absolute; inset: 3.5px; background: var(--ink); }
+.wx-own-group.is-invalid .wx-own-opt { border-color: var(--ink); background: var(--alt); }
+
+/* container cards: a small blank container above the name */
+.wx-own-opts--pack { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.wx-own-opt--pack { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: end; row-gap: 8px; padding: 36px 8px 14px; text-align: center; }
+/* grid-row auto: an absolute box placed on grid lines would sit in that grid area, not in the card corner */
+.wx-own-opt--pack .wx-own-opt__box { position: absolute; top: 10px; left: 10px; grid-row: auto; width: 18px; height: 18px; margin: 0; }
+.wx-own-opt--pack .wx-own-opt__t { font-size: 14px; line-height: 1.25; }
+.wx-own-opt__art { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 74px; pointer-events: none; }
+.wx-own-opt__art .wxp { width: auto; max-width: 100%; height: calc(var(--k, .9) * 100%); }
+.wx-own-opt__art--none::before { content: ""; width: 34px; height: 58px; margin-bottom: 4px; border: 1.5px dashed var(--line-2); }
+@media (max-width: 760px) {
+    .wx-own-opts { grid-template-columns: minmax(0, 1fr); }
+    .wx-own-opts--pack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 400px) {
+    .wx-own-opts--pack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wx-own-opt { padding: 14px; }
+}
+
+.wx-own-req { color: var(--mute); }
+.wx-own-err { display: flex; align-items: flex-start; gap: 10px; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.45; }
+.wx-own-err::before { content: ""; flex: none; width: 3px; height: 1.1em; margin-top: .15em; background: currentColor; }
+.wx-own-form .wl-field input[aria-invalid="true"], .wx-own-form .wl-field select[aria-invalid="true"] { border-color: var(--ink); box-shadow: inset 4px 0 0 var(--ink); background: var(--alt); }
+.wx-own-form .wl-field .wx-own-hint { margin-top: -2px; }
+/* a message under one field of a row must not stretch the field beside it */
+.wx-own-form .wl-field { align-content: start; }
+
+.wx-own-consent { display: grid; gap: 8px; }
+.wx-own-check { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 14px; align-items: start; color: var(--ink); font-size: 15px; line-height: 1.5; cursor: pointer; }
+.wx-own-check input { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: 0; opacity: 0; cursor: pointer; }
+.wx-own-check .wx-own-opt__box { grid-row: auto; margin-top: 2px; }
+.wx-own-check input:focus-visible ~ .wx-own-opt__box { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wx-own-check__note { display: block; margin-top: 4px; color: var(--mute); font-size: 13.5px; }
+
+/* summary */
+.wx-own-sum { border-top: 1px solid var(--ink); }
+.wx-own-sum__block { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 14px 0 18px; border-bottom: 1px solid var(--line); }
+.wx-own-sum__block h3 { color: var(--ink); font-size: 15.5px; font-weight: 600; }
+.wx-own-sum__block dl { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(110px, .42fr) minmax(0, 1fr); gap: 6px 18px; margin: 0; font-size: 15px; line-height: 1.45; }
+.wx-own-sum__block dt { color: var(--mute); }
+.wx-own-sum__block dd { margin: 0; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.wx-own-sum__block dd.is-empty { color: var(--mute); font-weight: 400; }
+@media (max-width: 480px) {
+    .wx-own-sum__block dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .wx-own-sum__block dd + dt { margin-top: 8px; }
+}
+
+.wx-own-form__nav { padding-top: 4px; }
+.wx-own-form__nav .wl-btn { min-width: 160px; }
+
+/* success */
+.wx-own-done { display: grid; justify-items: start; gap: 20px; }
+.wx-own-done > p { max-width: 36em; color: var(--text); }
+.wx-own-done .wx-own-sum { width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+    .wx-own-step.is-entering, .wx-own-done.is-entering { animation: wx-own-in .45s var(--ease) both; }
+}
+@keyframes wx-own-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* =====================================================================
+   Forced colours: selection must not depend on backgrounds
+   ===================================================================== */
+@media (forced-colors: active) {
+    .wx-own-opt:has(input:checked) { outline: 2px solid Highlight; }
+    .wx-own-opt input:checked ~ .wx-own-opt__box, .wx-own-check input:checked ~ .wx-own-opt__box { background: Highlight; }
+    .wx-own-steps li::before { background: CanvasText; }
+    .wx-own-steps li.is-current::before { background: Highlight; }
+    .wl-slider__seg > span { background: Highlight; }
+}

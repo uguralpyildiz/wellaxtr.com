@@ -1,0 +1,823 @@
+/* =====================================================================
+   WELLAX: sayfa betikleri
+   Ana sayfa (video hero, aerosol ve sıvı vitrinleri, fason üretim, tesis
+   filmi, uygulama videoları, iletişim noktaları), ürün kataloğu, ürün
+   sayfası, iletişim sayfası ve başvuru sayfasının slider'ı. Ürün verisi, site kabuğu ve yardımcılar
+   assets/wellax.js içindedir; bu dosya ondan sonra yüklenir.
+   ===================================================================== */
+
+const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// reduced motion or data saver: no autoplaying video, the posters stay
+function quietMedia() {
+    return REDUCE_MOTION.matches || !!(navigator.connection && navigator.connection.saveData);
+}
+
+function groupOf(item) {
+    return GROUPS.find((g) => g.key === (item.group === 'sivi' ? 'sivi' : 'aerosol'));
+}
+
+// the catalog tab a product belongs to (liquids by their sub-group, aerosols by category)
+function subKeyOf(item) {
+    if (item.group === 'sivi') return item.sub && hasCatalogFilter(item.sub) ? item.sub : 'sivi';
+    return hasCatalogFilter(item.category) ? item.category : 'aerosol';
+}
+
+/* ---------------------------------------------------------------------
+   Ürün kartı: ürün, grubundaki en uzun ürüne göre gerçek boyunda durur
+   (wellax.js, sizeScale); 600 ml kutu 150 ml kutudan, 23 L bidon 5 L
+   bidondan büyük görünür. Gerçek oran yalnızca kartlarda kullanılır.
+   --------------------------------------------------------------------- */
+function productCardHTML(item, opts) {
+    const o = opts || {};
+    const vol = volumeLabel(item);
+    const badge = (item.badges || [])[0];
+    const Tag = o.tag || 'h3';
+    return `
+<article class="wl-pcard${o.current ? ' is-current' : ''}" data-id="${item.id}">
+    <div class="wl-pcard__stage">
+        ${badge ? `<span class="wl-pcard__badge">${escapeHTML(badge)}</span>` : ''}
+        ${(isTrio(item) ? trioFigHTML : figHTML)(item, { lazy: o.lazy !== false, shine: true })}
+    </div>
+    <div class="wl-pcard__body">
+        <div>
+            <${Tag} class="wl-pcard__name"><a href="${productHref(item)}" title="${escapeHTML(item.name)}">${escapeHTML(item.short)}</a></${Tag}>
+            <span class="wl-pcard__type">${escapeHTML(item.type)}</span>
+        </div>
+        ${vol ? `<span class="wl-pcard__vol">${escapeHTML(vol)}</span>` : ''}
+    </div>
+</article>`;
+}
+
+function cardGridHTML(items, opts) {
+    const o = opts || {};
+    return `<ul class="wl-grid${o.rail ? ' wl-grid--rail' : ''}">${items.map((p) => `<li>${productCardHTML(p, { current: o.current === p.id })}</li>`).join('')}</ul>`;
+}
+
+// wake lazy product pictures (cutSVG data-href) when their block comes near the screen
+function wakeWhenNear(el) {
+    if (!('IntersectionObserver' in window)) { wakeCuts(el); return; }
+    const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { wakeCuts(el); io.disconnect(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(el);
+}
+
+// home page: three large cards per group, <div data-showcase="aerosol"> (HOME_SHOWCASE_IDS)
+function initShowcase(root) {
+    (root || document).querySelectorAll('[data-showcase]').forEach((el) => {
+        const key = el.getAttribute('data-showcase');
+        const test = CATALOG_FILTERS[key] ? CATALOG_FILTERS[key].test : () => false;
+        const picks = HOME_SHOWCASE_IDS.map(getProduct).filter((p) => p && test(p));
+        const items = picks.concat(catalogProducts.filter((p) => test(p) && picks.indexOf(p) === -1)).slice(0, 3);
+        el.innerHTML = cardGridHTML(items, { rail: true });
+        wakeWhenNear(el);
+    });
+}
+
+// products side by side at one height (fason pages): <div data-props="17,31,14">
+function initProps(root) {
+    (root || document).querySelectorAll('[data-props]').forEach((el) => {
+        const items = el.getAttribute('data-props').split(',').map((x) => getProduct(Number(x))).filter(Boolean);
+        el.innerHTML = items.map((p) => figHTML(p, { lazy: true, shine: false, uniform: true })).join('');
+        el.setAttribute('style', `${el.getAttribute('style') ? el.getAttribute('style') + ';' : ''}${figRowStyle(items)}`);
+        wakeWhenNear(el);
+    });
+}
+
+/* ---------------------------------------------------------------------
+   İletişim noktaları: aerosol ve sıvı ürünler için ayrı e-posta, üretim
+   tesisi ve depo (CONTACT, wellax.js); yanında merkez ofis.
+   --------------------------------------------------------------------- */
+function contactRow(ico, label, value, href) {
+    const v = value
+        ? (href ? `<a href="${href}">${escapeHTML(value)}</a>` : escapeHTML(value))
+        : '<span class="is-pending">Adres bilgisi eklenecek</span>';
+    return `<div>${icon(ico)}<dt>${escapeHTML(label)}</dt><dd>${v}</dd></div>`;
+}
+
+function mapsHref(address) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+}
+
+function pointsHTML() {
+    const groupCard = (g, i) => `
+    <article class="wl-point" data-rise style="--d:${(i * 0.08).toFixed(2)}s">
+        <h3>${escapeHTML(g.title)}</h3>
+        <dl>
+            ${contactRow('mail', 'E-posta', g.email, `mailto:${g.email}`)}
+            ${g.sites.map((x) => contactRow(x.kind === 'Depo' ? 'warehouse' : 'factory', x.kind, x.address, x.address ? mapsHref(x.address) : '')).join('')}
+        </dl>
+        <div class="wl-point__foot">
+            <button type="button" class="wl-btn wl-btn--sm" data-contact="${escapeHTML(g.title)} hakkında talep" data-topic="${g.key}">Talep gönder</button>
+            <a class="wl-btn wl-btn--sm wl-btn--ghost" href="mailto:${g.email}">E-posta yaz</a>
+        </div>
+    </article>`;
+    const hq = `
+    <article class="wl-point" data-rise style="--d:.16s">
+        <h3>${escapeHTML(CONTACT.hq.title)}</h3>
+        <dl>
+            ${contactRow('map-pin', 'Adres', CONTACT.hq.address, mapsHref(CONTACT.hq.address))}
+            ${contactRow('phone', 'Telefon ve WhatsApp', PHONE_LABEL, PHONE_HREF)}
+            ${contactRow('mail', 'Genel bilgi ve bayilik', CONTACT.email, `mailto:${CONTACT.email}`)}
+            ${contactRow('factory', 'Fason üretim', CONTACT.fason.email, `mailto:${CONTACT.fason.email}`)}
+            ${contactRow('clock', 'Çalışma saatleri', CONTACT.hours)}
+        </dl>
+        <div class="wl-point__foot">
+            <a class="wl-btn wl-btn--sm" href="${PHONE_HREF}">Arayın</a>
+            <a class="wl-btn wl-btn--sm wl-btn--ghost" href="${mapsHref(CONTACT.hq.address)}" target="_blank" rel="noopener">Yol tarifi</a>
+        </div>
+    </article>`;
+    return CONTACT.groups.map(groupCard).join('') + hq;
+}
+
+function initPoints(root) {
+    (root || document).querySelectorAll('[data-points]').forEach((el) => { el.innerHTML = pointsHTML(); });
+}
+
+/* ---------------------------------------------------------------------
+   Videolar: aynı anda tek video sesli oynar
+   --------------------------------------------------------------------- */
+function pauseOtherVideos(except) {
+    document.querySelectorAll('[data-film] video, .wl-app video').forEach((v) => {
+        if (v !== except && !v.paused) v.pause();
+    });
+}
+
+// Hero: wide or tall cut by screen shape; pauses off screen, in a hidden tab, and for
+// reduced motion or data saver (then the poster stays until the visitor presses play)
+function initHero() {
+    const hero = document.querySelector('[data-hero]');
+    if (!hero) return;
+    const video = hero.querySelector('video');
+    const toggle = hero.querySelector('[data-hero-toggle]');
+    if (!video) return;
+    const tall = window.matchMedia('(max-aspect-ratio: 4/5)');
+    let userPaused = quietMedia();
+    let onScreen = true;
+
+    const source = () => video.getAttribute(tall.matches ? 'data-tall' : 'data-wide');
+    const load = () => {
+        const src = source();
+        if (src && video.getAttribute('src') !== src) { video.setAttribute('src', src); video.load(); }
+    };
+    const label = () => {
+        const paused = video.paused || userPaused;
+        hero.classList.toggle('is-paused', paused);
+        if (toggle) toggle.setAttribute('aria-label', paused ? 'Arka plan videosunu oynat' : 'Arka plan videosunu durdur');
+    };
+    const play = () => {
+        if (userPaused || !onScreen || document.hidden) return;
+        load();
+        const p = video.play();
+        if (p && p.catch) p.catch(() => label());
+    };
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    if (toggle) toggle.addEventListener('click', () => {
+        userPaused = !video.paused && !userPaused;
+        if (userPaused) video.pause(); else play();
+        label();
+    });
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            onScreen = entries[0].isIntersecting;
+            if (onScreen) play(); else video.pause();
+        }, { threshold: 0.05 }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else play(); });
+    const onShape = () => {
+        if (!video.getAttribute('src')) return;
+        const t = video.currentTime;
+        load();
+        video.addEventListener('loadedmetadata', () => { video.currentTime = t % (video.duration || 1); }, { once: true });
+        play();
+    };
+    if (tall.addEventListener) tall.addEventListener('change', onShape);
+    label();
+    play();
+}
+
+// muted loops that play only while on screen (the aerosol line)
+function initInviewVideos() {
+    const vids = document.querySelectorAll('[data-inview-video]');
+    if (!vids.length || quietMedia() || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting && !document.hidden) {
+            v.preload = 'auto';
+            const p = v.play();
+            if (p && p.catch) p.catch(() => {});
+        } else v.pause();
+    }), { threshold: 0.2 });
+    vids.forEach((v) => io.observe(v));
+}
+
+// factory film: a poster cover with a play button; the film then plays with its controls
+function initFilm() {
+    document.querySelectorAll('[data-film]').forEach((fig) => {
+        const video = fig.querySelector('video');
+        const cover = fig.querySelector('[data-film-play]');
+        if (!video || !cover) return;
+        cover.addEventListener('click', () => {
+            fig.classList.add('is-playing');
+            pauseOtherVideos(video);
+            const p = video.play();
+            if (p && p.catch) p.catch(() => {});
+            video.focus({ preventScroll: true });
+        });
+        video.addEventListener('play', () => { fig.classList.add('is-playing'); pauseOtherVideos(video); });
+        video.addEventListener('ended', () => fig.classList.remove('is-playing'));
+    });
+}
+
+// field videos: a muted preview under the mouse; the play button plays with sound and controls
+function initApps() {
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    document.querySelectorAll('.wl-app').forEach((card) => {
+        const video = card.querySelector('video');
+        const btn = card.querySelector('.wl-app__play');
+        if (!video || !btn) return;
+        video.controls = false;
+        let preview = false;
+        card.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'mouse' || !fine.matches || quietMedia() || card.classList.contains('is-playing')) return;
+            preview = true;
+            video.muted = true;
+            pauseOtherVideos(video);
+            const p = video.play();
+            if (p && p.catch) p.catch(() => {});
+        });
+        card.addEventListener('pointerleave', () => {
+            if (!preview) return;
+            preview = false;
+            video.pause();
+        });
+        btn.addEventListener('click', () => {
+            preview = false;
+            card.classList.add('is-playing');
+            video.muted = false;
+            video.controls = true;
+            pauseOtherVideos(video);
+            const p = video.play();
+            if (p && p.catch) p.catch(() => {});
+        });
+        video.addEventListener('play', () => { if (!preview) pauseOtherVideos(video); });
+        video.addEventListener('ended', () => {
+            card.classList.remove('is-playing');
+            video.controls = false;
+            video.currentTime = 0;
+        });
+    });
+}
+
+/* ---------------------------------------------------------------------
+   Slider (fason üretim başvurusu): fotoğraflar ve kısa videolar sırayla,
+   kendiliğinden geçer; sonuncudan sonra başa döner. Fotoğraf PHOTO_MS
+   kalır, video bir kez oynar. Ekranda değilken ve sekme gizliyken
+   bekler; durdur düğmesi kalıcı olarak durdurur (fareyle üzerine gelmek
+   durdurmaz: tıklanan video donmasın). Hareket azaltma ya da veri tasarrufunda
+   kendiliğinden geçmez, videolar posterde kalır (oynat düğmesi başlatır).
+   Videolar data-src'den yalnızca sırası gelince yüklenir, fotoğraflar ve
+   video posterleri (data-src, data-srcset, data-poster) bir önceki slayt
+   gösterilirken; ilk slaytın posteri hemen gelir. <figure> içinde
+   olmadıkları için _seo/build.py onları VideoObject saymaz.
+   --------------------------------------------------------------------- */
+function initSlider(root) {
+    const slides = Array.from(root.querySelectorAll('.wl-slide'));
+    const caps = Array.from(root.querySelectorAll('.wl-slider__cap'));
+    const segs = Array.from(root.querySelectorAll('.wl-slider__seg'));
+    const capsBox = root.querySelector('.wl-slider__caps');
+    const stage = root.querySelector('.wl-slider__stage');
+    const toggle = root.querySelector('[data-slider-toggle]');
+    const N = slides.length;
+    if (N < 2) return;
+    const PHOTO_MS = 6000;
+    const FADE_MS = 900;
+    const STALL_MS = 4000; // a video that has not started by then shows its poster for a photo's time
+    const holds = new Set(['away']); // why it waits: away (off screen), hidden (tab), user (stopped)
+    if (quietMedia()) holds.add('user');
+    const leaving = new Map();
+    let index = 0;
+    let elapsed = 0;
+    let last = 0;
+    let raf = 0;
+
+    const running = () => holds.size === 0;
+    const videoOf = (i) => slides[i].querySelector('video');
+    // pictures of a slide: on the slide before it, whatever the motion settings
+    function dress(i) {
+        slides[i].querySelectorAll('img[data-src]').forEach((el) => {
+            if (el.dataset.srcset) { el.srcset = el.dataset.srcset; el.removeAttribute('data-srcset'); }
+            el.src = el.dataset.src;
+            el.removeAttribute('data-src');
+        });
+        slides[i].querySelectorAll('video[data-poster]').forEach((el) => {
+            el.poster = el.dataset.poster;
+            el.removeAttribute('data-poster');
+        });
+    }
+    const asPhoto = (v) => !v || v.dataset.stalled === '1';
+    function load(i) {
+        const v = videoOf(i);
+        if (v && !v.getAttribute('src') && v.dataset.src) {
+            v.preload = 'auto';
+            v.src = v.dataset.src;
+        }
+    }
+    function play(v) {
+        load(slides.findIndex((s) => s.contains(v)));
+        const p = v.play();
+        if (p && p.catch) p.catch(() => { v.dataset.stalled = '1'; });
+    }
+    function fill(i, p) {
+        segs[i].style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(4));
+    }
+    function tick(t) {
+        raf = 0;
+        if (!running()) return;
+        const dt = last ? Math.min(t - last, 100) : 0;
+        last = t;
+        elapsed += dt;
+        const v = videoOf(index);
+        if (v && !asPhoto(v) && v.currentTime === 0 && elapsed > STALL_MS) v.dataset.stalled = '1';
+        if (asPhoto(v)) {
+            if (v && !v.paused) v.pause();
+            fill(index, elapsed / PHOTO_MS);
+            if (elapsed >= PHOTO_MS) { go(index + 1); return; }
+        } else {
+            fill(index, v.duration ? v.currentTime / v.duration : 0);
+        }
+        raf = requestAnimationFrame(tick);
+    }
+    function sync() {
+        const on = running();
+        root.classList.toggle('is-held', !on);
+        const v = videoOf(index);
+        if (on) {
+            if (v && !asPhoto(v)) play(v);
+            if (!quietMedia()) load((index + 1) % N);
+            last = 0;
+            if (!raf) raf = requestAnimationFrame(tick);
+        } else {
+            if (v) v.pause();
+            cancelAnimationFrame(raf);
+            raf = 0;
+        }
+        const stopped = holds.has('user');
+        toggle.setAttribute('aria-label', stopped ? 'Oynat' : 'Durdur');
+        toggle.innerHTML = icon(stopped ? 'play' : 'pause');
+        // announce slide changes only while it does not move on by itself
+        capsBox.setAttribute('aria-live', stopped ? 'polite' : 'off');
+    }
+    function hold(why, on) {
+        if (on === holds.has(why)) return;
+        if (on) holds.add(why); else holds.delete(why);
+        sync();
+    }
+    function go(i) {
+        const n = (i + N) % N;
+        if (n === index) return;
+        const prev = index;
+        index = n;
+        elapsed = 0;
+        last = 0;
+        // the old slide stays under the new one while it fades in, then rests (its video rewound)
+        clearTimeout(leaving.get(prev));
+        slides[prev].classList.remove('is-active');
+        slides[prev].classList.add('is-leaving');
+        leaving.set(prev, setTimeout(() => {
+            slides[prev].classList.remove('is-leaving');
+            const pv = videoOf(prev);
+            if (pv && prev !== index) { pv.pause(); if (pv.readyState) pv.currentTime = 0; }
+        }, FADE_MS));
+        clearTimeout(leaving.get(n));
+        slides[n].classList.remove('is-leaving');
+        slides[n].classList.add('is-active');
+        slides.forEach((s, j) => { if (j === n) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+        caps.forEach((c, j) => {
+            c.classList.toggle('is-active', j === n);
+            if (j === n) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+        });
+        segs.forEach((s, j) => {
+            fill(j, j < n ? 1 : 0);
+            if (j === n) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current');
+        });
+        dress(n);
+        dress((n + 1) % N);
+        const v = videoOf(n);
+        if (v) delete v.dataset.stalled; // a slow start last time gets another chance
+        if (v && v.readyState) v.currentTime = 0;
+        if (running() && v && !asPhoto(v)) play(v);
+        if (running() && !quietMedia()) load((n + 1) % N);
+        cancelAnimationFrame(raf);
+        raf = running() ? requestAnimationFrame(tick) : 0;
+    }
+
+    slides.forEach((s) => {
+        const v = s.querySelector('video');
+        if (v) v.addEventListener('ended', () => { if (slides[index] === s) go(index + 1); });
+    });
+    root.querySelector('[data-slider-prev]').addEventListener('click', () => go(index - 1));
+    root.querySelector('[data-slider-next]').addEventListener('click', () => go(index + 1));
+    segs.forEach((s, j) => s.addEventListener('click', () => go(j)));
+    toggle.addEventListener('click', () => hold('user', !holds.has('user')));
+    root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') go(index - 1);
+        else if (e.key === 'ArrowRight') go(index + 1);
+        else return;
+        e.preventDefault();
+    });
+    document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
+    // a sideways swipe on touch screens
+    let sx = null;
+    let sy = 0;
+    stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    stage.addEventListener('pointercancel', () => { sx = null; });
+    stage.addEventListener('pointerup', (e) => {
+        if (sx === null) return;
+        const dx = e.clientX - sx;
+        const dy = e.clientY - sy;
+        sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) go(index + (dx < 0 ? 1 : -1));
+    });
+    dress(0);
+    dress(1);
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => hold('away', !entries[entries.length - 1].isIntersecting), { threshold: 0.25 }).observe(root);
+    } else {
+        holds.delete('away');
+    }
+    sync();
+}
+
+function initSliders() {
+    document.querySelectorAll('[data-slider]').forEach(initSlider);
+}
+
+/* ---------------------------------------------------------------------
+   Hareket: bloklar ekrana girerken bir kez hafifçe yükselir; rakamlar
+   sayar. Hareket azaltmada hepsi durağandır.
+   --------------------------------------------------------------------- */
+function initRise() {
+    const els = document.querySelectorAll('[data-rise]');
+    if (REDUCE_MOTION.matches || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+    els.forEach((el) => io.observe(el));
+}
+
+function initCountUp() {
+    const els = Array.from(document.querySelectorAll('[data-count-up]')).filter((el) => /^\d+$/.test(el.textContent.trim()));
+    if (!els.length || REDUCE_MOTION.matches || !('IntersectionObserver' in window)) return;
+    const run = (el) => {
+        const to = Number(el.textContent.trim());
+        const t0 = performance.now();
+        const dur = 1300;
+        const step = (t) => {
+            const k = Math.min(1, (t - t0) / dur);
+            el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+            if (k < 1) requestAnimationFrame(step);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+    }), { threshold: 0.6 });
+    els.forEach((el) => io.observe(el));
+}
+
+/* ---------------------------------------------------------------------
+   E-posta bağlantıları ve canlı çalışma durumu
+   --------------------------------------------------------------------- */
+// <a data-mail="fason|aerosol|sivi|info">: adres CONTACT'tan gelir (tek yerden değişir)
+function mailOf(key) {
+    if (key === 'fason') return CONTACT.fason.email;
+    const g = CONTACT.groups.find((x) => x.key === key);
+    return g ? g.email : CONTACT.email;
+}
+
+function initMails() {
+    document.querySelectorAll('a[data-mail]').forEach((a) => {
+        const to = mailOf(a.getAttribute('data-mail'));
+        a.href = `mailto:${to}`;
+        if (a.textContent.indexOf('@') !== -1) a.textContent = to;
+    });
+}
+
+// "Şu an açığız, 18:00'e kadar" (İstanbul saatiyle, pazartesi-cuma 09:00-18:00).
+// Test: ?now=2026-12-15T10:30
+const WORK = { open: 9 * 60, close: 18 * 60, days: [1, 2, 3, 4, 5] };
+const DAY_NAMES = ['', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+
+function istanbulNow() {
+    const forced = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(new URLSearchParams(location.search).get('now') || '');
+    if (forced) {
+        const wd = new Date(Date.UTC(+forced[1], +forced[2] - 1, +forced[3])).getUTCDay();
+        return { day: wd === 0 ? 7 : wd, min: +forced[4] * 60 + +forced[5] };
+    }
+    const parts = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).forEach((p) => { parts[p.type] = p.value; });
+    const day = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[parts.weekday];
+    const min = (parseInt(parts.hour, 10) % 24) * 60 + parseInt(parts.minute, 10);
+    if (!day || Number.isNaN(min)) throw new Error('unreadable time');
+    return { day, min };
+}
+
+function workStatus(now) {
+    const workday = WORK.days.indexOf(now.day) !== -1;
+    if (workday && now.min >= WORK.open && now.min < WORK.close) return { open: true, state: 'Şu an açığız', detail: '18:00’e kadar' };
+    if (workday && now.min < WORK.open) return { open: false, state: 'Şu an kapalıyız', detail: 'Bugün 09:00’da açılıyoruz' };
+    let next = now.day;
+    let steps = 0;
+    do { next = (next % 7) + 1; steps += 1; } while (WORK.days.indexOf(next) === -1);
+    return { open: false, state: 'Şu an kapalıyız', detail: `${steps === 1 ? 'Yarın' : DAY_NAMES[next]} 09:00’da açılıyoruz` };
+}
+
+function paintStatus() {
+    let s;
+    try { s = workStatus(istanbulNow()); } catch (err) { return; } // the static text stays
+    document.querySelectorAll('[data-wx-status]').forEach((el) => {
+        el.setAttribute('data-state', s.open ? 'open' : 'closed');
+        const state = el.querySelector('[data-wx-status-state]');
+        const detail = el.querySelector('[data-wx-status-detail]');
+        if (state && state.textContent !== s.state) state.textContent = s.state;
+        if (detail && detail.textContent !== s.detail) detail.textContent = s.detail;
+    });
+}
+
+function initStatus() {
+    if (!document.querySelector('[data-wx-status]')) return;
+    paintStatus();
+    setTimeout(() => { paintStatus(); setInterval(paintStatus, 60000); }, 60500 - (Date.now() % 60000));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) paintStatus(); });
+}
+
+// shared by every page, after initWellaxShell()
+function initPage() {
+    document.documentElement.classList.add('wl-ready');
+    initMails();
+    initStatus();
+    initShowcase();
+    initProps();
+    initPoints();
+    initInviewVideos();
+    initFilm();
+    initApps();
+    initSliders();
+    initRise();
+    initCountUp();
+}
+
+/* ---------------------------------------------------------------------
+   Ana sayfa
+   --------------------------------------------------------------------- */
+function initHome() {
+    // eski bağlantılar: index.html?product=N → urun.html?id=N
+    const legacy = Number(new URLSearchParams(location.search).get('product'));
+    if (legacy && getProduct(legacy)) { location.replace(`urun.html?id=${legacy}`); return; }
+    initHero();
+    initPage();
+}
+
+/* ---------------------------------------------------------------------
+   Ürün kataloğu (urunler.html): ?cat=anahtar, ?q=arama, #ara arama kutusu
+   Filtresiz: aerosol ve sıvı grupları, alt gruplarına ayrılmış bölümler
+   halinde; kartlarda ürünler gerçek oranlarıyla durur.
+   --------------------------------------------------------------------- */
+function initCatalogPage() {
+    const root = document.getElementById('catalog-root');
+    if (!root) return;
+    const params = new URLSearchParams(location.search);
+    let cat = hasCatalogFilter(params.get('cat')) ? params.get('cat') : 'all';
+    let query = (params.get('q') || '').trim();
+    const input = document.getElementById('catalog-search');
+    const groupBar = document.querySelector('[data-cat-groups]');
+    const subBar = document.querySelector('[data-cat-subs]');
+    const countEl = document.querySelector('[data-cat-count]');
+    if (input) input.value = query;
+
+    const groupKey = (k) => (k === 'all' ? 'all' : (CATALOG_FILTERS[k].group || k));
+    const subHead = (k, n, Tag) => `
+            <div class="wl-catsub__head">
+                <${Tag} id="sub-${k}">${escapeHTML(CATALOG_FILTERS[k].label)}</${Tag}>
+                <small>${n} ürün</small>
+                <p>${escapeHTML((CATEGORY_INFO[k] || {}).desc || '')}</p>
+            </div>`;
+    const subSection = (k, items) => `
+        <section class="wl-catsub" aria-labelledby="sub-${k}">${subHead(k, items.length, 'h3')}
+            ${cardGridHTML(items)}
+        </section>`;
+    const groupSection = (g) => {
+        const items = catalogProducts.filter(CATALOG_FILTERS[g.key].test);
+        const subs = g.subs.map((k) => [k, items.filter(CATALOG_FILTERS[k].test)]).filter(([, list]) => list.length);
+        return `
+        <section class="wl-catgroup" id="grup-${g.key}" aria-labelledby="grp-${g.key}">
+            <div class="wl-catgroup__head">
+                <h2 class="wl-h2" id="grp-${g.key}">${escapeHTML(g.title)}</h2>
+                <span>${items.length} ürün</span>
+            </div>
+            ${subs.map(([k, list]) => subSection(k, list)).join('')}
+        </section>`;
+    };
+
+    function render(push) {
+        const g = groupKey(cat);
+        if (groupBar) groupBar.querySelectorAll('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === g)));
+        const grp = GROUPS.find((x) => x.key === g);
+        if (subBar) {
+            subBar.hidden = !grp;
+            subBar.innerHTML = grp
+                ? [grp.key].concat(grp.subs).map((k) => `<button type="button" class="wl-tab" data-cat="${k}" aria-pressed="${k === cat}">${k === grp.key ? 'Tümü' : escapeHTML(CATALOG_FILTERS[k].label)} <small>${countProducts(k)}</small></button>`).join('')
+                : '';
+        }
+        const tokens = searchTokens(query);
+        const test = CATALOG_FILTERS[cat].test;
+        const items = catalogProducts.filter((p) => test(p) && tokens.every((t) => productHaystack(p).includes(t)));
+        let html;
+        if (!items.length) {
+            html = `<div class="wl-empty"><p class="wl-h3">Sonuç bulunamadı</p><p>“${escapeHTML(query)}” için ${cat === 'all' ? '' : `${escapeHTML(CATALOG_FILTERS[cat].label)} içinde `}ürün bulamadık. Farklı bir kelime deneyin ya da bize sorun.</p><div class="wl-btns"><button type="button" class="wl-btn" data-cat-reset>Tüm ürünler</button><button type="button" class="wl-btn wl-btn--ghost" data-contact="Ürün sorusu" data-contact-message="${escapeHTML(query)}" data-topic="diger">Bize sorun</button></div></div>`;
+        } else if (tokens.length) {
+            html = `<section class="wl-catsub wl-catsub--solo" aria-labelledby="sub-search"><div class="wl-catsub__head"><h2 class="wl-h3" id="sub-search">“${escapeHTML(query)}” için sonuçlar</h2><small>${items.length} ürün</small></div>${cardGridHTML(items)}</section>`;
+        } else if (cat === 'all') {
+            html = GROUPS.map((x) => groupSection(x)).join('');
+        } else if (cat === g) {
+            html = groupSection(grp);
+        } else {
+            html = `<section class="wl-catsub wl-catsub--solo" aria-labelledby="sub-${cat}">${subHead(cat, items.length, 'h2')}${cardGridHTML(items)}</section>`;
+        }
+        root.innerHTML = html;
+        if (countEl) countEl.textContent = `${items.length} ürün`;
+        wakeWhenNear(root);
+        if (push) {
+            const u = new URL(location.href);
+            if (cat === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', cat);
+            if (query) u.searchParams.set('q', query); else u.searchParams.delete('q');
+            history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+    }
+
+    document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-cat]');
+        if (b && b.closest('.wl-catalog')) {
+            cat = b.getAttribute('data-cat');
+            render(true);
+            const top = document.getElementById('katalog');
+            if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: REDUCE_MOTION.matches ? 'auto' : 'smooth' });
+            return;
+        }
+        if (e.target.closest('[data-cat-reset]')) {
+            cat = 'all';
+            query = '';
+            if (input) input.value = '';
+            render(true);
+        }
+    });
+    if (input) {
+        let timer = 0;
+        input.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => { query = input.value.trim(); render(true); }, 140);
+        });
+        input.closest('form').addEventListener('submit', (e) => { e.preventDefault(); query = input.value.trim(); render(true); input.blur(); });
+        if (location.hash === '#ara') setTimeout(() => input.focus({ preventScroll: false }), 200);
+    }
+    render(false);
+}
+
+/* ---------------------------------------------------------------------
+   Ürün sayfası (urun.html?id=N): görsel, bilgiler, özellikler, kullanım
+   ve uyarılar; ardından aynı gruptan üç ürün kartı.
+   --------------------------------------------------------------------- */
+function productMissingHTML() {
+    return `
+    <section class="wl-phead">
+        <div class="wl-wrap">
+            <ol class="wx-crumbs wl-crumbs" aria-label="Sayfa yolu">
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="urunler.html">Ürünler</a></li>
+            </ol>
+            <h1 class="wl-h1">Ürün bulunamadı</h1>
+            <p class="wl-lead" style="margin-top:16px">Aradığınız ürün katalogdan kaldırılmış ya da bağlantı hatalı olabilir.</p>
+            <div class="wl-btns"><a class="wl-btn" href="urunler.html">Tüm ürünler ${icon('arrow-right')}</a></div>
+        </div>
+    </section>`;
+}
+
+function productPageHTML(item) {
+    const g = groupOf(item);
+    const sub = subKeyOf(item);
+    const subLabel = CATALOG_FILTERS[sub].label;
+    const images = (item.images || []).length;
+    const team = CONTACT.groups.find((x) => x.key === g.key) || CONTACT;
+    const waText = `Merhaba, ${item.name} hakkında bilgi ve fiyat almak istiyorum.`;
+    const specs = [['Ürün tipi', item.type]].concat(item.volume ? [['Hacim', item.volume]] : [])
+        .concat(item.dilution ? [['Seyreltme', item.dilution]] : [])
+        .concat((item.specs || []).filter((x) => x[0] !== 'Hacim' && x[0] !== 'Seyreltme'));
+    const thumbs = images > 1
+        ? `<div class="wl-prod__thumbs" role="group" aria-label="Ürün görselleri">${item.images.map((_, i) => `<button type="button" class="wl-prod__thumb" data-img="${i}" aria-pressed="${i === 0}" aria-label="Görsel ${i + 1}"><span class="wl-fig" style="--s:1;--ar:${cutRatio(item, i).toFixed(4)}">${cutSVG(item, { index: i, decorative: true, shine: false })}</span></button>`).join('')}</div>`
+        : '';
+    const related = catalogProducts.filter((p) => p.id !== item.id && subKeyOf(p) === sub)
+        .concat(catalogProducts.filter((p) => p.id !== item.id && subKeyOf(p) !== sub && groupOf(p) === g))
+        .slice(0, 3);
+    const cols = [
+        `<div class="wl-prod__col"><h2 class="wl-prod__h">Özellikler</h2><ul class="wl-checks">${(item.features || []).map((f) => `<li>${icon('check')}<span>${escapeHTML(f)}</span></li>`).join('')}</ul></div>`
+    ];
+    if (item.usage) cols.push(`<div class="wl-prod__col"><h2 class="wl-prod__h">Kullanım</h2><p>${escapeHTML(item.usage)}</p></div>`);
+    if (item.warn) cols.push(`<div class="wl-prod__col"><h2 class="wl-prod__h">Uyarılar</h2><p>${escapeHTML(item.warn)}</p></div>`);
+    if (!item.usage && !item.warn) cols.push(`<div class="wl-prod__col"><h2 class="wl-prod__h">Teknik bilgi</h2><p>Kullanım talimatı, güvenlik bilgi formu ve toplu alım koşulları için ekibimize yazın. Ürün etiketindeki talimatlara uyun.</p><p><button type="button" class="wl-link" data-contact="${escapeHTML(item.name)} teknik bilgi" data-topic="${g.key}">Teknik bilgi isteyin ${icon('arrow-right')}</button></p></div>`);
+    return `
+    <section class="wl-prod" aria-labelledby="prod-title">
+        <div class="wl-wrap">
+            <ol class="wx-crumbs wl-crumbs" aria-label="Sayfa yolu">
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="urunler.html">Ürünler</a></li>
+                <li><a href="urunler.html?cat=${g.key}">${escapeHTML(g.title)}</a></li>
+                <li><a href="urunler.html?cat=${sub}">${escapeHTML(subLabel)}</a></li>
+            </ol>
+            <div class="wl-prod__grid">
+                <div class="wl-prod__stage" data-stage>
+                    <div class="wl-prod__fig" data-main-fig>${figHTML(item, { size: 'lg', shine: true, decorative: false, uniform: true })}</div>
+                    ${thumbs}
+                </div>
+                <div class="wl-prod__info">
+                    <h1 class="wl-h1" id="prod-title">${escapeHTML(item.short)}</h1>
+                    <p class="wl-prod__name">${escapeHTML(item.name)}</p>
+                    <p class="wl-lead">${escapeHTML(item.summary)}</p>
+                    ${(item.badges || []).length ? `<div class="wl-prod__badges">${item.badges.map((b) => `<span class="wl-badge">${escapeHTML(b)}</span>`).join('')}</div>` : ''}
+                    <dl class="wl-prod__specs">${specs.map((x) => `<div><dt>${escapeHTML(x[0])}</dt><dd>${escapeHTML(x[1])}</dd></div>`).join('')}</dl>
+                    <div class="wl-btns">
+                        <button type="button" class="wl-btn" data-contact="${escapeHTML(item.name)}" data-contact-message="${escapeHTML(`${item.name} için fiyat ve teklif almak istiyorum.`)}" data-topic="${g.key}">Teklif iste</button>
+                        ${WHATSAPP_NUMBER ? `<a class="wl-btn wl-btn--ghost" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>` : ''}
+                    </div>
+                    <p class="wl-prod__note">${icon('factory')}<span>Wellax tesislerinde üretilir. Toptan ve bayi satışı için: <a href="mailto:${team.email}">${team.email}</a></span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="wl-sec wl-sec--alt" aria-label="Ürün bilgileri">
+        <div class="wl-wrap wl-prod__cols">${cols.join('')}</div>
+    </section>
+
+    ${related.length ? `
+    <section class="wl-sec" aria-labelledby="rel-title">
+        <div class="wl-wrap">
+            <div class="wl-head">
+                <div class="wl-head__text"><h2 class="wl-h2" id="rel-title">Benzer ürünler</h2></div>
+                <a class="wl-link" href="urunler.html?cat=${g.key}">Tüm ${g.title.toLocaleLowerCase('tr')} ${icon('arrow-right')}</a>
+            </div>
+            <div data-related>${cardGridHTML(related, { rail: true })}</div>
+        </div>
+    </section>` : ''}`;
+}
+
+function initProductPage() {
+    const root = document.getElementById('product-root');
+    if (!root) return;
+    const id = Number(new URLSearchParams(location.search).get('id'));
+    const item = getProduct(id);
+    if (!item) {
+        document.title = 'Ürün bulunamadı | Wellax';
+        root.innerHTML = productMissingHTML();
+        initPage();
+        return;
+    }
+    document.title = `${item.name} | Wellax`;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', `${item.name}: ${item.summary}`);
+    root.innerHTML = productPageHTML(item);
+
+    // more than one picture: the thumbnails swap the main one
+    const main = root.querySelector('[data-main-fig]');
+    root.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => {
+        const i = Number(b.getAttribute('data-img'));
+        main.innerHTML = `<span class="wl-fig" style="--s:1;--ar:${cutRatio(item, i).toFixed(4)}">${cutSVG(item, { index: i, size: 'lg', decorative: false })}</span>`;
+        root.querySelectorAll('[data-img]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    root.querySelectorAll('[data-related]').forEach(wakeWhenNear);
+    initPage();
+}
+
+/* ---------------------------------------------------------------------
+   İletişim sayfası: form konusu ?konu=anahtar ile seçili gelir
+   --------------------------------------------------------------------- */
+// eski bağlantıların ?konu= değerleri (bayilik, siparis, urun, fason, marka …) yeni konulara
+const TOPIC_ALIAS = {
+    bayi: 'bayilik', siparis: 'diger', 'sipariş': 'diger', toplu: 'diger', teklif: 'diger', toptan: 'diger',
+    urun: 'diger', 'ürün': 'diger', bilgi: 'diger', fason: 'aerosol-fason', dolum: 'aerosol-fason',
+    marka: 'aerosol-fason', 'markani-olustur': 'aerosol-fason', 'kendi-markan': 'aerosol-fason', 'private-label': 'aerosol-fason'
+};
+
+function initContactPage() {
+    const raw = (new URLSearchParams(location.search).get('konu') || '').toLocaleLowerCase('tr');
+    const topic = TOPIC_ALIAS[raw] || raw;
+    const sel = document.getElementById('cf-topic');
+    if (sel && topic && REQUEST_TOPICS.some((t) => t.key === topic)) sel.value = topic;
+    initPage();
+}

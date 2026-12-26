@@ -52,7 +52,9 @@
         var description = item.name + ': ' + item.summary;
         var images = (item.images || []).map(function (file) { return SITE + 'assets/products/' + file; });
         var filters = typeof CATALOG_FILTERS === 'object' ? CATALOG_FILTERS : {};
-        var category = filters[item.category] ? filters[item.category].label : '';
+        // sıvı ürünler katalogda alt gruplarıyla (yikama, jant, bakim) listelenir
+        var catKey = item.group === 'sivi' && item.sub && filters[item.sub] ? item.sub : item.category;
+        var category = filters[catKey] ? filters[catKey].label : '';
 
         upsertLink('canonical', url);
         upsertMeta('property', 'og:url', url);
@@ -93,7 +95,7 @@
         addJsonLd(product);
 
         var crumbs = [['Anasayfa', SITE], ['Ürünlerimiz', SITE + 'urunler.html']];
-        if (category) crumbs.push([category, SITE + 'urunler.html?cat=' + item.category]);
+        if (category) crumbs.push([category, SITE + 'urunler.html?cat=' + catKey]);
         crumbs.push([item.name, url]);
         addJsonLd({
             '@context': 'https://schema.org',
