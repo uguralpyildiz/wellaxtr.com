@@ -728,6 +728,19 @@ function figHTML(item, opts) {
     return `<span class="wl-fig${o.cls ? ' ' + o.cls : ''}" style="${figStyle(item, o.uniform)}">${cutSVG(item, { decorative: o.decorative !== false, lazy: o.lazy, size: o.size, shine: o.shine })}</span>`;
 }
 
+// Small containers (a 150 ml can beside 600 ml ones) stand in a group of three in product cards:
+// one in front, two behind and a little higher. Each can keeps its true size; the group fills the
+// card so a small product does not look lost. Only with true scale on, where they come out small.
+const TRIO_BELOW = 0.55;
+function isTrio(item) {
+    return SIZE_TRUE_SCALE && !!productSlug(item) && sizeScale(item) < TRIO_BELOW;
+}
+function trioFigHTML(item, opts) {
+    const o = opts || {};
+    const can = (side, shine) => `<span class="wl-trio__can wl-trio__can--${side}">${cutSVG(item, { decorative: true, lazy: o.lazy, size: o.size, shine })}</span>`;
+    return `<span class="wl-fig wl-fig--trio" style="${figStyle(item, false)}">${can('l', false)}${can('r', false)}${can('c', o.shine)}</span>`;
+}
+
 // a row of products at one height; --sumw (their widths in heights) lets the CSS fit the row to its box
 function figRowStyle(items) {
     return `--n:${items.length};--sumw:${items.reduce((a, p) => a + cutRatio(p), 0).toFixed(3)}`;
@@ -777,10 +790,10 @@ function megaFasonHTML() {
                 <a class="wl-link" href="iletisim.html?konu=aerosol-fason#iletisim-formu">Teklif isteyin ${icon('arrow-right')}</a>
             </div>
             <div class="wl-mega__tiles">${tiles}
-                <a class="wl-mega__tile wl-mega__tile--studio" href="markani-olustur.html">
-                    <strong class="wl-mega__title">Etiket stüdyosu</strong>
-                    <span class="wl-mega__desc">Ambalajınızı seçin, etiketinizi deneyin.</span>
-                    ${icon('can', 'wl-mega__icon')}
+                <a class="wl-mega__tile wl-mega__tile--photo" href="markani-olustur.html">
+                    <img data-src="${MEDIA_DIR}fabrika/ofis-800.webp" alt="" width="800" height="600" decoding="async">
+                    <strong class="wl-mega__title">Fason üretim başvurusu</strong>
+                    <span class="wl-mega__desc">Ürün, ambalaj ve adet bilgilerinizle başvurun</span>
                 </a>
             </div>
         </div>
@@ -825,12 +838,6 @@ function navHTML(active) {
 <div class="wl-scrim" id="wl-scrim" aria-hidden="true"></div>`;
 }
 
-// kept for the label studio page (markani-olustur.html), which still links to itself with it
-function brandButtonHTML(active, size) {
-    const on = active === 'markani';
-    return `<a class="wl-btn ${size || ''}${on ? ' is-active' : ''}" href="markani-olustur.html"${on ? ' aria-current="page"' : ''}>Kendi markanı oluştur</a>`;
-}
-
 function drawerHTML(active) {
     const group = activeGroup(active);
     const groupBlock = (g) => {
@@ -852,7 +859,7 @@ function drawerHTML(active) {
     <nav class="wl-drawer__nav" aria-label="Mobil menü">
         ${GROUPS.map(groupBlock).join('')}
         ${FASON_PAGES.map((f) => link(f.href, f.key, f.title)).join('')}
-        ${link('markani-olustur.html', 'markani', 'Etiket stüdyosu')}
+        ${link('markani-olustur.html', 'markani', 'Fason üretim başvurusu')}
         ${link('hakkimizda.html', 'hakkimizda', 'Hakkımızda')}
         ${link('destek.html', 'destek', 'Destek')}
         ${link('iletisim.html', 'iletisim', 'İletişim')}
@@ -882,7 +889,7 @@ function footerHTML() {
             </div>
         </div>
         ${GROUPS.map((g) => col(escapeHTML(g.title), groupLinks(g))).join('')}
-        ${col('Fason üretim', FASON_PAGES.map((f) => `<a href="${f.href}">${f.title}</a>`).join('') + '<a href="markani-olustur.html">Etiket stüdyosu</a>')}
+        ${col('Fason üretim', FASON_PAGES.map((f) => `<a href="${f.href}">${f.title}</a>`).join('') + '<a href="markani-olustur.html">Başvuru formu</a>')}
         ${col('Kurumsal', '<a href="hakkimizda.html">Hakkımızda</a><a href="destek.html">Destek</a><a href="iletisim.html">İletişim</a><a href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu</a>')}
     </div>
     <div class="wl-wrap wl-foot__bottom">

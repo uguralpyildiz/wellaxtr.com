@@ -18,8 +18,9 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
    revizyonu doğrudan repoda yapıldı; sahibinin yerel kopyasında yok. Yeni arşivde
    `assets/site.css`, `assets/site.js`, `assets/studio.css`, `assets/media/`, `assets/brand/`,
    `aerosol-fason-uretim.html` ya da `sivi-fason-uretim.html` yoksa, sayfalar yeniden
-   `assets/wellax.css` yüklüyorsa, `index.html`'de `data-hero` video herosu yoksa ya da sayfalar
-   koyu temaya dönmüşse üzerine yazmadan önce sor.
+   `assets/wellax.css` yüklüyorsa, `index.html`'de `data-hero` video herosu yoksa, sayfalar
+   koyu temaya dönmüşse ya da `markani-olustur.html`'de etiket stüdyosu (`#studyo`) yeniden
+   görünüyorsa üzerine yazmadan önce sor.
 4. `python3 _seo/build.py` çalıştır: SEO bloklarını (canonical, Open Graph, JSON-LD, ikonlar)
    yeniden yazar; `sitemap.xml`, `robots.txt`, `site.webmanifest` dosyalarını günceller. Yeni
    sayfaları, SSS'leri ve ürünleri kendisi bulur. İkinci çalıştırma hiçbir dosyayı değiştirmemeli.
@@ -45,23 +46,25 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - `<figure>` içinde `src`'li ve `poster`'lı `<video>` (ana sayfada tesis filmi `.wl-film` ve
   uygulama videoları `.wl-app`) VideoObject olarak işlenir: ad `.wx-gal__title`'dan, açıklama
   `aria-label`'dan, süre MP4 dosyasından, yayın tarihi dosyanın repoya girdiği günden okunur.
-  Arka plan videoları (hero, `data-inview-video`) bu kalıpta olmadığı için işlenmez.
+  Arka plan videoları (hero, `data-inview-video`) ve başvuru sayfasındaki slider videoları
+  (`<li>` içinde, `data-src` ile) bu kalıpta olmadığı için işlenmez.
 - Statik `<details>`/`<summary>` SSS (FAQPage) olarak okunur; SSS dışında `<details>` kullanılmaz.
 
 ## Tasarım notları
 
 - Açık tema (müşteri revizyonu, Aralık 2026): beyaz zemin, açık gri bölümler (`wl-sec--alt`),
   yazı ve dolu düğmeler koyu gri (`--ink` #2B2F34). Siyah ve kırmızı kullanılmaz; logonun
-  kendi siyahı ile etiket stüdyosundaki renk seçenekleri ürün görseli sayılır. `theme-color` ve
+  kendi siyahı ürün görseli sayılır. `theme-color` ve
   manifest renkleri `#ffffff`. Değişkenler `assets/site.css` başındaki `:root`'ta.
 - Müşterinin kuralları: köşe yarıçapı her yerde 0 (`*{border-radius:0 !important}`); büyük harf
   (uppercase) yazı yok, her şey normal yazım; italik yok (`em`, `i` düz yazılır); başlık
   üstünde küçük etiket (eyebrow) yok; kategorilerde A/B/C/D gibi harf ya da numara yok; uzun
   çizgi (em dash, en dash) yok, aralıklar kısa çizgiyle yazılır (09:00-18:00); font kalınlığı en
   çok 600; başlıklar en çok iki satır. Sade tut: aynı bilgiyi birden çok bölümde tekrarlama.
-- Yazı tipi Archivo, normal yazım. Sayfalar `Archivo:wght@300..700` yükler; etiket stüdyosu
-  ambalaj yazısını genişlik ekseniyle sığdırdığı için `Archivo:wdth,wght@62..125,100..900`.
-  Sınıf öneki `wl-`; `wx-` önekli sınıflar eski tasarımdan ve etiket stüdyosundan kalır.
+  Dekoratif piktogram (araba, bidon, tekne gibi) kullanılmaz; yalnız işlevsel küçük ikonlar
+  kalır (ok, arama, menü, oynat, telefon, WhatsApp).
+- Yazı tipi Archivo, normal yazım; bütün sayfalar `Archivo:wght@300..700` yükler.
+  Sınıf öneki `wl-`; `wx-` önekli sınıflar eski tasarımdan ve eski etiket stüdyosundan kalır.
 - Sıralama her yerde: aerosol, sıvı, aerosol fason üretim (`aerosol-fason-uretim.html`), sıvı
   fason üretim (`sivi-fason-uretim.html`); ekranda harf gösterilmez. Menü, alt bilgi, ana sayfa
   ve katalog bu sırayı izler; gruplar `GROUPS`, fason sayfaları `FASON_PAGES`
@@ -74,7 +77,10 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   göre gerçek oranda durur (`HEIGHT_MM`; `sizeScale()` aynı gruptaki en uzun ürüne göre; hacmi
   girilmemiş aerosollerde kategori varsayılanı `DEFAULT_ML`). Menü, ürün sayfası ve fason
   sayfalarında hepsi aynı boydadır (`figStyle(item, uniform)`). Müşteri kartlarda da "hepsi aynı
-  boyda" isterse `false` yapılır. Katalog ızgarası masaüstü ve tablette 3, telefonda 2 sütun;
+  boyda" isterse `false` yapılır. Küçük ambalajlar (`sizeScale() < TRIO_BELOW`, bugün 150 ml
+  klima bombaları) kartlarda üçlü durur: önde bir kutu, arkada biraz yukarıda iki kutu, her biri
+  gerçek boyunda (`isTrio()`, `trioFigHTML()`; tek kutu istenirse `TRIO_BELOW = 0`). Katalog
+  ızgarası masaüstü ve tablette 3, telefonda 2 sütun;
   üç kartlık sıralar (ana sayfa vitrini, benzer ürünler; `cardGridHTML(items, { rail: true })`)
   telefonda kaydırılan tek sıra olur. Yan yana ürün dizileri (`[data-props]`, fason sayfaları)
   kutuya sığmak için container query kullanır (`--sumw`, `--n`; `initProps()`).
@@ -91,18 +97,24 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   `hero.jpg`; tesis filmi `wellax-uretim-filmi.mp4`; aerosol hattı döngüsü `aerosol-hat.mp4`;
   uygulama videoları (`#uygulama-galerisi`) `hizli-cila`, `susuz-motor`, `motor-temizleme`.
   Fabrika fotoğrafları `assets/media/fabrika/*.webp` (her birinin `-800` küçük sürümü var).
+  Başvuru sayfası slider'ının kısa klipleri `assets/media/fason/` (`dolum`, `kapak`, `valf`,
+  `paketleme`: 800x600, 5 sn, sessiz, posterli; sahibin ham çekimlerinden HDR'den SDR'ye).
   Hero ve arka plan videoları yalnız ekrandayken oynar; uygulama videoları fareyle üzerine
   gelince sessiz önizlenir, oynat düğmesiyle sesli oynar; aynı anda tek video oynar. Hareket
   azaltma ya da veri tasarrufu açıksa kendiliğinden oynama yok, poster kalır.
-- Etiket stüdyosu (`markani-olustur.html`): `site.css` ve ardından yalnız bu sayfa için
-  `studio.css` yüklenir; ambalaj çizimi `wellax-pack.js`, stüdyo ve beş adımlı başvuru formu
-  `wellax-brand.js` (ambalajlar `env: 'light'`). Form öğelerinin kimlikleri (`id`) betiklere
-  bağlıdır, değiştirilmez. Fason sayfalarıyla tekrar eden bölümler (süreç, neden Wellax)
-  stüdyodan kaldırıldı. `wellax.css`, `wellax-brand.css`, `wellax-motion.js` (GSAP) ve
-  `wellax-pages.css/js` artık hiçbir sayfada yüklenmiyor; eski arşivler için repoda duruyor.
+- Fason üretim başvurusu (`markani-olustur.html`, adres eskisi gibi): etiket stüdyosu müşteri
+  isteğiyle kaldırıldı. Solda tesisten fotoğraf ve kliplerle kendiliğinden dönen slider
+  (`.wl-slider` site.css, `initSlider()` site.js; masaüstünde form doldurulurken yanında kalır),
+  sağda beş adımlı form (`wellax-brand.js`; ambalaj kartlarındaki etiketsiz çizimler
+  `wellax-pack.js`, `env: 'light'`). `site.css`'ten sonra yalnız bu sayfa için `studio.css`
+  yüklenir. Form öğelerinin kimlikleri (`id`) betiklere bağlıdır, değiştirilmez. Slider ekranda
+  değilken ve sekme gizliyken bekler, durdur düğmesiyle durur; hareket azaltma ya da veri
+  tasarrufunda kendiliğinden geçmez. Menü, çekmece ve ana sayfada adı "Fason üretim
+  başvurusu", alt bilgide "Başvuru formu". `wellax.css`, `wellax-brand.css`, `wellax-motion.js`
+  (GSAP) ve `wellax-pages.css/js` hiçbir sayfada yüklenmiyor; eski arşivler için repoda duruyor.
 - Hareket azaltma açıkken `site.css` geçişleri `transition: none` ile kapatır. `.01ms` süre
-  kullanılmaz: o zaman tüm özelliklere geçiş açılır ve `wellax-pack.js` etiket yazısını
-  sığdırırken eski genişliği ölçer (stüdyoda yazı taşar).
+  kullanılmaz: o zaman tüm özelliklere geçiş açılır ve ölçüm yapan betikler (`wellax-pack.js`)
+  eski değeri okur.
 - Logo: `assets/brand/` (kalkan `wellax-shield-144.png`, yazı logosu
   `wellax-script-letters.svg`). Menü, çekmece, alt bilgi ve form penceresindeki logoyu
   `logoHTML()` (`assets/wellax.js`) çizer. Alt bilginin son satırında önce "Yerli Üretim"

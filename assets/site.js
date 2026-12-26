@@ -2,7 +2,7 @@
    WELLAX: sayfa betikleri
    Ana sayfa (video hero, aerosol ve sıvı vitrinleri, fason üretim, tesis
    filmi, uygulama videoları, iletişim noktaları), ürün kataloğu, ürün
-   sayfası ve iletişim sayfası. Ürün verisi, site kabuğu ve yardımcılar
+   sayfası, iletişim sayfası ve başvuru sayfasının slider'ı. Ürün verisi, site kabuğu ve yardımcılar
    assets/wellax.js içindedir; bu dosya ondan sonra yüklenir.
    ===================================================================== */
 
@@ -37,7 +37,7 @@ function productCardHTML(item, opts) {
 <article class="wl-pcard${o.current ? ' is-current' : ''}" data-id="${item.id}">
     <div class="wl-pcard__stage">
         ${badge ? `<span class="wl-pcard__badge">${escapeHTML(badge)}</span>` : ''}
-        ${figHTML(item, { lazy: o.lazy !== false, shine: true })}
+        ${(isTrio(item) ? trioFigHTML : figHTML)(item, { lazy: o.lazy !== false, shine: true })}
     </div>
     <div class="wl-pcard__body">
         <div>
@@ -272,6 +272,190 @@ function initApps() {
 }
 
 /* ---------------------------------------------------------------------
+   Slider (fason üretim başvurusu): fotoğraflar ve kısa videolar sırayla,
+   kendiliğinden geçer; sonuncudan sonra başa döner. Fotoğraf PHOTO_MS
+   kalır, video bir kez oynar. Ekranda değilken ve sekme gizliyken
+   bekler; durdur düğmesi kalıcı olarak durdurur (fareyle üzerine gelmek
+   durdurmaz: tıklanan video donmasın). Hareket azaltma ya da veri tasarrufunda
+   kendiliğinden geçmez, videolar posterde kalır (oynat düğmesi başlatır).
+   Videolar data-src'den yalnızca sırası gelince yüklenir, fotoğraflar ve
+   video posterleri (data-src, data-srcset, data-poster) bir önceki slayt
+   gösterilirken; ilk slaytın posteri hemen gelir. <figure> içinde
+   olmadıkları için _seo/build.py onları VideoObject saymaz.
+   --------------------------------------------------------------------- */
+function initSlider(root) {
+    const slides = Array.from(root.querySelectorAll('.wl-slide'));
+    const caps = Array.from(root.querySelectorAll('.wl-slider__cap'));
+    const segs = Array.from(root.querySelectorAll('.wl-slider__seg'));
+    const capsBox = root.querySelector('.wl-slider__caps');
+    const stage = root.querySelector('.wl-slider__stage');
+    const toggle = root.querySelector('[data-slider-toggle]');
+    const N = slides.length;
+    if (N < 2) return;
+    const PHOTO_MS = 6000;
+    const FADE_MS = 900;
+    const STALL_MS = 4000; // a video that has not started by then shows its poster for a photo's time
+    const holds = new Set(['away']); // why it waits: away (off screen), hidden (tab), user (stopped)
+    if (quietMedia()) holds.add('user');
+    const leaving = new Map();
+    let index = 0;
+    let elapsed = 0;
+    let last = 0;
+    let raf = 0;
+
+    const running = () => holds.size === 0;
+    const videoOf = (i) => slides[i].querySelector('video');
+    // pictures of a slide: on the slide before it, whatever the motion settings
+    function dress(i) {
+        slides[i].querySelectorAll('img[data-src]').forEach((el) => {
+            if (el.dataset.srcset) { el.srcset = el.dataset.srcset; el.removeAttribute('data-srcset'); }
+            el.src = el.dataset.src;
+            el.removeAttribute('data-src');
+        });
+        slides[i].querySelectorAll('video[data-poster]').forEach((el) => {
+            el.poster = el.dataset.poster;
+            el.removeAttribute('data-poster');
+        });
+    }
+    const asPhoto = (v) => !v || v.dataset.stalled === '1';
+    function load(i) {
+        const v = videoOf(i);
+        if (v && !v.getAttribute('src') && v.dataset.src) {
+            v.preload = 'auto';
+            v.src = v.dataset.src;
+        }
+    }
+    function play(v) {
+        load(slides.findIndex((s) => s.contains(v)));
+        const p = v.play();
+        if (p && p.catch) p.catch(() => { v.dataset.stalled = '1'; });
+    }
+    function fill(i, p) {
+        segs[i].style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(4));
+    }
+    function tick(t) {
+        raf = 0;
+        if (!running()) return;
+        const dt = last ? Math.min(t - last, 100) : 0;
+        last = t;
+        elapsed += dt;
+        const v = videoOf(index);
+        if (v && !asPhoto(v) && v.currentTime === 0 && elapsed > STALL_MS) v.dataset.stalled = '1';
+        if (asPhoto(v)) {
+            if (v && !v.paused) v.pause();
+            fill(index, elapsed / PHOTO_MS);
+            if (elapsed >= PHOTO_MS) { go(index + 1); return; }
+        } else {
+            fill(index, v.duration ? v.currentTime / v.duration : 0);
+        }
+        raf = requestAnimationFrame(tick);
+    }
+    function sync() {
+        const on = running();
+        root.classList.toggle('is-held', !on);
+        const v = videoOf(index);
+        if (on) {
+            if (v && !asPhoto(v)) play(v);
+            if (!quietMedia()) load((index + 1) % N);
+            last = 0;
+            if (!raf) raf = requestAnimationFrame(tick);
+        } else {
+            if (v) v.pause();
+            cancelAnimationFrame(raf);
+            raf = 0;
+        }
+        const stopped = holds.has('user');
+        toggle.setAttribute('aria-label', stopped ? 'Oynat' : 'Durdur');
+        toggle.innerHTML = icon(stopped ? 'play' : 'pause');
+        // announce slide changes only while it does not move on by itself
+        capsBox.setAttribute('aria-live', stopped ? 'polite' : 'off');
+    }
+    function hold(why, on) {
+        if (on === holds.has(why)) return;
+        if (on) holds.add(why); else holds.delete(why);
+        sync();
+    }
+    function go(i) {
+        const n = (i + N) % N;
+        if (n === index) return;
+        const prev = index;
+        index = n;
+        elapsed = 0;
+        last = 0;
+        // the old slide stays under the new one while it fades in, then rests (its video rewound)
+        clearTimeout(leaving.get(prev));
+        slides[prev].classList.remove('is-active');
+        slides[prev].classList.add('is-leaving');
+        leaving.set(prev, setTimeout(() => {
+            slides[prev].classList.remove('is-leaving');
+            const pv = videoOf(prev);
+            if (pv && prev !== index) { pv.pause(); if (pv.readyState) pv.currentTime = 0; }
+        }, FADE_MS));
+        clearTimeout(leaving.get(n));
+        slides[n].classList.remove('is-leaving');
+        slides[n].classList.add('is-active');
+        slides.forEach((s, j) => { if (j === n) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+        caps.forEach((c, j) => {
+            c.classList.toggle('is-active', j === n);
+            if (j === n) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+        });
+        segs.forEach((s, j) => {
+            fill(j, j < n ? 1 : 0);
+            if (j === n) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current');
+        });
+        dress(n);
+        dress((n + 1) % N);
+        const v = videoOf(n);
+        if (v) delete v.dataset.stalled; // a slow start last time gets another chance
+        if (v && v.readyState) v.currentTime = 0;
+        if (running() && v && !asPhoto(v)) play(v);
+        if (running() && !quietMedia()) load((n + 1) % N);
+        cancelAnimationFrame(raf);
+        raf = running() ? requestAnimationFrame(tick) : 0;
+    }
+
+    slides.forEach((s) => {
+        const v = s.querySelector('video');
+        if (v) v.addEventListener('ended', () => { if (slides[index] === s) go(index + 1); });
+    });
+    root.querySelector('[data-slider-prev]').addEventListener('click', () => go(index - 1));
+    root.querySelector('[data-slider-next]').addEventListener('click', () => go(index + 1));
+    segs.forEach((s, j) => s.addEventListener('click', () => go(j)));
+    toggle.addEventListener('click', () => hold('user', !holds.has('user')));
+    root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') go(index - 1);
+        else if (e.key === 'ArrowRight') go(index + 1);
+        else return;
+        e.preventDefault();
+    });
+    document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
+    // a sideways swipe on touch screens
+    let sx = null;
+    let sy = 0;
+    stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    stage.addEventListener('pointercancel', () => { sx = null; });
+    stage.addEventListener('pointerup', (e) => {
+        if (sx === null) return;
+        const dx = e.clientX - sx;
+        const dy = e.clientY - sy;
+        sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) go(index + (dx < 0 ? 1 : -1));
+    });
+    dress(0);
+    dress(1);
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => hold('away', !entries[entries.length - 1].isIntersecting), { threshold: 0.25 }).observe(root);
+    } else {
+        holds.delete('away');
+    }
+    sync();
+}
+
+function initSliders() {
+    document.querySelectorAll('[data-slider]').forEach(initSlider);
+}
+
+/* ---------------------------------------------------------------------
    Hareket: bloklar ekrana girerken bir kez hafifçe yükselir; rakamlar
    sayar. Hareket azaltmada hepsi durağandır.
    --------------------------------------------------------------------- */
@@ -385,6 +569,7 @@ function initPage() {
     initInviewVideos();
     initFilm();
     initApps();
+    initSliders();
     initRise();
     initCountUp();
 }
