@@ -166,7 +166,7 @@ em, i, cite { font-style: normal; }
 /* ---------- logo ---------- */
 .wx-logo { display: inline-flex; align-items: center; gap: 10px; }
 .wx-logo__shield { height: 48px; width: auto; display: block; }
-.wx-logo__script { height: 28px; width: auto; display: block; filter: brightness(0) invert(.17); transition: filter .35s var(--ease); }
+.wx-logo__script { height: 35px; width: auto; display: block; filter: brightness(0) invert(.17); transition: filter .35s var(--ease); }
 
 /* ---------- top menu ---------- */
 .wl-nav { position: sticky; top: 0; z-index: 60; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--line); transition: background-color .35s var(--ease), border-color .35s var(--ease); }
@@ -696,7 +696,7 @@ a[href^="tel:"] { white-space: nowrap; }
     .wl-stat > span { font-size: 13.5px; }
     :root { --nav-h: 68px; }
     .wx-logo__shield { height: 40px; }
-    .wx-logo__script { height: 23px; }
+    .wx-logo__script { height: 29px; }
     .wl-nav__logo .wx-logo { gap: 10px; }
     .wl-nav__cta { display: none; }
     .wl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
