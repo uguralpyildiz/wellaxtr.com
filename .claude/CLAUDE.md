@@ -117,9 +117,11 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   yabancı etiketler rötuşlandı, fason markalı fotoğraf ve klipler (showroom, `hat-uzun`,
   `paletleme`, fason `dolum`/`valf`/`paketleme` klipleri) kaldırıldı, film yalnız temiz
   çekimlerle yeniden kurgulandı, uygulama videolarındaki plakalar bulanıklaştırıldı (öndeki
-  Wellax kutusu net bırakıldı). Sahibin doğruladığı iddialar: 20 yıllık sektör tecrübesi ve
-  üretim altyapısı, %100 yerli üretim. Ham fotoğraflardaki CF 589 pro bir kutu üretim
-  makinesidir, dolum makinesi diye adlandırılmaz.
+  Wellax kutusu net bırakıldı). Sahibin doğruladığı iddialar: 1975'ten beri sektörde (Aralık
+  2026'da "20 yıl" yerine istendi; sitede "20 yıl" yazılmaz) ve %100 yerli üretim. Tesisin
+  kendisinin 1975'ten beri var olduğu doğrulanmadı: "kendi tesisimizde" ile 1975 aynı cümlede
+  kullanılmaz. Rakam kutusundaki 1975 sayma animasyonu (`data-count-up`) almaz. Ham
+  fotoğraflardaki CF 589 pro bir kutu üretim makinesidir, dolum makinesi diye adlandırılmaz.
   Hero ve arka plan videoları yalnız ekrandayken oynar; uygulama videoları fareyle üzerine
   gelince sessiz önizlenir, oynat düğmesiyle sesli oynar; aynı anda tek video oynar. Hareket
   azaltma ya da veri tasarrufu açıksa kendiliğinden oynama yok, poster kalır.
