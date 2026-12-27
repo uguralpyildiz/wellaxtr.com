@@ -145,13 +145,15 @@ function pauseOtherVideos(except) {
 }
 
 // Hero: wide or tall cut by screen shape; pauses off screen, in a hidden tab, and for
-// reduced motion or data saver (then the poster stays until the visitor presses play)
+// reduced motion or data saver (then the poster stays until the visitor presses play).
+// The poster is a <picture> under the video, so the right image shows before any script.
 function initHero() {
     const hero = document.querySelector('[data-hero]');
     if (!hero) return;
     const video = hero.querySelector('video');
     const toggle = hero.querySelector('[data-hero-toggle]');
     if (!video) return;
+    const poster = hero.querySelector('.wl-hero__poster img');
     const tall = window.matchMedia('(max-aspect-ratio: 4/5)');
     let userPaused = quietMedia();
     let onScreen = true;
@@ -159,6 +161,9 @@ function initHero() {
     const source = () => video.getAttribute(tall.matches ? 'data-tall' : 'data-wide');
     const load = () => {
         const src = source();
+        // the same image as the video's own poster, for browsers that paint the video box early
+        const still = poster && poster.currentSrc;
+        if (still && video.getAttribute('poster') !== still) video.setAttribute('poster', still);
         if (src && video.getAttribute('src') !== src) { video.setAttribute('src', src); video.load(); }
     };
     const label = () => {

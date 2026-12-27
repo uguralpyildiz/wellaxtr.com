@@ -42,12 +42,16 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - `404.html` `<base href="/">` kullanır; GitHub Pages onu her eksik adreste 404 koduyla gösterir.
 - Favicon seti ve paylaşım görseli (`assets/og/wellax-og.jpg`, 1200x630) eski kalkanlı logodan
   (`assets/brand/wellax-shield.png`) ve sitenin kendi görsellerinden üretildi; logo değişirse
-  yeniden üretilmeli. JSON-LD'deki şirket logosu da bu kalkan dosyasıdır.
+  yeniden üretilmeli. Paylaşım görseli açık temada: solda logo ve normal yazımla "Profesyonel
+  araç bakım ürünleri", sağda ürünlerin kesik görselleri. JSON-LD'deki şirket logosu da bu
+  kalkan dosyasıdır.
 - `<figure>` içinde `src`'li ve `poster`'lı `<video>` (ana sayfada tesis filmi `.wl-film` ve
   uygulama videoları `.wl-app`) VideoObject olarak işlenir: ad `.wx-gal__title`'dan, açıklama
   `aria-label`'dan, süre MP4 dosyasından, yayın tarihi dosyanın repoya girdiği günden okunur.
   Arka plan videoları (hero, `data-inview-video`) ve başvuru sayfasındaki slider videoları
-  (`<li>` içinde, `data-src` ile) bu kalıpta olmadığı için işlenmez.
+  (`<li>` içinde, `data-src` ile) bu kalıpta olmadığı için işlenmez. VideoObject olan videoların
+  `src`'sine `?v=` eklenmez (`build.py` süreyi o yoldaki dosyadan okur); bu videolar
+  değiştirilince önbelleğin 10 dakikada yenilenmesi beklenir.
 - Statik `<details>`/`<summary>` SSS (FAQPage) olarak okunur; SSS dışında `<details>` kullanılmaz.
 
 ## Tasarım notları
@@ -93,18 +97,36 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - "Şu an açığız/kapalıyız" göstergesi (`[data-wx-status]`) İstanbul saatine göre `WORK`
   (`assets/site.js`) ile hesaplanır. Çalışma saati değişirse orada, `CONTACT.hours`'ta ve
   `ORGANIZATION`'da güncellenir. Denemek için adrese `?now=2026-12-28T10:30` eklenir.
-- Medya `assets/media/`: hero `hero-wide.mp4` (yatay) ve `hero-tall.mp4` (dikey ekran), poster
-  `hero.jpg`; tesis filmi `wellax-uretim-filmi.mp4`; aerosol hattı döngüsü `aerosol-hat.mp4`;
-  uygulama videoları (`#uygulama-galerisi`) `hizli-cila`, `susuz-motor`, `motor-temizleme`.
-  Fabrika fotoğrafları `assets/media/fabrika/*.webp` (her birinin `-800` küçük sürümü var).
-  Başvuru sayfası slider'ının kısa klipleri `assets/media/fason/` (`dolum`, `kapak`, `valf`,
-  `paketleme`: 800x600, 5 sn, sessiz, posterli; sahibin ham çekimlerinden HDR'den SDR'ye).
+- Ana sayfa herosu ekranı kaplar; menü hero üstündeyken şeffaftır (`.wl-nav.is-over`,
+  `initNav()`), aşağı inince beyaz zemine geçer ve kaydırırken hiç gizlenmez.
+- Medya `assets/media/`: hero `hero-wide.mp4` (yatay) ve `hero-tall.mp4` (dikey ekran), posterler
+  `hero.jpg` ve `hero-tall.jpg` (`<picture>` ekran oranına göre seçer). Bugünkü hero videosu
+  Pexels'ten ücretsiz lisanslı, geçici bir araç yıkama kurgusu; sahibi kendi çekimini
+  gönderince değiştirilecek. Hero arka plan videosu olduğu için `data-wide`/`data-tall`
+  adreslerinde `?v=` kullanılır. Tesis filmi `wellax-uretim-filmi.mp4` (31 sn; başlıklar normal
+  yazım, kapanış kartı açık renk); aerosol hattı döngüsü `aerosol-hat.mp4`; uygulama videoları
+  (`#uygulama-galerisi`) `hizli-cila`, `susuz-motor`, `motor-temizleme`. Hakkımızda'daki ürün
+  ailesi görseli `urun-ailesi-800.webp`, ürünlerin kesik görsellerinden gerçek oranlarıyla
+  dizildi. Fabrika fotoğrafları `assets/media/fabrika/*.webp` (her birinin `-800` küçük sürümü
+  var). Başvuru sayfası slider'ının kısa klipleri `assets/media/fason/` (`kapak`, `dolum-hatti`:
+  800x600, 5 sn, sessiz, posterli; sahibin ham çekimlerinden HDR'den SDR'ye).
+- Sitede yalnız Wellax ürünleri ve Wellax tesisi görünür: fason müşterilerin markaları, başka
+  markaların etiketleri, araç plakaları ve doğrulanmamış iddialar fotoğrafta, videoda ya da
+  metinde yer almaz. Sahibin ham çekimlerinin çoğunda fason markalar görünür; yeni fotoğraf ya da
+  video eklemeden önce kare kare bakılır. Aralık 2026 denetiminde fabrika fotoğraflarındaki
+  yabancı etiketler rötuşlandı, fason markalı fotoğraf ve klipler (showroom, `hat-uzun`,
+  `paletleme`, fason `dolum`/`valf`/`paketleme` klipleri) kaldırıldı, film yalnız temiz
+  çekimlerle yeniden kurgulandı, uygulama videolarındaki plakalar bulanıklaştırıldı (öndeki
+  Wellax kutusu net bırakıldı). Sahibin doğruladığı iddialar: 20 yıllık sektör tecrübesi ve
+  üretim altyapısı, %100 yerli üretim. Ham fotoğraflardaki CF 589 pro bir kutu üretim
+  makinesidir, dolum makinesi diye adlandırılmaz.
   Hero ve arka plan videoları yalnız ekrandayken oynar; uygulama videoları fareyle üzerine
   gelince sessiz önizlenir, oynat düğmesiyle sesli oynar; aynı anda tek video oynar. Hareket
   azaltma ya da veri tasarrufu açıksa kendiliğinden oynama yok, poster kalır.
 - Fason üretim başvurusu (`markani-olustur.html`, adres eskisi gibi): etiket stüdyosu müşteri
-  isteğiyle kaldırıldı. Solda tesisten fotoğraf ve kliplerle kendiliğinden dönen slider
-  (`.wl-slider` site.css, `initSlider()` site.js; masaüstünde form doldurulurken yanında kalır),
+  isteğiyle kaldırıldı. Solda tesisten fotoğraf ve kliplerle kendiliğinden dönen beş slaytlık
+  slider (kapak üretimi ve aerosol dolum hattı klip, laboratuvar, karışım tankları ve depo
+  fotoğraf; `.wl-slider` site.css, `initSlider()` site.js; masaüstünde form doldurulurken yanında kalır),
   sağda beş adımlı form (`wellax-brand.js`; ambalaj kartlarındaki etiketsiz çizimler
   `wellax-pack.js`, `env: 'light'`). `site.css`'ten sonra yalnız bu sayfa için `studio.css`
   yüklenir. Form öğelerinin kimlikleri (`id`) betiklere bağlıdır, değiştirilmez. Slider ekranda

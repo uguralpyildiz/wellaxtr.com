@@ -701,7 +701,7 @@ const MEDIA_DIR = 'assets/media/';
 
 const FASON_PAGES = [
     { key: 'aerosol-fason', title: 'Aerosol fason üretim', href: 'aerosol-fason-uretim.html',
-      desc: 'Markanız için formül, dolum, kapak ve etiket', img: 'fabrika/dolum-makinesi-800.webp' },
+      desc: 'Markanız için formül, dolum, kapak ve etiket', img: 'fabrika/dolum-hatti-800.webp' },
     { key: 'sivi-fason', title: 'Sıvı fason üretim', href: 'sivi-fason-uretim.html',
       desc: 'Markanız için 1 L, 5 L ve 23 L ambalajda üretim', img: 'fabrika/sivi-tank-800.webp' }
 ];
@@ -1024,8 +1024,10 @@ function initNav() {
     let openKey = '';
     let openTimer = 0;
     let closeTimer = 0;
-    let lastY = window.scrollY;
     let ticking = false;
+    // home page: the bar sits transparent over the full-screen video until the page moves
+    const hero = document.querySelector('[data-hero]');
+    const OVER_Y = 24;
 
     const panel = (key) => document.getElementById(`mega-${key}`);
     const wake = (p) => {
@@ -1077,15 +1079,12 @@ function initNav() {
     nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) setOpen(''); });
     scrim.addEventListener('click', () => setOpen(''));
 
+    // the bar always stays in view; over the hero it is transparent until the page is
+    // scrolled, a menu panel opens or the drawer is open
     const sync = () => {
         ticking = false;
         const y = window.scrollY;
-        // hide while reading down the page, come back on the way up
-        const hide = y > 520 && y > lastY + 4 && !openKey && !document.body.classList.contains('is-locked');
-        if (hide) nav.classList.add('is-hidden');
-        else if (y < lastY - 4 || y < 520) nav.classList.remove('is-hidden');
-        document.documentElement.classList.toggle('wl-nav-hidden', nav.classList.contains('is-hidden'));
-        lastY = y;
+        nav.classList.toggle('is-over', !!hero && y < OVER_Y && !openKey && !drawer.classList.contains('is-open'));
         if (totop) totop.classList.toggle('is-visible', y > 700);
     };
     const requestSync = () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } };
@@ -1100,6 +1099,7 @@ function initNav() {
         drawer.setAttribute('aria-hidden', 'false');
         burger.setAttribute('aria-expanded', 'true');
         document.body.classList.add('is-locked');
+        sync();
         setTimeout(() => document.getElementById('wx-drawer-close').focus(), 60);
     };
     const closeDrawer = () => {
@@ -1108,6 +1108,7 @@ function initNav() {
         drawer.setAttribute('aria-hidden', 'true');
         burger.setAttribute('aria-expanded', 'false');
         if (!document.getElementById('wx-modal').classList.contains('is-open')) document.body.classList.remove('is-locked');
+        sync();
         burger.focus();
     };
     burger.addEventListener('click', openDrawer);
