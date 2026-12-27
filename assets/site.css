@@ -166,13 +166,23 @@ em, i, cite { font-style: normal; }
 /* ---------- logo ---------- */
 .wx-logo { display: inline-flex; align-items: center; gap: 10px; }
 .wx-logo__shield { height: 40px; width: auto; display: block; }
-.wx-logo__script { height: 22px; width: auto; display: block; filter: brightness(0) invert(.17); }
+.wx-logo__script { height: 22px; width: auto; display: block; filter: brightness(0) invert(.17); transition: filter .35s var(--ease); }
 
 /* ---------- top menu ---------- */
-.wl-nav { position: sticky; top: 0; z-index: 60; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--line); transition: transform .35s var(--ease); }
+.wl-nav { position: sticky; top: 0; z-index: 60; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--line); transition: background-color .35s var(--ease), border-color .35s var(--ease); }
 @supports (backdrop-filter: blur(10px)) { .wl-nav { background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); } }
 .wl-nav.is-mega { background: #fff; }
-.wl-nav.is-hidden { transform: translateY(-100%); }
+/* over the full-screen video of the home page: no background, white logo and links;
+   scrolling, an open menu panel or the drawer bring the white bar back (initNav) */
+.wl-nav.is-over { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.wl-nav.is-over .wl-nav__item, .wl-nav.is-over .wl-nav__icon, .wl-nav.is-over .wl-nav__burger { color: #fff; }
+.wl-nav.is-over .wl-nav__chev { color: rgba(255, 255, 255, .72); }
+.wl-nav.is-over .wl-nav__item::after { background: #fff; }
+.wl-nav.is-over .wl-nav__icon:hover { background: rgba(255, 255, 255, .14); }
+.wl-nav.is-over .wl-nav__cta { background: #fff; border-color: #fff; color: var(--ink); }
+.wl-nav.is-over .wl-nav__cta:hover { background: rgba(255, 255, 255, .86); border-color: transparent; }
+.wl-nav.is-over .wx-logo__script { filter: none; }
+.wl-nav.is-over :focus-visible { outline-color: #fff; }
 .wl-nav__bar { display: flex; align-items: center; gap: 28px; height: var(--nav-h); }
 .wl-nav__logo { display: flex; flex: none; }
 .wl-nav__menu { flex: 1; min-width: 0; }
@@ -286,17 +296,26 @@ em, i, cite { font-style: normal; }
 .wl-totop .wx-ico { width: 20px; height: 20px; }
 
 /* ---------- home: video hero with a white text panel ---------- */
-.wl-hero { position: relative; height: clamp(560px, calc(100svh - var(--nav-h)), 860px); overflow: hidden; background: var(--tile); }
+/* full screen; pulled up under the sticky bar, which stays transparent over it */
+.wl-hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; margin-top: calc(-1 * var(--nav-h) - 1px); overflow: hidden; background: var(--ink); color: #fff; }
 .wl-hero__media { position: absolute; inset: 0; }
-.wl-hero__video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wl-hero__body { position: absolute; left: 0; right: 0; bottom: 0; }
-.wl-hero__panel { position: relative; width: min(640px, 100%); padding: clamp(32px, 3.6vw, 52px) clamp(32px, 4vw, 56px) 0 0; background: #fff; }
-.wl-hero__panel::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 50vw; background: #fff; }
-.wl-hero__title { font-size: clamp(38px, 4.6vw, 64px); }
-.wl-hero__lead { margin-top: 18px; }
-.wl-hero__btns { margin-top: 30px; }
-.wl-hero__toggle { position: absolute; right: var(--gut); bottom: 24px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: rgba(255, 255, 255, .92); color: var(--ink); transition: background .2s; }
-.wl-hero__toggle:hover { background: #fff; }
+.wl-hero__poster img, .wl-hero__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* shade: under the bar for the white links, and on the text side */
+.wl-hero__media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+    linear-gradient(180deg, rgba(43, 47, 52, .55) 0, rgba(43, 47, 52, 0) calc(var(--nav-h) + 110px)),
+    linear-gradient(90deg, rgba(43, 47, 52, .8) 0%, rgba(43, 47, 52, .55) 34%, rgba(43, 47, 52, .12) 66%, rgba(43, 47, 52, 0) 100%); }
+.wl-hero__body { position: absolute; inset: 0; display: flex; align-items: center; padding: var(--nav-h) 0 40px; }
+.wl-hero__panel { max-width: 760px; }
+.wl-hero__title { color: #fff; font-size: clamp(42px, 5.6vw, 84px); line-height: 1.02; text-wrap: balance; }
+.wl-hero__lead { max-width: 540px; margin-top: 22px; color: rgba(255, 255, 255, .86); }
+.wl-hero__btns { margin-top: 36px; }
+.wl-hero .wl-btn { background: #fff; border-color: #fff; color: var(--ink); }
+.wl-hero .wl-btn:hover { background: rgba(255, 255, 255, .86); border-color: transparent; }
+.wl-hero .wl-btn--ghost { background: transparent; border-color: rgba(255, 255, 255, .6); color: #fff; }
+.wl-hero .wl-btn--ghost:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
+.wl-hero :focus-visible { outline-color: #fff; }
+.wl-hero__toggle { position: absolute; right: var(--gut); bottom: 28px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 255, 255, .5); background: transparent; color: #fff; transition: background .2s, border-color .2s; }
+.wl-hero__toggle:hover { background: rgba(255, 255, 255, .14); border-color: #fff; }
 .wl-hero__toggle .wx-ico { width: 18px; height: 18px; }
 .wl-hero [data-when="play"], .wl-hero.is-paused [data-when="pause"] { display: none; }
 .wl-hero.is-paused [data-when="play"] { display: contents; }
@@ -423,7 +442,6 @@ a[href^="tel:"] { white-space: nowrap; }
 /* ---------- catalog ---------- */
 .wl-catbar { position: sticky; top: var(--nav-h); z-index: 30; background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: top .35s var(--ease); }
 @supports (backdrop-filter: blur(10px)) { .wl-catbar { background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } }
-.wl-nav-hidden .wl-catbar { top: 0; }
 .wl-catbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 12px; }
 .wl-seg { display: inline-flex; flex: none; border: 1px solid var(--line-2); }
 .wl-seg button { min-height: 42px; padding: 0 18px; border: 0; background: #fff; color: var(--text); font-size: 15px; font-weight: 500; white-space: nowrap; transition: background .2s, color .2s; }
@@ -649,12 +667,12 @@ a[href^="tel:"] { white-space: nowrap; }
     .wl-404__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-    .wl-hero { height: auto; overflow: visible; background: #fff; }
-    .wl-hero__media { position: relative; aspect-ratio: 4 / 5; max-height: 72svh; width: 100%; overflow: hidden; background: var(--tile); }
-    .wl-hero__body { position: static; }
-    .wl-hero__panel { width: auto; padding: 32px 0 0; }
-    .wl-hero__panel::before { display: none; }
-    .wl-hero__toggle { top: 16px; right: 16px; bottom: auto; }
+    .wl-hero__body { align-items: flex-end; padding-bottom: 44px; }
+    .wl-hero__title { font-size: clamp(38px, 9vw, 68px); }
+    .wl-hero__media::after { background:
+        linear-gradient(180deg, rgba(43, 47, 52, .55) 0, rgba(43, 47, 52, 0) calc(var(--nav-h) + 80px)),
+        linear-gradient(0deg, rgba(43, 47, 52, .86) 0%, rgba(43, 47, 52, .55) 38%, rgba(43, 47, 52, 0) 70%); }
+    .wl-hero__toggle { top: calc(var(--nav-h) + 12px); right: 16px; bottom: auto; }
     .wl-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wl-app--wide { grid-column: 1 / -1; }
     .wl-head { flex-direction: column; align-items: flex-start; }
