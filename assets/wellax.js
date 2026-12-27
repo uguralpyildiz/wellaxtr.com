@@ -880,7 +880,7 @@ function footerHTML() {
     <div class="wl-wrap wl-foot__grid">
         <div class="wl-foot__brand">
             <a href="index.html" aria-label="Wellax anasayfa">${logoHTML('Wellax', true)}</a>
-            <p>Aerosol ve sıvı araç bakım ürünleri. 20 yıldır kendi tesisimizde, %100 yerli üretim.</p>
+            <p>Aerosol ve sıvı araç bakım ürünleri. 1975'ten beri %100 yerli üretim.</p>
             <div class="wl-foot__contact">
                 <span>${escapeHTML(CONTACT.hq.address)}</span>
                 <a href="${PHONE_HREF}">${PHONE_LABEL}</a>

@@ -97,6 +97,12 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - "Şu an açığız/kapalıyız" göstergesi (`[data-wx-status]`) İstanbul saatine göre `WORK`
   (`assets/site.js`) ile hesaplanır. Çalışma saati değişirse orada, `CONTACT.hours`'ta ve
   `ORGANIZATION`'da güncellenir. Denemek için adrese `?now=2026-12-28T10:30` eklenir.
+- Sayfa genişliği `--wrap` 1680 px (Aralık 2026'da müşteri daha geniş istedi; önce 1320),
+  kenar boşluğu `--gut`; menü yüksekliği `--nav-h` 80 px, telefonda 68. Büyük görsellerin
+  `sizes` değeri bu genişliğe göre yazılır. Geniş ekranda tesis filmi (`.wl-film`) ekran
+  yüksekliğine sığsın diye `max-height` alır ve üstten kırpılır (`object-position` alta
+  hizalı; film başlıkları karenin altında, kapanış kartındaki kalkan üstten %26'da başlar,
+  kırpma en çok yaklaşık %21); ürün sayfasındaki kare sahne de ekran yüksekliğiyle sınırlıdır.
 - Ana sayfa herosu ekranı kaplar; menü hero üstündeyken şeffaftır (`.wl-nav.is-over`,
   `initNav()`), aşağı inince beyaz zemine geçer ve kaydırırken hiç gizlenmez.
 - Medya `assets/media/`: hero `hero-wide.mp4` (yatay) ve `hero-tall.mp4` (dikey ekran), posterler
@@ -117,9 +123,11 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   yabancı etiketler rötuşlandı, fason markalı fotoğraf ve klipler (showroom, `hat-uzun`,
   `paletleme`, fason `dolum`/`valf`/`paketleme` klipleri) kaldırıldı, film yalnız temiz
   çekimlerle yeniden kurgulandı, uygulama videolarındaki plakalar bulanıklaştırıldı (öndeki
-  Wellax kutusu net bırakıldı). Sahibin doğruladığı iddialar: 20 yıllık sektör tecrübesi ve
-  üretim altyapısı, %100 yerli üretim. Ham fotoğraflardaki CF 589 pro bir kutu üretim
-  makinesidir, dolum makinesi diye adlandırılmaz.
+  Wellax kutusu net bırakıldı). Sahibin doğruladığı iddialar: 1975'ten beri sektörde (Aralık
+  2026'da "20 yıl" yerine istendi; sitede "20 yıl" yazılmaz) ve %100 yerli üretim. Tesisin
+  kendisinin 1975'ten beri var olduğu doğrulanmadı: "kendi tesisimizde" ile 1975 aynı cümlede
+  kullanılmaz. Rakam kutusundaki 1975 sayma animasyonu (`data-count-up`) almaz. Ham
+  fotoğraflardaki CF 589 pro bir kutu üretim makinesidir, dolum makinesi diye adlandırılmaz.
   Hero ve arka plan videoları yalnız ekrandayken oynar; uygulama videoları fareyle üzerine
   gelince sessiz önizlenir, oynat düğmesiyle sesli oynar; aynı anda tek video oynar. Hareket
   azaltma ya da veri tasarrufu açıksa kendiliğinden oynama yok, poster kalır.
@@ -139,6 +147,8 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   eski değeri okur.
 - Logo: `assets/brand/` (kalkan `wellax-shield-144.png`, yazı logosu
   `wellax-script-letters.svg`). Menü, çekmece, alt bilgi ve form penceresindeki logoyu
-  `logoHTML()` (`assets/wellax.js`) çizer. Alt bilginin son satırında önce "Yerli Üretim"
-  rozeti, sonra telif yazısı gelir; sağdaki boşluk sabit "yukarı çık" düğmesi içindir.
+  `logoHTML()` (`assets/wellax.js`) çizer. Menüdeki logo müşteri isteğiyle Gyeon'daki boyutta
+  (yaklaşık 132x48): kalkan 48 px, yazı 28 px, telefonda 40/23; alt bilgide 44/24. Alt
+  bilginin son satırında önce "Yerli Üretim" rozeti, sonra telif yazısı gelir; sağdaki boşluk
+  sabit "yukarı çık" düğmesi içindir.
 - Değişen CSS/JS dosyasının sayfalardaki `?v=` numarası artırılır (GitHub Pages 10 dakika önbellekler).
