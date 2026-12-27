@@ -97,6 +97,12 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - "Şu an açığız/kapalıyız" göstergesi (`[data-wx-status]`) İstanbul saatine göre `WORK`
   (`assets/site.js`) ile hesaplanır. Çalışma saati değişirse orada, `CONTACT.hours`'ta ve
   `ORGANIZATION`'da güncellenir. Denemek için adrese `?now=2026-12-28T10:30` eklenir.
+- Sayfa genişliği `--wrap` 1680 px (Aralık 2026'da müşteri daha geniş istedi; önce 1320),
+  kenar boşluğu `--gut`; menü yüksekliği `--nav-h` 80 px, telefonda 68. Büyük görsellerin
+  `sizes` değeri bu genişliğe göre yazılır. Geniş ekranda tesis filmi (`.wl-film`) ekran
+  yüksekliğine sığsın diye `max-height` alır ve üstten kırpılır (`object-position` alta
+  hizalı; film başlıkları karenin altında, kapanış kartındaki kalkan üstten %26'da başlar,
+  kırpma en çok yaklaşık %21); ürün sayfasındaki kare sahne de ekran yüksekliğiyle sınırlıdır.
 - Ana sayfa herosu ekranı kaplar; menü hero üstündeyken şeffaftır (`.wl-nav.is-over`,
   `initNav()`), aşağı inince beyaz zemine geçer ve kaydırırken hiç gizlenmez.
 - Medya `assets/media/`: hero `hero-wide.mp4` (yatay) ve `hero-tall.mp4` (dikey ekran), posterler
@@ -141,6 +147,8 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   eski değeri okur.
 - Logo: `assets/brand/` (kalkan `wellax-shield-144.png`, yazı logosu
   `wellax-script-letters.svg`). Menü, çekmece, alt bilgi ve form penceresindeki logoyu
-  `logoHTML()` (`assets/wellax.js`) çizer. Alt bilginin son satırında önce "Yerli Üretim"
-  rozeti, sonra telif yazısı gelir; sağdaki boşluk sabit "yukarı çık" düğmesi içindir.
+  `logoHTML()` (`assets/wellax.js`) çizer. Menüdeki logo müşteri isteğiyle Gyeon'daki boyutta
+  (yaklaşık 132x48): kalkan 48 px, yazı 28 px, telefonda 40/23; alt bilgide 44/24. Alt
+  bilginin son satırında önce "Yerli Üretim" rozeti, sonra telif yazısı gelir; sağdaki boşluk
+  sabit "yukarı çık" düğmesi içindir.
 - Değişen CSS/JS dosyasının sayfalardaki `?v=` numarası artırılır (GitHub Pages 10 dakika önbellekler).
