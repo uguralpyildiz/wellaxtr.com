@@ -148,7 +148,7 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - Logo: `assets/brand/` (kalkan `wellax-shield-144.png`, yazı logosu
   `wellax-script-letters.svg`). Menü, çekmece, alt bilgi ve form penceresindeki logoyu
   `logoHTML()` (`assets/wellax.js`) çizer. Menüdeki logo müşteri isteğiyle Gyeon'daki boyutta
-  (yaklaşık 132x48): kalkan 48 px, yazı 28 px, telefonda 40/23; alt bilgide 44/24. Alt
+  (yaklaşık 151x48): kalkan 48 px, yazı 35 px, telefonda 40/29; alt bilgide 44/24. Alt
   bilginin son satırında önce "Yerli Üretim" rozeti, sonra telif yazısı gelir; sağdaki boşluk
   sabit "yukarı çık" düğmesi içindir.
 - Değişen CSS/JS dosyasının sayfalardaki `?v=` numarası artırılır (GitHub Pages 10 dakika önbellekler).
