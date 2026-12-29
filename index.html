@@ -29,9 +29,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site.css?v=7">
-    <link rel="preload" as="image" href="assets/media/hero.jpg?v=2" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
-    <link rel="preload" as="image" href="assets/media/hero-tall.jpg?v=2" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+    <!-- geniş kesim: yalnız çizgi kelimelerin ve yürüyen başlığın harfleri (text=) -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&display=swap&text=ACJKSaehiklmnoprstuvyz%C3%9C%C3%B6%C3%BC%C4%B1" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css?v=8">
+    <link rel="preload" as="image" href="assets/media/hero.jpg?v=3" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/media/hero-tall.jpg?v=3" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
     <script>(function(h){h.classList.add('js');setTimeout(function(){if(!h.classList.contains('wl-ready'))h.classList.add('wl-noreveal')},3500)})(document.documentElement);</script>
 </head>
 <body>
@@ -71,101 +73,140 @@
         </button>
     </section>
 
-    <!-- GİRİŞ: kısa tanıtım ve rakamlar -->
-    <section class="wl-sec wl-intro" aria-labelledby="intro-title">
+    <!-- TANITIM: ortalanmış tek cümle, arkasında ince çizgi dokusu (assets/media/akis/cizgi.svg) -->
+    <section class="wl-say" aria-labelledby="intro-title" data-drift>
         <div class="wl-wrap">
-            <div class="wl-intro__grid">
-                <h2 class="wl-h2" id="intro-title" data-rise>1975'ten beri üretiyoruz</h2>
-                <div class="wl-intro__text" data-rise style="--d:.08s">
-                    <p class="wl-lead">Wellax, oto yıkama ve detaylı bakım ürünlerini formülden ambalaja kadar kendi tesislerinde üretir.</p>
-                    <p class="wl-lead">Ürünlerimizi yıkama ve bakım işletmelerine, bayilere ve kendi markasıyla üretim yaptırmak isteyen firmalara sunuyoruz.</p>
-                    <a class="wl-link" href="hakkimizda.html">Hakkımızda <span data-icon="arrow-right"></span></a>
-                </div>
-            </div>
-            <ul class="wl-stats wl-stats--3">
-                <li class="wl-stat" data-rise><b>1975</b><span>Yılından beri sektörde</span></li>
-                <li class="wl-stat" data-rise style="--d:.08s"><b data-wx-count="all" data-count-up>29</b><span>Ürün çeşidi</span></li>
-                <li class="wl-stat" data-rise style="--d:.16s"><b>%100</b><span>Yerli üretim</span></li>
-            </ul>
+            <h2 class="wl-say__title" id="intro-title" data-rise>Araç bakımının her adımı&nbsp;<small>için</small> 1975'ten beri üretiyoruz</h2>
+            <p class="wl-lead" data-rise style="--d:.08s">Yıkamadan cilaya <span data-wx-count="all">29</span> ürün, %100 yerli üretim. Yıkama ve bakım işletmelerine, bayilere ve kendi markasıyla üretim yaptırmak isteyen firmalara sunuyoruz.</p>
+            <div class="wl-btns" data-rise style="--d:.14s"><a class="wl-btn wl-btn--ghost" href="hakkimizda.html">Wellax'ı tanıyın</a></div>
         </div>
     </section>
 
-    <!-- AEROSOL ÜRÜNLER (#urunler: eski bağlantılar için) -->
+    <!-- ÜRÜN GRUPLARI: her alt grup bir satır; solda yazı ve arkasında çizgi kelime, sağda sayfa
+         kenarına kadar uzanan görsel. Çizgi kelimeler için gereken harfler <head> içindeki ikinci
+         yazı tipi bağlantısının text= listesindedir; kelime değişirse oraya da eklenir.
+         (#urunler: eski bağlantılar için) -->
     <span class="wl-anchor" id="urunler"></span>
-    <section class="wl-sec wl-sec--line" id="aerosol" aria-labelledby="aerosol-title">
-        <div class="wl-wrap">
-            <div class="wl-head">
-                <div class="wl-head__text" data-rise>
-                    <h2 class="wl-h2" id="aerosol-title">Aerosol ürünler</h2>
-                    <p class="wl-lead">Lastik ve torpido parlatıcılar, motor ve fren temizleyiciler, ortam kokuları ve klima bombaları.</p>
-                </div>
-                <a class="wl-link" href="urunler.html?cat=aerosol"><span>Tüm aerosol ürünler (<span data-wx-count="aerosol">18</span>)</span><span data-icon="arrow-right"></span></a>
-            </div>
-            <div data-showcase="aerosol"></div>
+    <section class="wl-flow" id="aerosol" aria-labelledby="aerosol-title">
+        <div class="wl-flow__head" data-rise>
+            <h2 class="wl-h2" id="aerosol-title">Aerosol ürünler</h2>
+            <a class="wl-link" href="urunler.html?cat=aerosol"><span>Tüm aerosol ürünler (<span data-wx-count="aerosol">18</span>)</span><span data-icon="arrow-right"></span></a>
         </div>
+        <article class="wl-row" data-drift data-open>
+            <div class="wl-row__text" data-rise>
+                <span class="wl-row__word" aria-hidden="true">Sprey</span>
+                <h3 class="wl-row__title">Bakım spreyleri</h3>
+                <p>Lastik ve torpido parlatıcı, susuz motor ve fren temizleyici, döşeme köpüğü, sprey cila, yapışkan sökücü ve yağlayıcı.</p>
+                <a class="wl-btn wl-btn--ghost wl-row__link" href="urunler.html?cat=sprey">Bakım spreylerini inceleyin</a>
+            </div>
+            <a class="wl-row__media" href="urunler.html?cat=sprey" tabindex="-1" aria-hidden="true"><img src="assets/media/akis/sprey-900.webp" srcset="assets/media/akis/sprey-900.webp 900w, assets/media/akis/sprey.webp 1600w" sizes="(max-width: 860px) 95vw, 45vw" alt="Wellax Tyre Shine lastik parlatıcı ve Rapid Wax sprey cila, araç lastiğinin yanında" width="1600" height="1380" loading="lazy" decoding="async"></a>
+        </article>
+        <article class="wl-row" data-drift data-open>
+            <div class="wl-row__text" data-rise>
+                <span class="wl-row__word" aria-hidden="true">Koku</span>
+                <h3 class="wl-row__title">Ortam kokuları</h3>
+                <p>Showroom, servis, ofis ve otopark gibi geniş alanlar için koku gidericiler ve ortam parfümleri.</p>
+                <a class="wl-btn wl-btn--ghost wl-row__link" href="urunler.html?cat=koku">Ortam kokularını inceleyin</a>
+            </div>
+            <a class="wl-row__media" href="urunler.html?cat=koku" tabindex="-1" aria-hidden="true"><img src="assets/media/akis/koku-900.webp" srcset="assets/media/akis/koku-900.webp 900w, assets/media/akis/koku.webp 1600w" sizes="(max-width: 860px) 95vw, 45vw" alt="Wellax Islambol ve Royal Ventura ortam kokuları, otel lobisinde masada" width="1600" height="1380" loading="lazy" decoding="async"></a>
+        </article>
+        <article class="wl-row" data-drift data-open>
+            <div class="wl-row__text" data-rise>
+                <span class="wl-row__word" aria-hidden="true">Klima</span>
+                <h3 class="wl-row__title">Klima bombaları</h3>
+                <p>Klima ve kabindeki kötü kokuya karşı, beş farklı kokuda ortam tazeleme spreyleri.</p>
+                <a class="wl-btn wl-btn--ghost wl-row__link" href="urunler.html?cat=klima">Klima bombalarını inceleyin</a>
+            </div>
+            <a class="wl-row__media" href="urunler.html?cat=klima" tabindex="-1" aria-hidden="true"><img src="assets/media/akis/klima-900.webp" srcset="assets/media/akis/klima-900.webp 900w, assets/media/akis/klima.webp 1600w" sizes="(max-width: 860px) 95vw, 45vw" alt="Beş farklı kokuda Wellax klima bombaları, araç kabininde havalandırma ızgarasının önünde" width="1600" height="1380" loading="lazy" decoding="async"></a>
+        </article>
     </section>
 
-    <!-- SIVI ÜRÜNLER -->
-    <section class="wl-sec wl-sec--line" id="sivi" aria-labelledby="sivi-title">
-        <div class="wl-wrap">
-            <div class="wl-head">
-                <div class="wl-head__text" data-rise>
-                    <h2 class="wl-h2" id="sivi-title">Sıvı ürünler</h2>
-                    <p class="wl-lead">Yıkama köpükleri, jant ve motor temizleyiciler, iç temizlik ve bakım ürünleri. 1&nbsp;L, 5&nbsp;L ve 23&nbsp;L ambalajda.</p>
-                </div>
-                <a class="wl-link" href="urunler.html?cat=sivi"><span>Tüm sıvı ürünler (<span data-wx-count="sivi">11</span>)</span><span data-icon="arrow-right"></span></a>
-            </div>
-            <div data-showcase="sivi"></div>
-            <p class="wl-scale-note">Kartlardaki ürünler hacimlerine göre gerçek oranlarıyla gösterilir.</p>
+    <section class="wl-flow" id="sivi" aria-labelledby="sivi-title">
+        <div class="wl-flow__head" data-rise>
+            <h2 class="wl-h2" id="sivi-title">Sıvı ürünler</h2>
+            <a class="wl-link" href="urunler.html?cat=sivi"><span>Tüm sıvı ürünler (<span data-wx-count="sivi">11</span>)</span><span data-icon="arrow-right"></span></a>
         </div>
+        <article class="wl-row" data-drift data-open>
+            <div class="wl-row__text" data-rise>
+                <span class="wl-row__word" aria-hidden="true">Köpük</span>
+                <h3 class="wl-row__title">Yıkama köpükleri ve şampuanlar</h3>
+                <p>Fırça ve sünger kullanmadan dış yıkama için konsantre köpükler ve şampuan. 5&nbsp;L ve 23&nbsp;L bidonlarda.</p>
+                <a class="wl-btn wl-btn--ghost wl-row__link" href="urunler.html?cat=yikama">Yıkama ürünlerini inceleyin</a>
+            </div>
+            <a class="wl-row__media" href="urunler.html?cat=yikama" tabindex="-1" aria-hidden="true"><img src="assets/media/akis/yikama-900.webp" srcset="assets/media/akis/yikama-900.webp 900w, assets/media/akis/yikama.webp 1600w" sizes="(max-width: 860px) 95vw, 45vw" alt="Wellax Ecogreen şampuan bidonu, köpükle yıkanan aracın önünde" width="1600" height="1380" loading="lazy" decoding="async"></a>
+        </article>
+        <article class="wl-row" data-drift data-open>
+            <div class="wl-row__text" data-rise>
+                <span class="wl-row__word" aria-hidden="true">Jant</span>
+                <h3 class="wl-row__title">Jant ve motor temizleyiciler</h3>
+                <p>Jant ve motordaki ağır kir için konsantre temizleyici, balata ve metal tozlarını çözen demir tozu temizleyici.</p>
+                <a class="wl-btn wl-btn--ghost wl-row__link" href="urunler.html?cat=jant">Jant ve motor ürünlerini inceleyin</a>
+            </div>
+            <a class="wl-row__media" href="urunler.html?cat=jant" tabindex="-1" aria-hidden="true"><img src="assets/media/akis/jant-900.webp" srcset="assets/media/akis/jant-900.webp 900w, assets/media/akis/jant.webp 1600w" sizes="(max-width: 860px) 95vw, 45vw" alt="Wellax Iron Remover demir tozu temizleyici bidonu, fırçayla temizlenen jantın yanında" width="1600" height="1380" loading="lazy" decoding="async"></a>
+        </article>
+        <article class="wl-row" data-drift data-open>
+            <div class="wl-row__text" data-rise>
+                <span class="wl-row__word" aria-hidden="true">Cila</span>
+                <h3 class="wl-row__title">Bakım, cila ve koku</h3>
+                <p>Seramik bazlı hızlı cila, döşeme için iç temizlik ürünleri, torpido bakım sütü ve sıvı ortam kokusu.</p>
+                <a class="wl-btn wl-btn--ghost wl-row__link" href="urunler.html?cat=bakim">Bakım ürünlerini inceleyin</a>
+            </div>
+            <a class="wl-row__media" href="urunler.html?cat=bakim" tabindex="-1" aria-hidden="true"><img src="assets/media/akis/bakim-900.webp" srcset="assets/media/akis/bakim-900.webp 900w, assets/media/akis/bakim.webp 1600w" sizes="(max-width: 860px) 95vw, 45vw" alt="Wellax Rapid Wax hızlı cila bidonu, cilalanan kaputun üstünde" width="1600" height="1380" loading="lazy" decoding="async"></a>
+        </article>
     </section>
 
-    <!-- FASON ÜRETİM: aerosol ve sıvı -->
-    <section class="wl-sec wl-sec--alt" id="fason" aria-labelledby="fason-title">
-        <div class="wl-wrap">
-            <div class="wl-head">
-                <div class="wl-head__text" data-rise>
-                    <h2 class="wl-h2" id="fason-title">Kendi markanızla üretim</h2>
-                    <p class="wl-lead">Aerosol ve sıvı ürünlerinizi formülden ambalaja kadar markanız için üretiyoruz.</p>
-                </div>
-                <a class="wl-link" href="markani-olustur.html">Fason üretim başvurusu <span data-icon="arrow-right"></span></a>
-            </div>
-            <div class="wl-duo">
-                <a class="wl-fcard" id="aerosol-fason" href="aerosol-fason-uretim.html" data-rise>
-                    <div class="wl-fcard__media">
-                        <video muted loop playsinline preload="none" poster="assets/media/aerosol-hat.jpg?v=2" data-inview-video aria-hidden="true">
-                            <source src="assets/media/aerosol-hat.mp4?v=2" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="wl-fcard__body">
-                        <h3 class="wl-h3">Aerosol fason üretim</h3>
-                        <p>Bakım spreyi, klima bombası ve ortam kokusu. Formül, dolum, valf, kapak ve etiket tek elden.</p>
-                        <span class="wl-link">Detaylı bilgi <span data-icon="arrow-right"></span></span>
-                    </div>
-                </a>
-                <a class="wl-fcard" id="sivi-fason" href="sivi-fason-uretim.html" data-rise style="--d:.08s">
-                    <div class="wl-fcard__media">
-                        <img src="assets/media/fabrika/sivi-tank-800.webp" srcset="assets/media/fabrika/sivi-tank-800.webp 800w, assets/media/fabrika/sivi-tank.webp 1600w" sizes="(max-width: 860px) 92vw, 46vw" alt="Sıvı ürünlerin üretildiği paslanmaz çelik karışım tankları" width="800" height="600" loading="lazy" decoding="async">
-                    </div>
-                    <div class="wl-fcard__body">
-                        <h3 class="wl-h3">Sıvı fason üretim</h3>
-                        <p>Şampuan, köpük, temizleyici ve bakım ürünleri. 1&nbsp;L şişe, 5&nbsp;L ve 23&nbsp;L bidonda, kendi etiketinizle.</p>
-                        <span class="wl-link">Detaylı bilgi <span data-icon="arrow-right"></span></span>
-                    </div>
-                </a>
-            </div>
+    <!-- FASON ÜRETİM: aerosol (sarı bant) ve sıvı -->
+    <section class="wl-flow" id="fason" aria-labelledby="fason-title">
+        <div class="wl-flow__head" data-rise>
+            <h2 class="wl-h2" id="fason-title">Kendi markanızla üretim</h2>
+            <a class="wl-link" href="markani-olustur.html">Fason üretim başvurusu <span data-icon="arrow-right"></span></a>
         </div>
+        <article class="wl-row wl-row--accent" id="aerosol-fason" data-drift data-open>
+            <div class="wl-row__text" data-rise>
+                <span class="wl-row__word" aria-hidden="true">Aerosol</span>
+                <h3 class="wl-row__title">Aerosol fason üretim</h3>
+                <p>Bakım spreyi, klima bombası ve ortam kokusu. Formül, dolum, valf, kapak ve etiket tek elden.</p>
+                <a class="wl-btn wl-btn--ghost wl-row__link" href="aerosol-fason-uretim.html">Aerosol fason üretimi inceleyin</a>
+            </div>
+            <a class="wl-row__media" href="aerosol-fason-uretim.html" tabindex="-1" aria-hidden="true">
+                <video muted loop playsinline preload="none" poster="assets/media/aerosol-hat.jpg?v=2" data-inview-video aria-label="Aerosol dolum hattında ilerleyen kutular">
+                    <source src="assets/media/aerosol-hat.mp4?v=2" type="video/mp4">
+                </video>
+            </a>
+        </article>
+        <article class="wl-row" id="sivi-fason" data-drift data-open>
+            <div class="wl-row__text" data-rise>
+                <span class="wl-row__word" aria-hidden="true">Sıvı</span>
+                <h3 class="wl-row__title">Sıvı fason üretim</h3>
+                <p>Şampuan, köpük, temizleyici ve bakım ürünleri. 1&nbsp;L şişe, 5&nbsp;L ve 23&nbsp;L bidonda, kendi etiketinizle.</p>
+                <a class="wl-btn wl-btn--ghost wl-row__link" href="sivi-fason-uretim.html">Sıvı fason üretimi inceleyin</a>
+            </div>
+            <a class="wl-row__media" href="sivi-fason-uretim.html" tabindex="-1" aria-hidden="true"><img src="assets/media/fabrika/sivi-tank-800.webp" srcset="assets/media/fabrika/sivi-tank-800.webp 800w, assets/media/fabrika/sivi-tank.webp 1600w" sizes="(max-width: 860px) 95vw, 45vw" alt="Sıvı ürünlerin üretildiği paslanmaz çelik karışım tankları" width="1600" height="1200" loading="lazy" decoding="async"></a>
+        </article>
     </section>
 
-    <!-- TESİS: üretim filmi ve fotoğraflar -->
-    <section class="wl-sec" id="tesis" aria-labelledby="tesis-title">
+    <!-- ÜRETİM HATTIMIZ: kaydırdıkça yürüyen başlık, dört aşama (Ar-Ge, teneke basım, dolum, paketleme) ve tesis filmi -->
+    <section class="wl-line" id="tesis" aria-labelledby="tesis-title">
+        <h2 class="wl-run" id="tesis-title" data-drift><span class="sr-only">Üretim hattımız</span><span class="wl-run__track" aria-hidden="true"><span>Üretim <b>hattımız</b></span><span>Üretim <b>hattımız</b></span><span>Üretim <b>hattımız</b></span><span>Üretim <b>hattımız</b></span><span>Üretim <b>hattımız</b></span><span>Üretim <b>hattımız</b></span><span>Üretim <b>hattımız</b></span></span></h2>
         <div class="wl-wrap">
-            <div class="wl-head">
-                <div class="wl-head__text" data-rise>
-                    <h2 class="wl-h2" id="tesis-title">Üretim hattımız</h2>
-                    <p class="wl-lead">Ar-Ge laboratuvarından paketlemeye, tesisimizden kareler.</p>
-                </div>
-            </div>
+            <ul class="wl-tiles">
+                <li class="wl-tile" data-rise>
+                    <div class="wl-tile__media"><img src="assets/media/uretim/arge-2.webp" srcset="assets/media/uretim/arge-2-480.webp 480w, assets/media/uretim/arge-2.webp 800w" sizes="(max-width: 680px) 74vw, (max-width: 1023px) 46vw, 24vw" alt="Beyaz tezgâhlı Ar-Ge laboratuvarı" width="800" height="1000" loading="lazy" decoding="async"></div>
+                    <div class="wl-tile__body"><h3><a href="aerosol-fason-uretim.html#uretim-hatti">Ar-Ge laboratuvarı</a></h3><p>Formül ve kalite testleri</p><span data-icon="arrow-right"></span></div>
+                </li>
+                <li class="wl-tile" data-rise style="--d:0.07s">
+                    <div class="wl-tile__media"><img src="assets/media/uretim/teneke-1.webp" srcset="assets/media/uretim/teneke-1-480.webp 480w, assets/media/uretim/teneke-1.webp 800w" sizes="(max-width: 680px) 74vw, (max-width: 1023px) 46vw, 24vw" alt="Aerosol kutu üretim makinesi" width="800" height="1000" loading="lazy" decoding="async"></div>
+                    <div class="wl-tile__body"><h3><a href="aerosol-fason-uretim.html#uretim-hatti">Teneke basım</a></h3><p>Aerosol kutularının üretimi</p><span data-icon="arrow-right"></span></div>
+                </li>
+                <li class="wl-tile" data-rise style="--d:0.14s">
+                    <div class="wl-tile__media"><video muted loop playsinline preload="none" poster="assets/media/uretim/dolum-1.jpg" width="640" height="800" data-inview-video aria-label="Aerosol kutular dolum makinesinde doluyor"><source src="assets/media/uretim/dolum-1.mp4" type="video/mp4"></video></div>
+                    <div class="wl-tile__body"><h3><a href="aerosol-fason-uretim.html#uretim-hatti">Dolum hattı</a></h3><p>Otomatik dolum, valf ve kapak</p><span data-icon="arrow-right"></span></div>
+                </li>
+                <li class="wl-tile" data-rise style="--d:0.21s">
+                    <div class="wl-tile__media"><img src="assets/media/uretim/paketleme-1.webp" srcset="assets/media/uretim/paketleme-1-480.webp 480w, assets/media/uretim/paketleme-1.webp 800w" sizes="(max-width: 680px) 74vw, (max-width: 1023px) 46vw, 24vw" alt="Aerosol kutuları paketleyen makine" width="800" height="1000" loading="lazy" decoding="async"></div>
+                    <div class="wl-tile__body"><h3><a href="aerosol-fason-uretim.html#uretim-hatti">Paketleme</a></h3><p>Filmle sarma, kolileme ve paletleme</p><span data-icon="arrow-right"></span></div>
+                </li>
+            </ul>
             <figure class="wl-film" data-film data-rise>
                 <video src="assets/media/wellax-uretim-filmi.mp4" poster="assets/media/wellax-uretim-filmi.jpg" preload="none" playsinline controls aria-label="Wellax üretim tesisinin laboratuvar, kapak üretimi, aerosol dolum hattı, sıvı üretim ve depo alanlarından görüntüler"></video>
                 <button type="button" class="wl-film__cover" data-film-play aria-label="Wellax üretim filmini oynat">
@@ -174,24 +215,15 @@
                     <span class="wl-film__title wx-gal__title">Wellax üretim tesisi</span>
                 </button>
             </figure>
-            <!-- dört aşama: Ar-Ge, teneke basım, dolum, paketleme -->
-            <div class="wl-photos wl-photos--4">
-                <figure data-rise><img src="assets/media/uretim/arge-2.webp" srcset="assets/media/uretim/arge-2-480.webp 480w, assets/media/uretim/arge-2.webp 800w" sizes="(max-width: 680px) 78vw, (max-width: 1023px) 46vw, 24vw" alt="Beyaz tezgâhlı Ar-Ge laboratuvarı" width="800" height="1000" loading="lazy" decoding="async"><figcaption><b>Ar-Ge laboratuvarı</b><span>Formül ve kalite testleri</span></figcaption></figure>
-                <figure data-rise style="--d:.06s"><img src="assets/media/uretim/teneke-1.webp" srcset="assets/media/uretim/teneke-1-480.webp 480w, assets/media/uretim/teneke-1.webp 800w" sizes="(max-width: 680px) 78vw, (max-width: 1023px) 46vw, 24vw" alt="Aerosol kutu üretim makinesi" width="800" height="1000" loading="lazy" decoding="async"><figcaption><b>Teneke basım</b><span>Aerosol kutularının üretimi</span></figcaption></figure>
-                <figure data-rise style="--d:.12s"><video muted loop playsinline preload="none" poster="assets/media/uretim/dolum-1.jpg" width="640" height="800" data-inview-video aria-label="Aerosol kutular dolum makinesinde doluyor"><source src="assets/media/uretim/dolum-1.mp4" type="video/mp4"></video><figcaption><b>Dolum hattı</b><span>Otomatik dolum, valf ve kapak</span></figcaption></figure>
-                <figure data-rise style="--d:.18s"><img src="assets/media/uretim/paketleme-1.webp" srcset="assets/media/uretim/paketleme-1-480.webp 480w, assets/media/uretim/paketleme-1.webp 800w" sizes="(max-width: 680px) 78vw, (max-width: 1023px) 46vw, 24vw" alt="Aerosol kutuları paketleyen makine" width="800" height="1000" loading="lazy" decoding="async"><figcaption><b>Paketleme</b><span>Filmle sarma, kolileme ve paletleme</span></figcaption></figure>
-            </div>
         </div>
     </section>
 
     <!-- UYGULAMA VİDEOLARI -->
-    <section class="wl-sec wl-sec--alt" id="uygulama-galerisi" aria-labelledby="apps-title">
+    <section class="wl-sec" id="uygulama-galerisi" aria-labelledby="apps-title">
         <div class="wl-wrap">
-            <div class="wl-head">
-                <div class="wl-head__text" data-rise>
-                    <h2 class="wl-h2" id="apps-title">Uygulama videoları</h2>
-                    <p class="wl-lead">Ürünlerimizin gerçek araçlarda nasıl kullanıldığını izleyin.</p>
-                </div>
+            <div class="wl-chead" data-rise>
+                <h2 class="wl-h2" id="apps-title">Uygulama videoları</h2>
+                <p class="wl-lead">Ürünlerimizin gerçek araçlarda nasıl kullanıldığını izleyin.</p>
             </div>
             <div class="wl-apps">
                 <figure class="wl-app wl-app--wide" data-rise>
@@ -213,30 +245,29 @@
         </div>
     </section>
 
-    <!-- BAYİLİK: Türkiye haritası -->
-    <section class="wl-sec" id="bayilik" aria-labelledby="net-title">
-        <div class="wl-wrap wl-network">
-            <div class="wl-network__text" data-rise>
+    <!-- BAYİLİK: koyu zeminde Türkiye haritası, altında ışıkla çizilmiş araç silueti -->
+    <section class="wl-net" id="bayilik" aria-labelledby="net-title">
+        <div class="wl-net__car" data-drift><img src="assets/media/akis/bayi-900.webp" srcset="assets/media/akis/bayi-900.webp 900w, assets/media/akis/bayi.webp 1600w" sizes="(max-width: 860px) 128vw, 56vw" alt="" width="1600" height="593" loading="lazy" decoding="async"></div>
+        <div class="wl-wrap">
+            <div class="wl-map" data-rise><svg viewBox="-30 -40 1060 500" role="img" aria-label="Türkiye haritası: İstanbul'dan Türkiye geneline ürün gönderiyoruz" focusable="false"><defs><pattern id="wl-dots" width="9" height="9" patternUnits="userSpaceOnUse"><rect class="dots" x="2.6" y="2.6" width="3.8" height="3.8"/></pattern></defs><path d="M22,137L10,139L6,137L10,133L19,130L22,134ZM825,45L841,51L846,47L861,47L874,51L881,41L891,42L893,47L897,49L911,61L909,62L912,67L920,67L924,69L925,75L934,85L939,98L936,108L931,114L938,135L936,138L950,145L968,144L974,147L991,163L996,170L994,170L984,162L977,168L974,185L971,186L960,186L955,188L958,198L963,203L961,213L962,217L968,224L967,233L969,242L969,254L976,256L977,257L973,262L972,270L964,285L965,287L971,288L984,299L982,302L983,309L983,317L995,326L993,331L993,336L991,335L985,334L968,347L966,347L964,342L963,329L959,326L954,325L945,331L937,331L928,330L907,321L899,324L890,321L874,337L869,339L866,331L864,327L861,326L853,332L825,340L812,341L796,339L783,339L748,357L731,363L714,367L683,366L679,365L666,355L653,352L614,370L595,369L589,362L574,359L571,366L568,382L573,397L565,398L559,401L558,412L550,416L548,423L547,424L538,418L535,418L538,412L530,392L534,385L550,368L549,359L543,352L523,364L521,369L516,373L509,374L497,370L479,359L473,358L468,360L452,372L434,393L421,400L412,403L408,402L381,406L374,410L361,406L353,400L334,377L322,372L300,359L263,355L260,359L259,377L256,382L255,392L253,394L250,396L242,392L234,396L214,402L196,395L190,391L186,386L180,366L177,365L173,368L169,367L152,359L142,358L137,367L132,369L128,370L127,368L131,362L116,363L109,367L98,365L99,363L108,360L123,358L127,357L131,351L138,346L139,344L109,345L93,344L91,347L89,347L88,341L90,337L94,338L103,335L102,329L96,325L94,323L90,323L86,320L85,313L83,306L78,302L79,300L87,298L88,287L87,281L72,275L69,276L65,270L59,266L53,269L40,263L38,261L41,255L45,255L45,250L42,242L43,238L46,237L50,237L54,242L55,247L54,251L58,257L59,252L61,251L63,253L68,254L80,252L82,249L73,250L70,247L67,242L63,232L70,228L76,220L71,217L68,218L65,215L65,212L67,209L67,205L58,193L70,178L70,176L66,175L48,178L41,181L29,182L28,178L31,169L31,155L33,147L39,145L48,133L61,120L76,120L81,116L90,116L92,121L100,125L113,124L119,121L113,114L115,112L120,112L126,114L123,121L125,122L142,119L159,121L179,120L181,118L167,111L176,104L222,97L222,96L197,92L184,84L181,79L183,68L186,65L195,65L226,70L248,67L272,74L295,73L300,69L305,59L338,41L349,31L405,12L447,16L475,16L489,9L496,11L494,16L495,21L504,31L517,38L536,32L543,34L549,51L554,57L561,62L566,62L573,56L580,56L591,61L595,68L614,72L631,75L639,80L663,85L672,84L687,79L717,73L737,81L747,81L753,84L760,82L782,73L789,67L796,66L803,62L820,52ZM127,15L126,23L129,31L137,43L145,49L176,63L181,65L176,79L167,82L136,74L123,80L114,79L101,82L97,90L88,101L63,113L47,129L40,138L34,141L37,133L36,125L46,117L60,110L64,105L29,106L25,98L29,96L36,88L42,80L40,64L51,57L54,56L56,53L53,40L44,33L40,32L40,30L42,26L50,25L53,17L69,14L76,9L88,7L103,19L109,16L116,16L120,14Z" fill="url(#wl-dots)"/><path class="edge" d="M22,137L10,139L6,137L10,133L19,130L22,134ZM825,45L841,51L846,47L861,47L874,51L881,41L891,42L893,47L897,49L911,61L909,62L912,67L920,67L924,69L925,75L934,85L939,98L936,108L931,114L938,135L936,138L950,145L968,144L974,147L991,163L996,170L994,170L984,162L977,168L974,185L971,186L960,186L955,188L958,198L963,203L961,213L962,217L968,224L967,233L969,242L969,254L976,256L977,257L973,262L972,270L964,285L965,287L971,288L984,299L982,302L983,309L983,317L995,326L993,331L993,336L991,335L985,334L968,347L966,347L964,342L963,329L959,326L954,325L945,331L937,331L928,330L907,321L899,324L890,321L874,337L869,339L866,331L864,327L861,326L853,332L825,340L812,341L796,339L783,339L748,357L731,363L714,367L683,366L679,365L666,355L653,352L614,370L595,369L589,362L574,359L571,366L568,382L573,397L565,398L559,401L558,412L550,416L548,423L547,424L538,418L535,418L538,412L530,392L534,385L550,368L549,359L543,352L523,364L521,369L516,373L509,374L497,370L479,359L473,358L468,360L452,372L434,393L421,400L412,403L408,402L381,406L374,410L361,406L353,400L334,377L322,372L300,359L263,355L260,359L259,377L256,382L255,392L253,394L250,396L242,392L234,396L214,402L196,395L190,391L186,386L180,366L177,365L173,368L169,367L152,359L142,358L137,367L132,369L128,370L127,368L131,362L116,363L109,367L98,365L99,363L108,360L123,358L127,357L131,351L138,346L139,344L109,345L93,344L91,347L89,347L88,341L90,337L94,338L103,335L102,329L96,325L94,323L90,323L86,320L85,313L83,306L78,302L79,300L87,298L88,287L87,281L72,275L69,276L65,270L59,266L53,269L40,263L38,261L41,255L45,255L45,250L42,242L43,238L46,237L50,237L54,242L55,247L54,251L58,257L59,252L61,251L63,253L68,254L80,252L82,249L73,250L70,247L67,242L63,232L70,228L76,220L71,217L68,218L65,215L65,212L67,209L67,205L58,193L70,178L70,176L66,175L48,178L41,181L29,182L28,178L31,169L31,155L33,147L39,145L48,133L61,120L76,120L81,116L90,116L92,121L100,125L113,124L119,121L113,114L115,112L120,112L126,114L123,121L125,122L142,119L159,121L179,120L181,118L167,111L176,104L222,97L222,96L197,92L184,84L181,79L183,68L186,65L195,65L226,70L248,67L272,74L295,73L300,69L305,59L338,41L349,31L405,12L447,16L475,16L489,9L496,11L494,16L495,21L504,31L517,38L536,32L543,34L549,51L554,57L561,62L566,62L573,56L580,56L591,61L595,68L614,72L631,75L639,80L663,85L672,84L687,79L717,73L737,81L747,81L753,84L760,82L782,73L789,67L796,66L803,62L820,52ZM127,15L126,23L129,31L137,43L145,49L176,63L181,65L176,79L167,82L136,74L123,80L114,79L101,82L97,90L88,101L63,113L47,129L40,138L34,141L37,133L36,125L46,117L60,110L64,105L29,106L25,98L29,96L36,88L42,80L40,64L51,57L54,56L56,53L53,40L44,33L40,32L40,30L42,26L50,25L53,17L69,14L76,9L88,7L103,19L109,16L116,16L120,14Z"/><g><path class="route" d="M177 79Q264 79 377 151"/><path class="route" d="M177 79Q161 148 82 251"/><path class="route" d="M177 79Q173 200 267 352"/><path class="route" d="M177 79Q293 153 505 346"/><path class="route" d="M177 79Q455 -20 732 80"/><path class="route" d="M177 79Q431 78 759 285"/><path class="route" d="M177 79Q482 2 812 153"/><path class="route" d="M177 79Q371 1 557 60"/><path class="route" d="M177 79Q230 151 359 288"/><path class="route" d="M177 79Q347 132 611 341"/><path class="route" d="M177 79Q170 106 181 134"/></g><g><rect class="city" x="373.5" y="147.5" width="7" height="7"/><rect class="city" x="78.5" y="247.5" width="7" height="7"/><rect class="city" x="263.5" y="348.5" width="7" height="7"/><rect class="city" x="501.5" y="342.5" width="7" height="7"/><rect class="city" x="728.5" y="76.5" width="7" height="7"/><rect class="city" x="755.5" y="281.5" width="7" height="7"/><rect class="city" x="808.5" y="149.5" width="7" height="7"/><rect class="city" x="553.5" y="56.5" width="7" height="7"/><rect class="city" x="355.5" y="284.5" width="7" height="7"/><rect class="city" x="607.5" y="337.5" width="7" height="7"/><rect class="city" x="177.5" y="130.5" width="7" height="7"/></g><rect class="hub-ring" x="168.3" y="70.1" width="18" height="18"/><rect class="hub" x="170.8" y="72.6" width="13" height="13"/><text class="hub-label" x="163.3" y="57.1" text-anchor="middle">İstanbul</text><text x="377" y="139" text-anchor="middle">Ankara</text><text x="94" y="255">İzmir</text><text x="267" y="376" text-anchor="middle">Antalya</text><text x="732" y="68" text-anchor="middle">Trabzon</text><text x="759" y="309" text-anchor="middle">Diyarbakır</text></svg></div>
+            <div class="wl-net__text" data-rise>
                 <h2 class="wl-h2" id="net-title">Wellax bayisi olun</h2>
-                <p class="wl-lead" style="margin-top:14px">Oto yıkama, detaylı bakım ve oto market işletmeleri için bayilik başvurusu. Formu doldurun, ekibimiz ürün gamı ve çalışma koşulları için size dönsün.</p>
+                <p class="wl-lead">Oto yıkama, detaylı bakım ve oto market işletmeleri için bayilik başvurusu. Formu doldurun, ekibimiz ürün gamı ve çalışma koşulları için size dönsün.</p>
                 <div class="wl-btns">
-                    <a class="wl-btn" href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu <span data-icon="arrow-right"></span></a>
-                    <a class="wl-btn wl-btn--ghost" href="tel:+905324536023"><span data-icon="phone"></span>0532 453 60 23</a>
+                    <a class="wl-btn wl-btn--light" href="iletisim.html?konu=bayilik#iletisim-formu">Bayilik başvurusu</a>
+                    <a class="wl-btn wl-btn--clear" href="tel:+905324536023"><span data-icon="phone"></span>0532 453 60 23</a>
                 </div>
             </div>
-            <div class="wl-map" data-rise style="--d:.1s"><svg viewBox="-30 -40 1060 500" role="img" aria-label="Türkiye haritası: İstanbul'dan Türkiye geneline ürün gönderiyoruz" focusable="false"><defs><pattern id="wl-dots" width="9" height="9" patternUnits="userSpaceOnUse"><rect class="dots" x="2.6" y="2.6" width="3.8" height="3.8"/></pattern></defs><path d="M22,137L10,139L6,137L10,133L19,130L22,134ZM825,45L841,51L846,47L861,47L874,51L881,41L891,42L893,47L897,49L911,61L909,62L912,67L920,67L924,69L925,75L934,85L939,98L936,108L931,114L938,135L936,138L950,145L968,144L974,147L991,163L996,170L994,170L984,162L977,168L974,185L971,186L960,186L955,188L958,198L963,203L961,213L962,217L968,224L967,233L969,242L969,254L976,256L977,257L973,262L972,270L964,285L965,287L971,288L984,299L982,302L983,309L983,317L995,326L993,331L993,336L991,335L985,334L968,347L966,347L964,342L963,329L959,326L954,325L945,331L937,331L928,330L907,321L899,324L890,321L874,337L869,339L866,331L864,327L861,326L853,332L825,340L812,341L796,339L783,339L748,357L731,363L714,367L683,366L679,365L666,355L653,352L614,370L595,369L589,362L574,359L571,366L568,382L573,397L565,398L559,401L558,412L550,416L548,423L547,424L538,418L535,418L538,412L530,392L534,385L550,368L549,359L543,352L523,364L521,369L516,373L509,374L497,370L479,359L473,358L468,360L452,372L434,393L421,400L412,403L408,402L381,406L374,410L361,406L353,400L334,377L322,372L300,359L263,355L260,359L259,377L256,382L255,392L253,394L250,396L242,392L234,396L214,402L196,395L190,391L186,386L180,366L177,365L173,368L169,367L152,359L142,358L137,367L132,369L128,370L127,368L131,362L116,363L109,367L98,365L99,363L108,360L123,358L127,357L131,351L138,346L139,344L109,345L93,344L91,347L89,347L88,341L90,337L94,338L103,335L102,329L96,325L94,323L90,323L86,320L85,313L83,306L78,302L79,300L87,298L88,287L87,281L72,275L69,276L65,270L59,266L53,269L40,263L38,261L41,255L45,255L45,250L42,242L43,238L46,237L50,237L54,242L55,247L54,251L58,257L59,252L61,251L63,253L68,254L80,252L82,249L73,250L70,247L67,242L63,232L70,228L76,220L71,217L68,218L65,215L65,212L67,209L67,205L58,193L70,178L70,176L66,175L48,178L41,181L29,182L28,178L31,169L31,155L33,147L39,145L48,133L61,120L76,120L81,116L90,116L92,121L100,125L113,124L119,121L113,114L115,112L120,112L126,114L123,121L125,122L142,119L159,121L179,120L181,118L167,111L176,104L222,97L222,96L197,92L184,84L181,79L183,68L186,65L195,65L226,70L248,67L272,74L295,73L300,69L305,59L338,41L349,31L405,12L447,16L475,16L489,9L496,11L494,16L495,21L504,31L517,38L536,32L543,34L549,51L554,57L561,62L566,62L573,56L580,56L591,61L595,68L614,72L631,75L639,80L663,85L672,84L687,79L717,73L737,81L747,81L753,84L760,82L782,73L789,67L796,66L803,62L820,52ZM127,15L126,23L129,31L137,43L145,49L176,63L181,65L176,79L167,82L136,74L123,80L114,79L101,82L97,90L88,101L63,113L47,129L40,138L34,141L37,133L36,125L46,117L60,110L64,105L29,106L25,98L29,96L36,88L42,80L40,64L51,57L54,56L56,53L53,40L44,33L40,32L40,30L42,26L50,25L53,17L69,14L76,9L88,7L103,19L109,16L116,16L120,14Z" fill="url(#wl-dots)"/><path class="edge" d="M22,137L10,139L6,137L10,133L19,130L22,134ZM825,45L841,51L846,47L861,47L874,51L881,41L891,42L893,47L897,49L911,61L909,62L912,67L920,67L924,69L925,75L934,85L939,98L936,108L931,114L938,135L936,138L950,145L968,144L974,147L991,163L996,170L994,170L984,162L977,168L974,185L971,186L960,186L955,188L958,198L963,203L961,213L962,217L968,224L967,233L969,242L969,254L976,256L977,257L973,262L972,270L964,285L965,287L971,288L984,299L982,302L983,309L983,317L995,326L993,331L993,336L991,335L985,334L968,347L966,347L964,342L963,329L959,326L954,325L945,331L937,331L928,330L907,321L899,324L890,321L874,337L869,339L866,331L864,327L861,326L853,332L825,340L812,341L796,339L783,339L748,357L731,363L714,367L683,366L679,365L666,355L653,352L614,370L595,369L589,362L574,359L571,366L568,382L573,397L565,398L559,401L558,412L550,416L548,423L547,424L538,418L535,418L538,412L530,392L534,385L550,368L549,359L543,352L523,364L521,369L516,373L509,374L497,370L479,359L473,358L468,360L452,372L434,393L421,400L412,403L408,402L381,406L374,410L361,406L353,400L334,377L322,372L300,359L263,355L260,359L259,377L256,382L255,392L253,394L250,396L242,392L234,396L214,402L196,395L190,391L186,386L180,366L177,365L173,368L169,367L152,359L142,358L137,367L132,369L128,370L127,368L131,362L116,363L109,367L98,365L99,363L108,360L123,358L127,357L131,351L138,346L139,344L109,345L93,344L91,347L89,347L88,341L90,337L94,338L103,335L102,329L96,325L94,323L90,323L86,320L85,313L83,306L78,302L79,300L87,298L88,287L87,281L72,275L69,276L65,270L59,266L53,269L40,263L38,261L41,255L45,255L45,250L42,242L43,238L46,237L50,237L54,242L55,247L54,251L58,257L59,252L61,251L63,253L68,254L80,252L82,249L73,250L70,247L67,242L63,232L70,228L76,220L71,217L68,218L65,215L65,212L67,209L67,205L58,193L70,178L70,176L66,175L48,178L41,181L29,182L28,178L31,169L31,155L33,147L39,145L48,133L61,120L76,120L81,116L90,116L92,121L100,125L113,124L119,121L113,114L115,112L120,112L126,114L123,121L125,122L142,119L159,121L179,120L181,118L167,111L176,104L222,97L222,96L197,92L184,84L181,79L183,68L186,65L195,65L226,70L248,67L272,74L295,73L300,69L305,59L338,41L349,31L405,12L447,16L475,16L489,9L496,11L494,16L495,21L504,31L517,38L536,32L543,34L549,51L554,57L561,62L566,62L573,56L580,56L591,61L595,68L614,72L631,75L639,80L663,85L672,84L687,79L717,73L737,81L747,81L753,84L760,82L782,73L789,67L796,66L803,62L820,52ZM127,15L126,23L129,31L137,43L145,49L176,63L181,65L176,79L167,82L136,74L123,80L114,79L101,82L97,90L88,101L63,113L47,129L40,138L34,141L37,133L36,125L46,117L60,110L64,105L29,106L25,98L29,96L36,88L42,80L40,64L51,57L54,56L56,53L53,40L44,33L40,32L40,30L42,26L50,25L53,17L69,14L76,9L88,7L103,19L109,16L116,16L120,14Z"/><g><path class="route" d="M177 79Q264 79 377 151"/><path class="route" d="M177 79Q161 148 82 251"/><path class="route" d="M177 79Q173 200 267 352"/><path class="route" d="M177 79Q293 153 505 346"/><path class="route" d="M177 79Q455 -20 732 80"/><path class="route" d="M177 79Q431 78 759 285"/><path class="route" d="M177 79Q482 2 812 153"/><path class="route" d="M177 79Q371 1 557 60"/><path class="route" d="M177 79Q230 151 359 288"/><path class="route" d="M177 79Q347 132 611 341"/><path class="route" d="M177 79Q170 106 181 134"/></g><g><rect class="city" x="373.5" y="147.5" width="7" height="7"/><rect class="city" x="78.5" y="247.5" width="7" height="7"/><rect class="city" x="263.5" y="348.5" width="7" height="7"/><rect class="city" x="501.5" y="342.5" width="7" height="7"/><rect class="city" x="728.5" y="76.5" width="7" height="7"/><rect class="city" x="755.5" y="281.5" width="7" height="7"/><rect class="city" x="808.5" y="149.5" width="7" height="7"/><rect class="city" x="553.5" y="56.5" width="7" height="7"/><rect class="city" x="355.5" y="284.5" width="7" height="7"/><rect class="city" x="607.5" y="337.5" width="7" height="7"/><rect class="city" x="177.5" y="130.5" width="7" height="7"/></g><rect class="hub-ring" x="168.3" y="70.1" width="18" height="18"/><rect class="hub" x="170.8" y="72.6" width="13" height="13"/><text class="hub-label" x="163.3" y="57.1" text-anchor="middle">İstanbul</text><text x="377" y="139" text-anchor="middle">Ankara</text><text x="94" y="255">İzmir</text><text x="267" y="376" text-anchor="middle">Antalya</text><text x="732" y="68" text-anchor="middle">Trabzon</text><text x="759" y="309" text-anchor="middle">Diyarbakır</text></svg></div>
         </div>
     </section>
 
     <!-- İLETİŞİM NOKTALARI: aerosol ve sıvı ekipleri, Wellax deposu -->
-    <section class="wl-sec wl-sec--alt" id="iletisim-noktalari" aria-labelledby="points-title">
+    <section class="wl-sec wl-sec--ground" id="iletisim-noktalari" aria-labelledby="points-title">
         <div class="wl-wrap">
-            <div class="wl-head">
-                <div class="wl-head__text" data-rise>
-                    <h2 class="wl-h2" id="points-title">Bize ulaşın</h2>
-                    <p class="wl-lead">Aerosol ve sıvı ürünler için doğrudan ilgili ekibe yazabilirsiniz.</p>
-                </div>
-                <p class="wl-status wl-head__aside" data-wx-status aria-live="polite"><b data-wx-status-state>Hafta içi açığız</b><span data-wx-status-detail>09:00-18:00</span></p>
+            <div class="wl-chead" data-rise>
+                <h2 class="wl-h2" id="points-title">Bize ulaşın</h2>
+                <p class="wl-lead">Aerosol ve sıvı ürünler için doğrudan ilgili ekibe yazabilirsiniz.</p>
+                <p class="wl-status" data-wx-status aria-live="polite"><b data-wx-status-state>Hafta içi açığız</b><span data-wx-status-detail>09:00-18:00</span></p>
             </div>
             <div class="wl-points" data-points></div>
         </div>
@@ -246,8 +277,8 @@
 
 <div id="wx-footer-mount"></div>
 
-<script src="assets/wellax.js?v=18"></script>
-<script src="assets/site.js?v=5"></script>
+<script src="assets/wellax.js?v=19"></script>
+<script src="assets/site.js?v=6"></script>
 <script>initWellaxShell('anasayfa'); initHome();</script>
 </body>
 </html>
