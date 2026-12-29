@@ -18,7 +18,9 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
    revizyonu doğrudan repoda yapıldı; sahibinin yerel kopyasında yok. Yeni arşivde
    `assets/site.css`, `assets/site.js`, `assets/studio.css`, `assets/media/`, `assets/brand/`,
    `aerosol-fason-uretim.html` ya da `sivi-fason-uretim.html` yoksa, sayfalar yeniden
-   `assets/wellax.css` yüklüyorsa, `index.html`'de `data-hero` video herosu yoksa, sayfalar
+   `assets/wellax.css` yüklüyorsa, `index.html`'de `data-hero` video herosu ya da
+   `data-hero-products` ürün sahnesi yoksa, aerosol fason sayfasında `data-range` listeleri
+   yoksa, sayfalar
    koyu temaya dönmüşse ya da `markani-olustur.html`'de etiket stüdyosu (`#studyo`) yeniden
    görünüyorsa üzerine yazmadan önce sor.
 4. `python3 _seo/build.py` çalıştır: SEO bloklarını (canonical, Open Graph, JSON-LD, ikonlar)
@@ -32,7 +34,8 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - `<head>` içindeki `<!-- SEO:START … -->` / `<!-- SEO:END -->` bloğu elle düzenlenmez:
   `_seo/build.py` değiştirilip yeniden çalıştırılır.
 - Şirket bilgisi (adres, telefon, çalışma saatleri) `_seo/build.py` içindeki `ORGANIZATION`
-  sözlüğündedir; sitede değişirse orada da güncellenir. Search Console / Bing / Yandex doğrulama
+  sözlüğündedir (Hadımköy tesisi ve Ataşehir deposu `location` içinde); sitede değişirse orada da
+  güncellenir. Search Console / Bing / Yandex doğrulama
   kodları `VERIFY` sözlüğüne yazılır.
 - Yeni sayfa eklenirse `_seo/build.py`'deki `PAGE_TYPES` (sayfa türü) ve `ORDER` (site haritası
   sırası) listelerine de yazılır. Fason sayfalarının Service verisi `SERVICES` sözlüğündedir.
@@ -73,8 +76,12 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   fason üretim (`sivi-fason-uretim.html`); ekranda harf gösterilmez. Menü, alt bilgi, ana sayfa
   ve katalog bu sırayı izler; gruplar `GROUPS`, fason sayfaları `FASON_PAGES`
   (`assets/wellax.js`).
-- Ürün sırası `catalogProducts` dizisinin sırasıdır. `HOME_SHOWCASE_IDS` ana sayfa raylarının,
-  `MEGA_FEATURED_IDS` menünün başına gelir. Ürün eklerken `group` (`aerosol`/`sivi`), `category`,
+- Ürün sırası `catalogProducts` dizisinin sırasıdır; menü, katalog ve benzer ürünler bunu izler.
+  Aerosollerin sırası ve hacimleri müşterinin Aralık 2026 listesidir (Lastik parlatıcı 600,
+  Radiant 750, Susuz Motor 600, T-E-X Foam 600, Rapid Wax, Force, WX-40, Fren Balata, Large Area,
+  Cherry 500, Biscotto 600, Islambol, Royal Ventura 500 ml; ardından klima bombaları), sorulmadan
+  değiştirilmez. Alt grup sırası: bakım spreyleri, ortam kokuları, klima bombaları.
+  `HOME_SHOWCASE_IDS` ana sayfa raylarının başına gelir. Ürün eklerken `group` (`aerosol`/`sivi`), `category`,
   sıvıda `sub` (`yikama`/`jant`/`bakim`) ve `volume` doldurulur; görsel `assets/products/`,
   kesik hali ve maskesi `assets/products/cut/` ile `cut/sm/` içinde.
 - Ürün boyu: `SIZE_TRUE_SCALE = true` iken ürün kartlarında (`.wl-pcard`) ürünler hacimlerine
@@ -88,10 +95,14 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   üç kartlık sıralar (ana sayfa vitrini, benzer ürünler; `cardGridHTML(items, { rail: true })`)
   telefonda kaydırılan tek sıra olur. Yan yana ürün dizileri (`[data-props]`, fason sayfaları)
   kutuya sığmak için container query kullanır (`--sumw`, `--n`; `initProps()`).
-- İletişim: `CONTACT` (`assets/wellax.js`) aerosol ve sıvı grupları için ayrı e-posta, üretim
-  tesisi ve depo adresi tutar; boş adres "Adres bilgisi eklenecek" yazar. Şirket e-postalarının
-  kişisel adreslere yönlendirilmesi alan adı sağlayıcısında yapılır. `a[data-mail="aerosol"]`
-  (`sivi`, `fason`, `info`) bağlantılarını `initMails()` (`assets/site.js`) doldurur.
+- İletişim: `CONTACT` (`assets/wellax.js`). Aerosol ve sıvı gruplarının her birinde iki e-posta
+  (`emails` dizisi; müşterinin yazdığı "denizulaş" adresleri `denizulas` olarak girildi) ve
+  üretim tesisi adresi (`plant`) vardır. Aerosol tesisi Hadımköy'dedir; sıvı tesisinin adresi
+  henüz gelmedi, boş `plant` satırı hiç göstermez. Ataşehir adresi `CONTACT.depot`'tur, ekranda
+  "Wellax depo adresi" yazar ("Merkez ofis" denmez). Fason ve genel konular `fason@` ve
+  `info@wellaxtr.com` adreslerine gider. `mailtoOf()` bir ekibin bütün adreslerini aynı taslağa
+  yazar; `a[data-mail="aerosol"]` (`sivi`, `fason`, `info`) bağlantılarını `initMails()`
+  (`assets/site.js`) doldurur.
 - Formların sunucusu yok: `REQUEST_TOPICS`'teki konunun adresine e-posta taslağı (mailto) açar ya
   da WhatsApp'a yazar. `iletisim.html?konu=` konuyu seçer (`TOPIC_ALIAS`, `assets/site.js`).
 - "Şu an açığız/kapalıyız" göstergesi (`[data-wx-status]`) İstanbul saatine göre `WORK`
@@ -105,17 +116,35 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   kırpma en çok yaklaşık %21); ürün sayfasındaki kare sahne de ekran yüksekliğiyle sınırlıdır.
 - Ana sayfa herosu ekranı kaplar; menü hero üstündeyken şeffaftır (`.wl-nav.is-over`,
   `initNav()`), aşağı inince beyaz zemine geçer ve kaydırırken hiç gizlenmez.
+- Heroda videolu ürün geçişi: sağdaki Wellax ürünü video sahnesiyle birlikte değişir.
+  `data-hero-products="15,16,29,2,6"` (`index.html`) ürünleri sahne sırasıyla verir: jant, torpido,
+  kaput silme, köpük fırçası, parlak gövde. Kurgu beş eşit sahnedir; `HERO_SCENE` (3,8 sn) ve
+  `HERO_FADE` (0,6 sn, `assets/site.js`) videonun kurgusuyla aynı olmalıdır, video değişirse
+  birlikte güncellenir. Ürünler videonun saatini izler; video oynamazsa zamanlayıcı sürdürür,
+  hareket azaltma ve veri tasarrufunda durur, çubuklar yine çalışır. Görseller
+  `assets/media/hero/<ürün adresi>.webp` (saydam, kenarları koyu zemin için temizlenmiş; ürün
+  kartlarındaki kesik görseller koyu zeminde açık kenar bırakır). Hacim yazılmaz: iki bidonun
+  etiketindeki hacim katalogdakinden farklı.
 - Medya `assets/media/`: hero `hero-wide.mp4` (yatay) ve `hero-tall.mp4` (dikey ekran), posterler
   `hero.jpg` ve `hero-tall.jpg` (`<picture>` ekran oranına göre seçer). Bugünkü hero videosu
-  Pexels'ten ücretsiz lisanslı, geçici bir araç yıkama kurgusu; sahibi kendi çekimini
-  gönderince değiştirilecek. Hero arka plan videosu olduğu için `data-wide`/`data-tall`
+  Pexels'ten ücretsiz lisanslı, geçici bir araç bakımı kurgusu (19 sn, beş sahne); sahibi kendi
+  çekimini gönderince değiştirilecek. Hero arka plan videosu olduğu için `data-wide`/`data-tall`
   adreslerinde `?v=` kullanılır. Tesis filmi `wellax-uretim-filmi.mp4` (31 sn; başlıklar normal
-  yazım, kapanış kartı açık renk); aerosol hattı döngüsü `aerosol-hat.mp4`; uygulama videoları
+  yazım, kapanış kartı açık renk); aerosol hattı döngüsü `aerosol-hat.mp4` (10 sn: boş kutular,
+  dolum karuseli, kapak hattı); uygulama videoları
   (`#uygulama-galerisi`) `hizli-cila`, `susuz-motor`, `motor-temizleme`. Hakkımızda'daki ürün
   ailesi görseli `urun-ailesi-800.webp`, ürünlerin kesik görsellerinden gerçek oranlarıyla
   dizildi. Fabrika fotoğrafları `assets/media/fabrika/*.webp` (her birinin `-800` küçük sürümü
   var). Başvuru sayfası slider'ının kısa klipleri `assets/media/fason/` (`kapak`, `dolum-hatti`:
   800x600, 5 sn, sessiz, posterli; sahibin ham çekimlerinden HDR'den SDR'ye).
+- "Üretim hattımız" (ana sayfada `#tesis`, aerosol fason sayfasında `#uretim-hatti`): müşterinin
+  istediği dört aşama, bu sırayla Ar-Ge laboratuvarı, teneke basım, dolum hattı, paketleme.
+  Fotoğraflar ve sessiz kısa klipler `assets/media/uretim/` (`arge`, `teneke`, `dolum`,
+  `paketleme`; `-1`/`-2`, fotoğrafların `-480` küçük sürümü var). Ham çekimlerdeki fason marka
+  yazıları kare kare silindi; aynı çekimlerden yeni kesit alınırsa yeniden silinmelidir.
+- Aerosol fason sayfasındaki beş ürün listesi (`[data-range]`, 96 ürün) müşterinin metnidir;
+  sonunda listede olmayan ürünlerin de üretildiği yazar. Telefonda listeler başlığının altına
+  katlanır (`initRange()`). `<details>` kullanılmaz: `build.py` onu SSS sayar.
 - Sitede yalnız Wellax ürünleri ve Wellax tesisi görünür: fason müşterilerin markaları, başka
   markaların etiketleri, araç plakaları ve doğrulanmamış iddialar fotoğrafta, videoda ya da
   metinde yer almaz. Sahibin ham çekimlerinin çoğunda fason markalar görünür; yeni fotoğraf ya da
@@ -145,10 +174,12 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - Hareket azaltma açıkken `site.css` geçişleri `transition: none` ile kapatır. `.01ms` süre
   kullanılmaz: o zaman tüm özelliklere geçiş açılır ve ölçüm yapan betikler (`wellax-pack.js`)
   eski değeri okur.
-- Logo: `assets/brand/` (kalkan `wellax-shield-144.png`, yazı logosu
-  `wellax-script-letters.svg`). Menü, çekmece, alt bilgi ve form penceresindeki logoyu
-  `logoHTML()` (`assets/wellax.js`) çizer. Menüdeki logo müşteri isteğiyle Gyeon'daki boyutta
-  (yaklaşık 151x48): kalkan 48 px, yazı 35 px, telefonda 40/29; alt bilgide 44/24. Alt
-  bilginin son satırında önce "Yerli Üretim" rozeti, sonra telif yazısı gelir; sağdaki boşluk
+- Logo: `assets/brand/` (kalkan `wellax-shield-144.png`, yazı logosu `wellax-wordmark.svg`; bu
+  dosyada harflerin çevresinde boşluk yoktur). Menü, çekmece, alt bilgi ve form penceresindeki
+  logoyu `logoHTML()` (`assets/wellax.js`) çizer. Menüde "WeLLaX" yazısı müşteri isteğiyle menü
+  çubuğunu doldurur: üst ve alt çizgiye 4'er px kalır (`calc(var(--nav-h) - 8px)`: 72 px,
+  telefonda 60). Kalkan 48 px, telefonda 40. 390 px'ten dar telefonda yazı düğmelere çarpmamak
+  için küçülür; 1300 px'in altında menü aralıkları daralır. Alt bilgide kalkan 44, yazı 18 px.
+  Alt bilginin son satırında önce "Yerli Üretim" rozeti, sonra telif yazısı gelir; sağdaki boşluk
   sabit "yukarı çık" düğmesi içindir.
 - Değişen CSS/JS dosyasının sayfalardaki `?v=` numarası artırılır (GitHub Pages 10 dakika önbellekler).

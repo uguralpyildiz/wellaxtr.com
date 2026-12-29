@@ -10,12 +10,13 @@ const PRODUCT_IMG_VERSION = '3';
 const PHONE_HREF = 'tel:+905324536023';
 const PHONE_LABEL = '0532 453 60 23';
 
-// The logo lockup: the shield emblem beside the script wordmark (assets/brand/). The font size of
-// .wx-logo sets the shield's height; alt text sits on the wordmark only.
+// The logo lockup: the shield emblem beside the script wordmark (assets/brand/). The wordmark file is
+// cropped to its letters, so its CSS height is the height of the letters themselves; alt text sits on
+// the wordmark only.
 function logoHTML(alt = 'Wellax', lazy = false) {
     const load = lazy ? ' loading="lazy"' : '';
     return `<span class="wx-logo"><img class="wx-logo__shield" src="assets/brand/wellax-shield-144.png" alt="" width="125" height="144"${load}>`
-        + `<img class="wx-logo__script" src="assets/brand/wellax-script-letters.svg" alt="${alt}" width="186" height="67"${load}></span>`;
+        + `<img class="wx-logo__script" src="assets/brand/wellax-wordmark.svg" alt="${alt}" width="246" height="72"${load}></span>`;
 }
 
 /*
@@ -32,7 +33,7 @@ const catalogProducts = [
         type: 'Lastik parlatıcı',
         name: 'Wellax Lastik Parlatıcı',
         packName: 'E-X-T Tyre Shine, SiO₂ Coating',
-        volume: '', dilution: '',
+        volume: '600 ml', dilution: '',
         specs: [['Form', 'Aerosol'], ['Teknoloji', 'SiO₂']],
         summary: 'SiO₂ katkılı parlaklık; hızlı kurur, yağlı iz bırakmaz, çatlama ve solmaya karşı korur.',
         features: ['Lastiğe ultra parlak, yenilenmiş görünüm', 'Hızlı kurur, yağlı iz bırakmaz', 'Çatlama ve solmaya karşı uzun süreli koruma', 'SiO₂ katkılı, hidrofobik formül'],
@@ -43,7 +44,7 @@ const catalogProducts = [
         type: 'Torpido parlatıcı',
         name: 'Wellax Radiant Torpido Parlatıcı',
         packName: 'Radiant Super Shine & VRP',
-        volume: '', dilution: '',
+        volume: '750 ml', dilution: '',
         badges: ['%20 ekstra'],
         specs: [['Form', 'Aerosol'], ['Etki', 'Antistatik']],
         summary: 'Torpido, kapı içi ve plastiklerde parlaklık; antistatik etkiyle tozu geciktirir.',
@@ -63,22 +64,11 @@ const catalogProducts = [
         images: ['wx-susuz-motor.jpg']
     },
     {
-        id: 18, group: 'aerosol', category: 'sprey', short: 'Fren Balata',
-        type: 'Fren temizleyici',
-        name: 'Wellax Fren Balata Temizleyici',
-        packName: 'Brake Cleaner, Fren Balata Temizleme Spreyi',
-        volume: '', dilution: '',
-        specs: [['Form', 'Aerosol'], ['Uygulama', 'Sökmeden']],
-        summary: 'Balata, disk ve kampanada iz bırakmadan temizler; parça sökmeden uygulanır.',
-        features: ['Balata, disk ve kampana için', 'İz bırakmaz', 'Parça sökmeden uygulanır'],
-        images: ['wx-fren-balata.jpg']
-    },
-    {
         id: 19, group: 'aerosol', category: 'sprey', short: 'T-E-X Foam',
         type: 'Döşeme köpüğü',
         name: 'Wellax Temizleme Köpüğü',
         packName: 'T-E-X Cleaning Foam, Active Foam',
-        volume: '', dilution: '',
+        volume: '600 ml', dilution: '',
         specs: [['Form', 'Aktif köpük'], ['Yüzey', 'Kumaş, vinil']],
         summary: 'Kumaş döşeme, tavan, koltuk, halı, plastik ve vinilde leke ve kokuyu giderir.',
         features: ['Kumaş döşeme, tavan, koltuk ve halı için', 'Plastik ve vinil yüzeylerde de kullanılır', 'Leke ve kötü kokuyu giderir'],
@@ -89,7 +79,7 @@ const catalogProducts = [
         type: 'Sprey cila',
         name: 'Wellax Rapid Wax SiO₂ Sprey Cila',
         packName: 'Rapid Wax, SiO₂ Coating',
-        volume: '', dilution: '',
+        volume: '500 ml', dilution: '',
         specs: [['Form', 'Aerosol'], ['Teknoloji', 'SiO₂']],
         summary: 'SiO₂ katkılı sprey cila; ekstra parlaklık, uzun süreli koruma ve su iticilik.',
         features: ['Ekstra parlaklık', 'Uzun süreli koruma', 'Hidrofobik, su itici yüzey', 'SiO₂ kaplama teknolojisi'],
@@ -100,7 +90,7 @@ const catalogProducts = [
         type: 'Yapışkan sökücü',
         name: 'Wellax Force Yapışkan Sökücü',
         packName: 'Force Adhesive Remover',
-        volume: '', dilution: '',
+        volume: '500 ml', dilution: '',
         specs: [['Form', 'Aerosol'], ['Formül', 'Ekstra güçlü']],
         summary: 'Ekstra güçlü formülüyle yapışkan kalıntılarını çözer, yüzeyi kolayca temizler.',
         features: ['Ekstra güçlü formül', 'Yapışkan kalıntılarını çözer', 'Kolay temizlik'],
@@ -118,7 +108,73 @@ const catalogProducts = [
         features: ['Gıcırtıları keser', 'Nemi uzaklaştırır', 'Temizler ve korur', 'Paslı parçaları gevşetir', 'Sıkışan mekanizmaları serbest bırakır'],
         images: ['wx-40.jpg']
     },
-
+    {
+        id: 18, group: 'aerosol', category: 'sprey', short: 'Fren Balata',
+        type: 'Fren temizleyici',
+        name: 'Wellax Fren Balata Temizleyici',
+        packName: 'Brake Cleaner, Fren Balata Temizleme Spreyi',
+        volume: '500 ml', dilution: '',
+        specs: [['Form', 'Aerosol'], ['Uygulama', 'Sökmeden']],
+        summary: 'Balata, disk ve kampanada iz bırakmadan temizler; parça sökmeden uygulanır.',
+        features: ['Balata, disk ve kampana için', 'İz bırakmaz', 'Parça sökmeden uygulanır'],
+        images: ['wx-fren-balata.jpg']
+    },
+    // ---------------- Aerosol grubu: geniş alan ve ortam kokuları ----------------
+    {
+        id: 27, group: 'aerosol', category: 'koku', short: 'Large Area',
+        type: 'Geniş alan kokusu',
+        name: 'Wellax Geniş Alan Koku Giderici',
+        packName: 'Large Area Odour Eliminator',
+        volume: '500 ml', dilution: '',
+        specs: [['Form', 'Aerosol'], ['Alan', 'Geniş alan']],
+        summary: 'Showroom, servis, ofis ve otopark gibi geniş alanlarda kötü kokuya karşı.',
+        features: ['Kötü kokulara karşı etkili', 'Showroom, servis, ofis ve otopark gibi geniş alanlar için'],
+        images: ['wx-large-area-odour.jpg']
+    },
+    {
+        id: 28, group: 'aerosol', category: 'koku', short: 'Cherry',
+        type: 'Geniş alan kokusu',
+        name: 'Wellax Cherry Geniş Alan Koku Giderici',
+        packName: 'Cherry, Large Area Odour Eliminator',
+        volume: '500 ml', dilution: '',
+        specs: [['Form', 'Aerosol'], ['Koku', 'Kiraz']],
+        summary: 'Kiraz kokulu geniş alan koku giderici; showroom, servis ve ofisler için.',
+        features: ['Kiraz (cherry) kokusu', 'Geniş alanlarda kötü kokuya karşı', 'Showroom, servis, ofis ve otopark için'],
+        images: ['wx-cherry-large-area.jpg']
+    },
+    {
+        id: 33, group: 'aerosol', category: 'koku', short: 'Biscotto',
+        type: 'Geniş alan kokusu',
+        name: 'Wellax Biscotto Geniş Alan Koku Giderici',
+        packName: 'Biscotto, Large Area Odour Eliminator',
+        volume: '600 ml', dilution: '',
+        specs: [['Form', 'Aerosol'], ['Koku', 'Biscotto']],
+        summary: 'Bisküvi kokulu geniş alan koku giderici; showroom, servis ve ofisler için.',
+        features: ['Biscotto (bisküvi) kokusu', 'Geniş alanlarda kötü kokuya karşı', 'Showroom, servis, ofis ve otopark için'],
+        images: ['wx-biscotto.jpg']
+    },
+    {
+        id: 25, group: 'aerosol', category: 'koku', short: 'Islambol',
+        type: 'Ortam parfümü',
+        name: 'Wellax Islambol Ortam Parfümü',
+        packName: 'Islambol, Ambient Fragrance',
+        volume: '500 ml', dilution: '',
+        specs: [['Form', 'Aerosol'], ['Ambalaj', 'Özel tasarım']],
+        summary: 'Kubbe ve tuğra motifli, İstanbul temalı özel ambalajda ortam parfümü.',
+        features: ['Ortam parfümü (ambient fragrance)', 'Kubbe ve tuğra motifli özel tasarım ambalaj'],
+        images: ['wx-islambol.jpg']
+    },
+    {
+        id: 26, group: 'aerosol', category: 'koku', short: 'Royal Ventura',
+        type: 'Ortam parfümü',
+        name: 'Wellax Royal Ventura Ortam Parfümü',
+        packName: 'Royal Ventura, Ambient Fragrance',
+        volume: '500 ml', dilution: '',
+        specs: [['Form', 'Aerosol'], ['Ambalaj', 'Özel seri']],
+        summary: 'Melek figürlü özel seri ambalajda Royal Ventura ortam parfümü.',
+        features: ['Ortam parfümü (ambient fragrance)', 'Royal Ventura koku profili', 'Melek figürlü özel seri ambalaj'],
+        images: ['wx-royal-ventura.jpg']
+    },
     // ---------------- Aerosol grubu: klima bombaları ----------------
     {
         id: 11, group: 'aerosol', category: 'klima', short: 'Strong Desire',
@@ -175,63 +231,6 @@ const catalogProducts = [
         summary: 'Black Diamond kokulu ortam tazeleme spreyi; klima ve kabin için.',
         features: ['Black Diamond koku profili', 'Ortam tazeleme spreyi', 'Klima ve kabin için'],
         images: ['wx-black-diamond.jpg']
-    },
-
-    // ---------------- Ortam ve geniş alan kokuları ----------------
-    {
-        id: 27, group: 'aerosol', category: 'koku', short: 'Large Area',
-        type: 'Geniş alan kokusu',
-        name: 'Wellax Geniş Alan Koku Giderici',
-        packName: 'Large Area Odour Eliminator',
-        volume: '', dilution: '',
-        specs: [['Form', 'Aerosol'], ['Alan', 'Geniş alan']],
-        summary: 'Showroom, servis, ofis ve otopark gibi geniş alanlarda kötü kokuya karşı.',
-        features: ['Kötü kokulara karşı etkili', 'Showroom, servis, ofis ve otopark gibi geniş alanlar için'],
-        images: ['wx-large-area-odour.jpg']
-    },
-    {
-        id: 28, group: 'aerosol', category: 'koku', short: 'Cherry',
-        type: 'Geniş alan kokusu',
-        name: 'Wellax Cherry Geniş Alan Koku Giderici',
-        packName: 'Cherry, Large Area Odour Eliminator',
-        volume: '', dilution: '',
-        specs: [['Form', 'Aerosol'], ['Koku', 'Kiraz']],
-        summary: 'Kiraz kokulu geniş alan koku giderici; showroom, servis ve ofisler için.',
-        features: ['Kiraz (cherry) kokusu', 'Geniş alanlarda kötü kokuya karşı', 'Showroom, servis, ofis ve otopark için'],
-        images: ['wx-cherry-large-area.jpg']
-    },
-    {
-        id: 33, group: 'aerosol', category: 'koku', short: 'Biscotto',
-        type: 'Geniş alan kokusu',
-        name: 'Wellax Biscotto Geniş Alan Koku Giderici',
-        packName: 'Biscotto, Large Area Odour Eliminator',
-        volume: '', dilution: '',
-        specs: [['Form', 'Aerosol'], ['Koku', 'Biscotto']],
-        summary: 'Bisküvi kokulu geniş alan koku giderici; showroom, servis ve ofisler için.',
-        features: ['Biscotto (bisküvi) kokusu', 'Geniş alanlarda kötü kokuya karşı', 'Showroom, servis, ofis ve otopark için'],
-        images: ['wx-biscotto.jpg']
-    },
-    {
-        id: 25, group: 'aerosol', category: 'koku', short: 'Islambol',
-        type: 'Ortam parfümü',
-        name: 'Wellax Islambol Ortam Parfümü',
-        packName: 'Islambol, Ambient Fragrance',
-        volume: '', dilution: '',
-        specs: [['Form', 'Aerosol'], ['Ambalaj', 'Özel tasarım']],
-        summary: 'Kubbe ve tuğra motifli, İstanbul temalı özel ambalajda ortam parfümü.',
-        features: ['Ortam parfümü (ambient fragrance)', 'Kubbe ve tuğra motifli özel tasarım ambalaj'],
-        images: ['wx-islambol.jpg']
-    },
-    {
-        id: 26, group: 'aerosol', category: 'koku', short: 'Royal Ventura',
-        type: 'Ortam parfümü',
-        name: 'Wellax Royal Ventura Ortam Parfümü',
-        packName: 'Royal Ventura, Ambient Fragrance',
-        volume: '', dilution: '',
-        specs: [['Form', 'Aerosol'], ['Ambalaj', 'Özel seri']],
-        summary: 'Melek figürlü özel seri ambalajda Royal Ventura ortam parfümü.',
-        features: ['Ortam parfümü (ambient fragrance)', 'Royal Ventura koku profili', 'Melek figürlü özel seri ambalaj'],
-        images: ['wx-royal-ventura.jpg']
     },
     // ---------------- Sıvı grubu: yıkama, cila, jant ve iç temizlik ----------------
     {
@@ -308,7 +307,7 @@ const catalogProducts = [
     },
     {
         id: 6, group: 'sivi', category: 'sivi', sub: 'bakim', short: 'Hızlı Cila',
-        type: 'Hızlı cila',
+        type: 'Seramik bazlı cila',
         name: 'Wx Hızlı Cila',
         packName: 'Rapid Wax Exclusive Series, Hızlı Cila',
         volume: '5 L', dilution: '',
@@ -387,8 +386,8 @@ const CATALOG_FILTERS = {
     all: { label: 'Tümü', test: () => true },
     aerosol: { label: 'Aerosol ürünler', test: (p) => p.group === 'aerosol' },
     sprey: { label: 'Bakım spreyleri', group: 'aerosol', test: (p) => p.category === 'sprey' },
-    klima: { label: 'Klima bombaları', group: 'aerosol', test: (p) => p.category === 'klima' },
     koku: { label: 'Ortam kokuları', group: 'aerosol', test: (p) => p.group === 'aerosol' && p.category === 'koku' },
+    klima: { label: 'Klima bombaları', group: 'aerosol', test: (p) => p.category === 'klima' },
     sivi: { label: 'Sıvı ürünler', test: (p) => p.group === 'sivi' },
     yikama: { label: 'Yıkama ve köpük', group: 'sivi', test: (p) => p.sub === 'yikama' },
     jant: { label: 'Jant ve motor', group: 'sivi', test: (p) => p.sub === 'jant' },
@@ -406,14 +405,13 @@ const CATEGORY_INFO = {
 const GROUP_LABELS = { sivi: 'Sıvı (bidon)', aerosol: 'Aerosol (sprey kutu)' };
 // Gruplar ve alt sekmeler (önce aerosol, sonra sıvı). Menü, ana sayfa ve katalog bu listeyi izler.
 const GROUPS = [
-    { key: 'aerosol', title: 'Aerosol ürünler', short: 'Aerosol', desc: 'Bakım spreyleri, klima bombaları ve ortam kokuları', subs: ['sprey', 'klima', 'koku'] },
+    { key: 'aerosol', title: 'Aerosol ürünler', short: 'Aerosol', desc: 'Bakım spreyleri, ortam kokuları ve klima bombaları', subs: ['sprey', 'koku', 'klima'] },
     { key: 'sivi', title: 'Sıvı ürünler', short: 'Sıvı', desc: 'Yıkama köpükleri, jant ve motor temizleyiciler, bakım ürünleri', subs: ['yikama', 'jant', 'bakim'] }
 ];
 
-// Ana sayfa vitrini: her grubun üç ürünü (aerosol: 17, 14, 29; sıvı: 2, 6, 1). Müşteri ürün
-// sıralamasını gönderdiğinde catalogProducts dizisinin sırası ve bu liste güncellenir.
-const HOME_SHOWCASE_IDS = [17, 14, 29, 2, 6, 1];
-const MEGA_FEATURED_IDS = [2, 17, 14];
+// Ana sayfa vitrini: her grubun ilk üç kartı. Aerosol müşterinin sıralamasını izler (Lastik
+// parlatıcı, Radiant, Susuz motor); listede olmayan ürünler catalogProducts sırasıyla gelir.
+const HOME_SHOWCASE_IDS = [15, 16, 17, 2, 6, 1];
 
 /* ---------------------------------------------------------------------
    Gerçek oranlı ürün boyu: kartlarda ürünler hacimlerine göre farklı
@@ -472,27 +470,36 @@ function volumeLabel(item) {
 }
 
 /* ---------------------------------------------------------------------
-   İletişim noktaları: aerosol ve sıvı grupları için ayrı üretim tesisi,
-   depo ve şirket e-postası. Adresi boş bırakılan satır "eklenecek" yazar.
-   E-postaların kişisel adreslere yönlendirilmesi alan adı sağlayıcısında
-   (DNS / e-posta yönlendirme) yapılır; bu dosya yalnızca adresleri gösterir.
+   İletişim noktaları: aerosol ve sıvı ekiplerinin e-postaları (birden çok
+   olabilir), üretim tesisi adresi ve Wellax deposu. Adresi boş bırakılan
+   üretim tesisi satırı sitede görünmez; adres yazılınca kendiliğinden gelir.
    --------------------------------------------------------------------- */
 const CONTACT = {
-    hq: { title: 'Merkez ofis', address: 'İnönü Mah. Büyük Atatürk Cd. No:17/A, 34750 Ataşehir/İstanbul' },
+    depot: { title: 'Wellax depo adresi', address: 'İnönü Mah. Büyük Atatürk Cd. No:17/A, 34750 Ataşehir/İstanbul' },
     hours: 'Pazartesi-Cuma 09:00-18:00',
-    email: 'info@wellaxtr.com',
+    emails: ['info@wellaxtr.com'],
     groups: [
         {
-            key: 'aerosol', title: 'Aerosol ürünler', email: 'aerosol@wellaxtr.com',
-            sites: [{ kind: 'Üretim tesisi', address: '' }, { kind: 'Depo', address: '' }]
+            key: 'aerosol', title: 'Aerosol ürünler',
+            emails: ['ozgurbudak@aerosolturkiye.com', 'denizulas@aerosolturkiye.com'],
+            plant: 'Atatürk Sanayi Bölgesi, Hadımköy Mah. Hamit Kaplan Sk. No:10, 34555 Arnavutköy/İstanbul'
         },
         {
-            key: 'sivi', title: 'Sıvı ürünler', email: 'sivi@wellaxtr.com',
-            sites: [{ kind: 'Üretim tesisi', address: '' }, { kind: 'Depo', address: '' }]
+            key: 'sivi', title: 'Sıvı ürünler',
+            emails: ['ozgurbudak@wellaxtr.com', 'denizulas@wellaxtr.com'],
+            plant: ''
         }
     ],
-    fason: { email: 'fason@wellaxtr.com' }
+    fason: { emails: ['fason@wellaxtr.com'] }
 };
+
+// mailto: address of a contact (every address of the team), and its addresses as separate links
+function mailtoOf(contact) {
+    return `mailto:${contact.emails.join(',')}`;
+}
+function mailLinksHTML(contact, sep = ', ') {
+    return contact.emails.map((m) => `<a href="mailto:${m}">${m}</a>`).join(sep);
+}
 
 /* ---------------------------------------------------------------------
    Yardımcılar
@@ -708,12 +715,12 @@ const FASON_PAGES = [
 
 // Teklif formunun konuları ve gittiği adres (CONTACT içinden)
 const REQUEST_TOPICS = [
-    { key: 'aerosol', label: 'Aerosol ürünler', to: () => CONTACT.groups[0].email },
-    { key: 'sivi', label: 'Sıvı ürünler', to: () => CONTACT.groups[1].email },
-    { key: 'aerosol-fason', label: 'Aerosol fason üretim', to: () => CONTACT.fason.email },
-    { key: 'sivi-fason', label: 'Sıvı fason üretim', to: () => CONTACT.fason.email },
-    { key: 'bayilik', label: 'Bayilik başvurusu', to: () => CONTACT.email },
-    { key: 'diger', label: 'Diğer', to: () => CONTACT.email }
+    { key: 'aerosol', label: 'Aerosol ürünler', to: () => CONTACT.groups[0] },
+    { key: 'sivi', label: 'Sıvı ürünler', to: () => CONTACT.groups[1] },
+    { key: 'aerosol-fason', label: 'Aerosol fason üretim', to: () => CONTACT.fason },
+    { key: 'sivi-fason', label: 'Sıvı fason üretim', to: () => CONTACT.fason },
+    { key: 'bayilik', label: 'Bayilik başvurusu', to: () => CONTACT },
+    { key: 'diger', label: 'Diğer', to: () => CONTACT }
 ];
 
 // uniform: every product at one height (menu, product page, fason pages); otherwise the true
@@ -882,9 +889,9 @@ function footerHTML() {
             <a href="index.html" aria-label="Wellax anasayfa">${logoHTML('Wellax', true)}</a>
             <p>Aerosol ve sıvı araç bakım ürünleri. 1975'ten beri %100 yerli üretim.</p>
             <div class="wl-foot__contact">
-                <span>${escapeHTML(CONTACT.hq.address)}</span>
+                <span>Wellax depo: ${escapeHTML(CONTACT.depot.address)}</span>
                 <a href="${PHONE_HREF}">${PHONE_LABEL}</a>
-                <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>
+                ${mailLinksHTML(CONTACT, '')}
                 <span>${escapeHTML(CONTACT.hours)}</span>
             </div>
         </div>
@@ -996,8 +1003,8 @@ function handleMailFormSubmit(event) {
     const form = event.target;
     if (!formIsValid(form)) { showToast('Lütfen ad soyad ve telefon alanlarını doldurun.'); return; }
     const r = composeRequest(form);
-    window.location.href = `mailto:${r.to}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
-    showToast(`E-posta uygulamanız açılıyor (${r.to}). Göndermeniz yeterli.`);
+    window.location.href = `${mailtoOf(r.to)}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
+    showToast(`E-posta uygulamanız açılıyor (${r.to.emails.join(', ')}). Göndermeniz yeterli.`);
     if (form.closest('.wl-modal')) setTimeout(closeContactModal, 400);
 }
 

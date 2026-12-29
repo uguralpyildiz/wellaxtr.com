@@ -56,6 +56,32 @@ ORGANIZATION = {
         'postalCode': '34750',
         'addressCountry': 'TR',
     },
+    'location': [
+        {
+            '@type': 'Place',
+            'name': 'Aerosol üretim tesisi',
+            'address': {
+                '@type': 'PostalAddress',
+                'streetAddress': 'Atatürk Sanayi Bölgesi, Hadımköy Mah. Hamit Kaplan Sk. No:10',
+                'addressLocality': 'Arnavutköy',
+                'addressRegion': 'İstanbul',
+                'postalCode': '34555',
+                'addressCountry': 'TR',
+            },
+        },
+        {
+            '@type': 'Place',
+            'name': 'Wellax depo',
+            'address': {
+                '@type': 'PostalAddress',
+                'streetAddress': 'İnönü Mah. Büyük Atatürk Cd. No:17/A',
+                'addressLocality': 'Ataşehir',
+                'addressRegion': 'İstanbul',
+                'postalCode': '34750',
+                'addressCountry': 'TR',
+            },
+        },
+    ],
     'contactPoint': [{
         '@type': 'ContactPoint',
         'telephone': '+90 532 453 60 23',

@@ -86,13 +86,12 @@ function initProps(root) {
 }
 
 /* ---------------------------------------------------------------------
-   İletişim noktaları: aerosol ve sıvı ürünler için ayrı e-posta, üretim
-   tesisi ve depo (CONTACT, wellax.js); yanında merkez ofis.
+   İletişim noktaları: aerosol ve sıvı ekiplerinin e-postaları ve üretim
+   tesisi (CONTACT, wellax.js); yanında Wellax depo adresi.
    --------------------------------------------------------------------- */
+// value: plain text (linked when href is given), or ready HTML
 function contactRow(ico, label, value, href) {
-    const v = value
-        ? (href ? `<a href="${href}">${escapeHTML(value)}</a>` : escapeHTML(value))
-        : '<span class="is-pending">Adres bilgisi eklenecek</span>';
+    const v = value.html || (href ? `<a href="${href}">${escapeHTML(value)}</a>` : escapeHTML(value));
     return `<div>${icon(ico)}<dt>${escapeHTML(label)}</dt><dd>${v}</dd></div>`;
 }
 
@@ -105,30 +104,30 @@ function pointsHTML() {
     <article class="wl-point" data-rise style="--d:${(i * 0.08).toFixed(2)}s">
         <h3>${escapeHTML(g.title)}</h3>
         <dl>
-            ${contactRow('mail', 'E-posta', g.email, `mailto:${g.email}`)}
-            ${g.sites.map((x) => contactRow(x.kind === 'Depo' ? 'warehouse' : 'factory', x.kind, x.address, x.address ? mapsHref(x.address) : '')).join('')}
+            ${contactRow('mail', 'E-posta', { html: mailLinksHTML(g, '<br>') })}
+            ${g.plant ? contactRow('factory', 'Üretim tesisi', g.plant, mapsHref(g.plant)) : ''}
         </dl>
         <div class="wl-point__foot">
             <button type="button" class="wl-btn wl-btn--sm" data-contact="${escapeHTML(g.title)} hakkında talep" data-topic="${g.key}">Talep gönder</button>
-            <a class="wl-btn wl-btn--sm wl-btn--ghost" href="mailto:${g.email}">E-posta yaz</a>
+            <a class="wl-btn wl-btn--sm wl-btn--ghost" href="${mailtoOf(g)}">E-posta yaz</a>
         </div>
     </article>`;
-    const hq = `
+    const depot = `
     <article class="wl-point" data-rise style="--d:.16s">
-        <h3>${escapeHTML(CONTACT.hq.title)}</h3>
+        <h3>${escapeHTML(CONTACT.depot.title)}</h3>
         <dl>
-            ${contactRow('map-pin', 'Adres', CONTACT.hq.address, mapsHref(CONTACT.hq.address))}
+            ${contactRow('map-pin', 'Adres', CONTACT.depot.address, mapsHref(CONTACT.depot.address))}
             ${contactRow('phone', 'Telefon ve WhatsApp', PHONE_LABEL, PHONE_HREF)}
-            ${contactRow('mail', 'Genel bilgi ve bayilik', CONTACT.email, `mailto:${CONTACT.email}`)}
-            ${contactRow('factory', 'Fason üretim', CONTACT.fason.email, `mailto:${CONTACT.fason.email}`)}
+            ${contactRow('mail', 'Genel bilgi ve bayilik', { html: mailLinksHTML(CONTACT, '<br>') })}
+            ${contactRow('mail', 'Fason üretim', { html: mailLinksHTML(CONTACT.fason, '<br>') })}
             ${contactRow('clock', 'Çalışma saatleri', CONTACT.hours)}
         </dl>
         <div class="wl-point__foot">
             <a class="wl-btn wl-btn--sm" href="${PHONE_HREF}">Arayın</a>
-            <a class="wl-btn wl-btn--sm wl-btn--ghost" href="${mapsHref(CONTACT.hq.address)}" target="_blank" rel="noopener">Yol tarifi</a>
+            <a class="wl-btn wl-btn--sm wl-btn--ghost" href="${mapsHref(CONTACT.depot.address)}" target="_blank" rel="noopener">Yol tarifi</a>
         </div>
     </article>`;
-    return CONTACT.groups.map(groupCard).join('') + hq;
+    return CONTACT.groups.map(groupCard).join('') + depot;
 }
 
 function initPoints(root) {
@@ -144,9 +143,75 @@ function pauseOtherVideos(except) {
     });
 }
 
-// Hero: wide or tall cut by screen shape; pauses off screen, in a hidden tab, and for
-// reduced motion or data saver (then the poster stays until the visitor presses play).
-// The poster is a <picture> under the video, so the right image shows before any script.
+// Home hero: the background video, and in front of it the Wellax product of the scene on screen.
+// The video is cut in equal scenes (HERO_SCENE seconds, in the order of data-hero-products) and the
+// next scene starts to fade in HERO_FADE seconds early; the products follow the video's own clock.
+// Where the video cannot play (low power mode, a failed download) a plain timer moves them on.
+// Reduced motion or data saver: the poster and the first product stay, the bars still change it.
+const HERO_SCENE = 3.8;
+const HERO_FADE = 0.6;
+const HERO_IMG_DIR = 'assets/media/hero/';
+
+function heroStage(hero) {
+    const el = hero.querySelector('[data-hero-products]');
+    const items = el ? el.getAttribute('data-hero-products').split(',').map((id) => getProduct(Number(id))).filter(Boolean) : [];
+    if (!items.length) return null;
+    const label = (p) => `${p.short}, ${p.type.toLocaleLowerCase('tr')}`;
+    // the canisters are wide: a little lower than the cans, so every product weighs the same
+    el.innerHTML = `
+<div class="wl-hero__figs" aria-hidden="true">${items.map((p) => `<span class="wl-hero__fig" data-pos="wait" style="--k:${p.group === 'sivi' ? '.76' : '1'}"><img alt="" decoding="async" data-src="${HERO_IMG_DIR}${productSlug(p)}.webp"></span>`).join('')}</div>
+<div class="wl-hero__bars" role="group" aria-label="Videodaki ürünler">${items.map((p) => `<button type="button" aria-label="${escapeHTML(label(p))}"><i></i></button>`).join('')}</div>
+<a class="wl-hero__cap" href="${productHref(items[0])}"><b></b><span></span></a>`;
+    const figs = [...el.querySelectorAll('.wl-hero__fig')];
+    const bars = [...el.querySelectorAll('.wl-hero__bars button')];
+    const cap = el.querySelector('.wl-hero__cap');
+    const n = items.length;
+    let current = -1;
+    let swap = 0;
+    const wake = (i) => {
+        const img = figs[(i + n) % n].firstChild;
+        const src = img.getAttribute('data-src');
+        if (!src) return;
+        img.removeAttribute('data-src');
+        img.addEventListener('load', () => img.parentNode.classList.add('is-loaded'), { once: true });
+        img.src = src;
+    };
+    const caption = () => {
+        const p = items[current];
+        cap.setAttribute('href', productHref(p));
+        cap.firstChild.textContent = p.short;
+        cap.lastChild.textContent = p.type;
+        cap.classList.remove('is-changing');
+    };
+    const show = (i) => {
+        if (i === current) return;
+        const first = current < 0;
+        current = i;
+        [0, 1, 2].forEach((d) => wake(i + d));
+        // 0 in front, 1 and 2 waiting behind it on the right, the last one leaving on the left
+        figs.forEach((f, k) => {
+            const d = (k - i + n) % n;
+            f.setAttribute('data-pos', d === n - 1 && n > 3 ? 'out' : (d < 3 ? d : 'wait'));
+        });
+        bars.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        clearTimeout(swap);
+        if (first || REDUCE_MOTION.matches) { caption(); return; }
+        cap.classList.add('is-changing');
+        swap = setTimeout(caption, 260);
+    };
+    const total = n * HERO_SCENE;
+    return {
+        el, bars, total,
+        start: (i) => i * HERO_SCENE,
+        draw(t) {
+            const i = Math.floor((t % total + HERO_FADE) / HERO_SCENE) % n;
+            show(i);
+            const done = ((t % total + HERO_FADE) % HERO_SCENE) / HERO_SCENE;
+            bars.forEach((b, k) => b.style.setProperty('--p', k < i ? 1 : (k === i ? done.toFixed(3) : 0)));
+        }
+    };
+}
+
 function initHero() {
     const hero = document.querySelector('[data-hero]');
     if (!hero) return;
@@ -155,8 +220,10 @@ function initHero() {
     if (!video) return;
     const poster = hero.querySelector('.wl-hero__poster img');
     const tall = window.matchMedia('(max-aspect-ratio: 4/5)');
+    const stage = heroStage(hero);
     let userPaused = quietMedia();
     let onScreen = true;
+    let held = false;       // the keyboard is on the product link: it must not change under it
 
     const source = () => video.getAttribute(tall.matches ? 'data-tall' : 'data-wide');
     const load = () => {
@@ -167,23 +234,57 @@ function initHero() {
         if (src && video.getAttribute('src') !== src) { video.setAttribute('src', src); video.load(); }
     };
     const label = () => {
-        const paused = video.paused || userPaused;
-        hero.classList.toggle('is-paused', paused);
-        if (toggle) toggle.setAttribute('aria-label', paused ? 'Arka plan videosunu oynat' : 'Arka plan videosunu durdur');
+        hero.classList.toggle('is-paused', userPaused);
+        if (toggle) toggle.setAttribute('aria-label', userPaused ? 'Arka plan videosunu oynat' : 'Arka plan videosunu durdur');
     };
+
+    // the products' clock: the video's time while it moves, a timer once it has stood still for 4 s
+    let clock = 0;
+    let raf = 0;
+    let last = 0;
+    let seen = -1;
+    let seenAt = 0;
+    let want = 0;           // where the video should start once its file is there
+    const running = () => !userPaused && !held && onScreen && !document.hidden;
+    const frame = (now) => {
+        raf = 0;
+        const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+        last = now;
+        if (!want && video.currentTime !== seen) { seen = video.currentTime; seenAt = now; clock = seen; }
+        else if (now - seenAt > 4000) clock = (clock + dt) % stage.total;
+        stage.draw(clock);
+        tick();
+    };
+    const tick = () => {
+        if (!stage || raf) return;
+        if (running()) raf = requestAnimationFrame(frame); else last = 0;
+    };
+
     const play = () => {
-        if (userPaused || !onScreen || document.hidden) return;
+        if (!running()) return;
         load();
         const p = video.play();
-        if (p && p.catch) p.catch(() => label());
+        // refused (low power mode): the poster stays and the timer takes over at once
+        if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') seenAt = -Infinity; });
+        if (!last) seenAt = performance.now();
+        tick();
     };
-    video.addEventListener('play', label);
-    video.addEventListener('pause', label);
     if (toggle) toggle.addEventListener('click', () => {
-        userPaused = !video.paused && !userPaused;
+        userPaused = !userPaused;
         if (userPaused) video.pause(); else play();
         label();
     });
+    if (stage) {
+        stage.draw(0);
+        stage.bars.forEach((b, i) => b.addEventListener('click', () => {
+            clock = stage.start(i);
+            if (video.readyState > 0) video.currentTime = clock; else want = clock;
+            stage.draw(clock);
+        }));
+        const link = stage.el.querySelector('.wl-hero__cap');
+        link.addEventListener('focus', () => { if (link.matches(':focus-visible')) { held = true; video.pause(); } });
+        link.addEventListener('blur', () => { if (held) { held = false; play(); } });
+    }
     if ('IntersectionObserver' in window) {
         new IntersectionObserver((entries) => {
             onScreen = entries[0].isIntersecting;
@@ -191,11 +292,11 @@ function initHero() {
         }, { threshold: 0.05 }).observe(hero);
     }
     document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else play(); });
+    video.addEventListener('loadedmetadata', () => { if (want) video.currentTime = want % (video.duration || 1); want = 0; });
     const onShape = () => {
         if (!video.getAttribute('src')) return;
-        const t = video.currentTime;
+        want = video.currentTime;
         load();
-        video.addEventListener('loadedmetadata', () => { video.currentTime = t % (video.duration || 1); }, { once: true });
         play();
     };
     if (tall.addEventListener) tall.addEventListener('change', onShape);
@@ -203,7 +304,31 @@ function initHero() {
     play();
 }
 
-// muted loops that play only while on screen (the aerosol line)
+// Fason product lists: on phones each group folds under its heading (the first starts open);
+// wider screens, and visitors without script, see every list.
+function initRange() {
+    const groups = [...document.querySelectorAll('[data-range] .wl-range__group')].filter((g) => g.querySelector('ul'));
+    if (!groups.length) return;
+    const phone = window.matchMedia('(max-width: 680px)');
+    const rows = groups.map((g, i) => {
+        const h = g.querySelector('h3');
+        return { h, name: h.textContent, n: g.querySelectorAll('li').length, list: g.querySelector('ul'), open: i === 0 };
+    });
+    const draw = () => rows.forEach((r) => {
+        if (!phone.matches) { r.h.textContent = r.name; r.list.hidden = false; return; }
+        r.h.innerHTML = `<button type="button" class="wl-range__btn" aria-expanded="${r.open}" aria-controls="${r.list.id}"><span>${escapeHTML(r.name)}</span><small>${r.n} ürün</small>${icon('chevron-down')}</button>`;
+        r.list.hidden = !r.open;
+        r.h.firstChild.addEventListener('click', (e) => {
+            r.open = !r.open;
+            r.list.hidden = !r.open;
+            e.currentTarget.setAttribute('aria-expanded', String(r.open));
+        });
+    });
+    draw();
+    if (phone.addEventListener) phone.addEventListener('change', draw);
+}
+
+// muted loops that play only while on screen (the aerosol line, the production stages)
 function initInviewVideos() {
     const vids = document.querySelectorAll('[data-inview-video]');
     if (!vids.length || quietMedia() || !('IntersectionObserver' in window)) return;
@@ -501,16 +626,14 @@ function initCountUp() {
    --------------------------------------------------------------------- */
 // <a data-mail="fason|aerosol|sivi|info">: adres CONTACT'tan gelir (tek yerden değişir)
 function mailOf(key) {
-    if (key === 'fason') return CONTACT.fason.email;
-    const g = CONTACT.groups.find((x) => x.key === key);
-    return g ? g.email : CONTACT.email;
+    return key === 'fason' ? CONTACT.fason : CONTACT.groups.find((x) => x.key === key) || CONTACT;
 }
 
 function initMails() {
     document.querySelectorAll('a[data-mail]').forEach((a) => {
         const to = mailOf(a.getAttribute('data-mail'));
-        a.href = `mailto:${to}`;
-        if (a.textContent.indexOf('@') !== -1) a.textContent = to;
+        a.href = mailtoOf(to);
+        if (a.textContent.indexOf('@') !== -1) a.textContent = to.emails.join(', ');
     });
 }
 
@@ -572,6 +695,7 @@ function initPage() {
     initProps();
     initPoints();
     initInviewVideos();
+    initRange();
     initFilm();
     initApps();
     initSliders();
@@ -760,7 +884,7 @@ function productPageHTML(item) {
                         <button type="button" class="wl-btn" data-contact="${escapeHTML(item.name)}" data-contact-message="${escapeHTML(`${item.name} için fiyat ve teklif almak istiyorum.`)}" data-topic="${g.key}">Teklif iste</button>
                         ${WHATSAPP_NUMBER ? `<a class="wl-btn wl-btn--ghost" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>` : ''}
                     </div>
-                    <p class="wl-prod__note">${icon('factory')}<span>Wellax tesislerinde üretilir. Toptan ve bayi satışı için: <a href="mailto:${team.email}">${team.email}</a></span></p>
+                    <p class="wl-prod__note">${icon('factory')}<span>Wellax tesislerinde üretilir. Toptan ve bayi satışı için: ${mailLinksHTML(team)}</span></p>
                 </div>
             </div>
         </div>
