@@ -12,6 +12,7 @@
     color-scheme: light;
     --bg: #FFFFFF;
     --alt: #F5F6F7;         /* alternate sections, footer */
+    --ground: #EEF0F3;      /* home: the ground its rows run down on */
     --tile: #F1F2F4;        /* product stages, photo placeholders */
     --tile-2: #E9EBEE;      /* tile hover */
     --line: #E3E6E9;
@@ -21,6 +22,8 @@
     --text: #4A5058;        /* body text */
     --mute: #6C727A;
     --mute-2: #8F969E;
+    --accent: #F5D117;      /* the yellow of the Wellax cans: one band on the home page */
+    --dark: #23272C;        /* dealers' map on the home page */
     --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --wrap: 1680px;
     --gut: clamp(20px, 4vw, 48px);
@@ -69,8 +72,7 @@ em, i, cite { font-style: normal; }
 .wl-wrap { width: min(100% - 2 * var(--gut), var(--wrap)); margin-inline: auto; }
 .wl-sec { padding-block: var(--sec); }
 .wl-sec--alt { background: var(--alt); }
-.wl-sec--line { padding-top: 0; }
-.wl-sec--line > .wl-wrap { padding-top: var(--sec); border-top: 1px solid var(--line); }
+.wl-sec--ground { background: var(--ground); }
 .wl-sec--tight { padding-top: 0; }
 
 /* ---------- type ---------- */
@@ -89,7 +91,7 @@ em, i, cite { font-style: normal; }
 .wl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(32px, 4vw, 56px); }
 .wl-head__text { max-width: 760px; }
 .wl-head__text > .wl-lead { margin-top: 14px; }
-.wl-head > .wl-link, .wl-head > .wl-head__aside { flex: none; margin-bottom: 4px; }
+.wl-head > .wl-link { flex: none; margin-bottom: 4px; }
 
 /* ---------- buttons and links ---------- */
 .wl-btn {
@@ -354,7 +356,81 @@ em, i, cite { font-style: normal; }
 .wl-hero [data-when="play"], .wl-hero.is-paused [data-when="pause"] { display: none; }
 .wl-hero.is-paused [data-when="play"] { display: contents; }
 
-/* intro and figures */
+/* ---------- home: the page runs down in full-width rows ----------
+   Statement, then one row per product family: text on the left with an outlined word behind it,
+   the picture on the right running off the page's edge. [data-drift] sets --p, -1 (coming in at the
+   bottom) to 1 (leaving at the top): words, pictures and the running title move with it (initDrift). */
+.wl-say { position: relative; overflow: hidden; background: var(--ground); padding-block: clamp(88px, 11vw, 184px) clamp(72px, 8vw, 136px); text-align: center; }
+.wl-say::before { content: ""; position: absolute; left: 50%; top: 50%; width: clamp(1180px, 88vw, 1700px); aspect-ratio: 5 / 3; background: url("media/akis/cizgi.svg?v=1") center / contain no-repeat; opacity: .5; transform: translate3d(-50%, calc(-50% - var(--p, 0) * 70px), 0) rotate(calc(var(--p, 0) * 9deg)); }
+.wl-say::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--ground), rgba(238, 240, 243, 0) 22%, rgba(238, 240, 243, 0) 74%, var(--ground)); }
+.wl-say > .wl-wrap { position: relative; z-index: 1; }
+.wl-say__title { max-width: 21em; margin-inline: auto; font-size: clamp(24px, 4.7vw, 80px); line-height: 1.1; letter-spacing: -.032em; text-wrap: balance; }
+.wl-say__title small { font-size: .42em; letter-spacing: -.01em; vertical-align: .42em; }
+.wl-say .wl-lead { max-width: 58ch; margin: clamp(22px, 2.2vw, 34px) auto 0; }
+.wl-say .wl-btns { justify-content: center; margin-top: clamp(28px, 2.8vw, 42px); }
+
+.wl-flow { container-type: inline-size; background: var(--ground); overflow: hidden; overflow: clip; }
+.wl-flow__head { display: grid; justify-items: center; gap: 12px; padding: clamp(40px, 4.4vw, 72px) var(--gut) clamp(20px, 2vw, 32px); text-align: center; }
+.wl-flow__head .wl-h2 { font-size: clamp(32px, 3.6vw, 56px); }
+/* --cq: one hundredth of the row's width; browsers without container units (iOS 15) take it from the screen */
+.wl-row { --cq: 1vw; --edge: max(var(--gut), calc((100 * var(--cq) - var(--wrap)) / 2)); --media: min(45%, 1080px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--media); align-items: center; padding-block: clamp(28px, 3.5vw, 64px); }
+@supports (width: 1cqw) { .wl-row { --cq: 1cqw; } }
+.wl-row--accent { margin-block: clamp(20px, 2vw, 36px); padding-block: clamp(32px, 4.4vw, 76px); background: var(--accent); }
+.wl-row__text { position: relative; padding: 0 clamp(32px, 6 * var(--cq), 120px) 0 calc(var(--edge) + clamp(0px, 4.4 * var(--cq), 84px)); }
+.wl-row__title { position: relative; font-size: clamp(26px, 2.7vw, 42px); line-height: 1.14; letter-spacing: -.024em; text-wrap: balance; }
+.wl-row__text > p { position: relative; max-width: 44ch; margin-top: 14px; color: var(--text); font-size: clamp(16px, 1.15vw, 18px); line-height: 1.6; text-wrap: pretty; }
+.wl-row--accent .wl-row__text > p { color: var(--ink); }
+.wl-row__text .wl-btn { position: relative; margin-top: clamp(22px, 2vw, 32px); }
+.wl-row .wl-btn--ghost, .wl-say .wl-btn--ghost { border-color: var(--mute-2); }
+.wl-say .wl-btn--ghost { background: var(--ground); }
+.wl-row--accent .wl-btn--ghost { border-color: var(--ink); }
+.wl-row .wl-btn--ghost:hover, .wl-say .wl-btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+/* the outlined word: painted stroke first, then filled with the ground, so only the outer line shows */
+.wl-row__word { position: absolute; left: calc(var(--edge) - var(--gut)); bottom: 100%; margin-bottom: -.5em; font-size: calc(clamp(96px, 13.4 * var(--cq), 236px) * var(--fit, 1)); font-weight: 600; font-stretch: 125%; line-height: 1; letter-spacing: -.02em; white-space: nowrap; pointer-events: none; color: var(--ground); -webkit-text-stroke: 2px #C2C8CF; paint-order: stroke fill; transform: translate3d(calc(-.05em - var(--p, 0) * 3.4 * var(--cq)), 0, 0); }
+.wl-row--accent .wl-row__word { --fit: .86; color: var(--accent); -webkit-text-stroke-color: #D4B20C; }
+.wl-row__media { position: relative; overflow: hidden; aspect-ratio: 1.16; background: var(--tile-2); }
+.wl-row__media img, .wl-row__media video { position: absolute; left: 0; top: -4%; display: block; width: 100%; max-width: none; height: 108%; object-fit: cover; transform: translate3d(0, calc(var(--p, 0) * 3.4%), 0); transition: scale .9s var(--ease); }
+/* the picture is a link too: it grows a little when either the button or the picture is pointed at */
+.wl-row:has(.wl-row__link:hover, .wl-row__media:hover) :is(img, video) { scale: 1.035; }
+
+/* running title and four picture cards (production line) */
+.wl-line { overflow: hidden; overflow: clip; background: var(--ground); padding-block: clamp(48px, 5vw, 88px) var(--sec); }
+.wl-run { margin-bottom: clamp(24px, 2.6vw, 44px); overflow: hidden; font-size: clamp(46px, 6.8vw, 116px); line-height: 1.16; letter-spacing: -.035em; white-space: nowrap; }
+.wl-run__track { display: inline-flex; gap: .62em; transform: translate3d(calc(-14% - var(--p, 0) * 9%), 0, 0); }
+.wl-run__track b { font-stretch: 125%; font-weight: 600; letter-spacing: -.02em; }
+.wl-tiles { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); }
+.wl-tile { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fff; }
+.wl-tile__media { aspect-ratio: 1 / 1; overflow: hidden; background: var(--tile-2); }
+.wl-tile__media img, .wl-tile__media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.wl-tile:hover .wl-tile__media img, .wl-tile:hover .wl-tile__media video { transform: scale(1.04); }
+.wl-tile__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: end; flex: 1; padding: clamp(18px, 1.5vw, 26px); }
+.wl-tile__body h3 { grid-column: 1 / -1; align-self: start; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.3; letter-spacing: -.012em; }
+.wl-tile__body h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.wl-tile__body h3 a:focus-visible { outline: none; }
+.wl-tile__body h3 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wl-tile__body p { align-self: start; color: var(--mute); font-size: 15px; line-height: 1.5; }
+.wl-tile__body .wx-ico { width: 22px; height: 22px; margin-top: 18px; color: var(--ink); transition: transform .3s var(--ease); }
+.wl-tile:hover .wl-tile__body .wx-ico { transform: translateX(4px); }
+.wl-tiles + .wl-film { margin-top: clamp(12px, 1.2vw, 20px); }
+
+/* centred section head */
+.wl-chead { display: grid; justify-items: center; gap: 14px; margin-bottom: clamp(32px, 4vw, 56px); text-align: center; }
+
+/* dealers: the map of Turkey on the dark band, text at the lower left, the car's lit outline (light on transparency) at the lower right */
+.wl-net { position: relative; overflow: hidden; background: var(--dark); color: #fff; }
+.wl-net__car { position: absolute; right: -4%; bottom: clamp(12px, 2vw, 40px); width: min(56%, 1180px); }
+.wl-net__car img { display: block; width: 100%; height: auto; opacity: .85; transform: translate3d(calc(var(--p, 0) * 6%), 0, 0); }
+.wl-net > .wl-wrap { position: relative; padding-block: clamp(56px, 6vw, 104px) clamp(56px, 6vw, 104px); }
+.wl-net .wl-map { width: min(1240px, 100%); margin-inline: auto; }
+.wl-net__text { max-width: min(620px, 45%); margin-top: clamp(24px, 3vw, 72px); }
+.wl-net__text .wl-h2 { color: #fff; }
+.wl-net__text .wl-lead { margin-top: 14px; color: rgba(255, 255, 255, .84); }
+.wl-net__text .wl-btns { margin-top: 30px; }
+.wl-net :focus-visible { outline-color: #fff; }
+.wl-btn--clear { background: transparent; border-color: rgba(255, 255, 255, .55); color: #fff; }
+.wl-btn--clear:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
+
+/* intro and figures (about page) */
 .wl-intro__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); align-items: start; }
 .wl-intro__text .wl-lead + .wl-lead { margin-top: 14px; }
 .wl-intro__text .wl-link { margin-top: 22px; }
@@ -364,19 +440,6 @@ em, i, cite { font-style: normal; }
 .wl-stat b { display: block; color: var(--ink); font-size: clamp(30px, 3vw, 42px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
 .wl-stat > span { display: block; margin-top: 6px; color: var(--mute); font-size: 15px; }
 .wl-stats--3 { --cols: 3; }
-
-/* two feature cards (fason production) */
-.wl-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
-.wl-fcard { display: flex; flex-direction: column; background: #fff; color: var(--text); }
-.wl-sec:not(.wl-sec--alt) .wl-fcard { background: var(--alt); }
-.wl-fcard__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tile); }
-.wl-fcard__media img, .wl-fcard__media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-.wl-fcard:hover .wl-fcard__media img, .wl-fcard:hover .wl-fcard__media video { transform: scale(1.03); }
-.wl-fcard__body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; flex: 1; padding: clamp(24px, 2.6vw, 36px); }
-.wl-fcard__body p { max-width: 52ch; }
-.wl-fcard__body .wl-link { margin-top: auto; padding-top: 10px; }
-.wl-fcard:hover .wl-link { text-decoration: underline; text-underline-offset: 4px; }
-.wl-fcard:hover .wl-link .wx-ico { transform: translateX(3px); }
 
 /* factory film and photos */
 .wl-film { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--tile); }
@@ -397,7 +460,6 @@ em, i, cite { font-style: normal; }
 .wl-film.is-playing .wl-film__cover { display: none; }
 
 .wl-photos { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
-.wl-film + .wl-photos { margin-top: clamp(16px, 2vw, 28px); }
 .wl-photos figure { min-width: 0; }
 .wl-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tile); }
 .wl-photos--4 { --cols: 4; }
@@ -422,18 +484,16 @@ em, i, cite { font-style: normal; }
 .wl-app figcaption a { justify-self: start; color: var(--text); font-size: 14px; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .wl-app figcaption a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
-/* dealers: text beside the map of Turkey */
-.wl-network { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.wl-network .wl-btns { margin-top: 30px; }
+/* map of Turkey (home, dealers): light dots on the dark band */
 .wl-map svg { display: block; width: 100%; height: auto; overflow: visible; }
-.wl-map .dots { fill: #C6CBD1; }
-.wl-map .edge { fill: none; stroke: var(--line-2); stroke-width: 1; }
-.wl-map .route { fill: none; stroke: var(--ink); stroke-opacity: .4; stroke-width: 1.2; stroke-dasharray: 4 6; animation: wl-dash 2.8s linear infinite; }
-.wl-map .city { fill: var(--ink); }
-.wl-map .hub { fill: var(--ink); }
-.wl-map .hub-ring { fill: none; stroke: var(--ink); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: wl-ring 2.6s var(--ease) infinite; }
-.wl-map text { fill: var(--ink-2); font: 500 21px var(--font); }
-.wl-map .hub-label { fill: var(--ink); font-size: 23px; font-weight: 600; }
+.wl-map .dots { fill: rgba(255, 255, 255, .42); }
+.wl-map .edge { fill: none; stroke: rgba(255, 255, 255, .2); stroke-width: 1; }
+.wl-map .route { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 1.2; stroke-dasharray: 4 6; animation: wl-dash 2.8s linear infinite; }
+.wl-map .city { fill: #fff; }
+.wl-map .hub { fill: var(--accent); }
+.wl-map .hub-ring { fill: none; stroke: var(--accent); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: wl-ring 2.6s var(--ease) infinite; }
+.wl-map text { fill: #fff; font: 500 21px var(--font); }
+.wl-map .hub-label { font-size: 23px; font-weight: 600; }
 @keyframes wl-dash { to { stroke-dashoffset: -20; } }
 @keyframes wl-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
 
@@ -692,6 +752,9 @@ a[href^="tel:"] { white-space: nowrap; }
 /* ---------- motion: blocks rise once when they come into view ---------- */
 .js [data-rise] { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
 .js [data-rise].is-in, .wl-noreveal [data-rise] { opacity: 1; transform: none; }
+/* row pictures open from the page's edge */
+.js [data-open] .wl-row__media { clip-path: inset(0 0 0 100%); transition: clip-path 1.2s cubic-bezier(.6, 0, .1, 1); }
+.js [data-open].is-in .wl-row__media, .wl-noreveal [data-open] .wl-row__media { clip-path: inset(0); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1300px) {
@@ -708,8 +771,6 @@ a[href^="tel:"] { white-space: nowrap; }
 @media (max-width: 1023px) {
     .wl-points, .wl-chs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wl-points > :last-child:nth-child(odd), .wl-chs > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .wl-network { grid-template-columns: minmax(0, 1fr); }
-    .wl-network__text { max-width: 640px; }
     .wl-intro__grid, .wl-phead__grid, .wl-faqwrap, .wl-contact, .wl-split, .wl-cta, .wl-prod__grid { grid-template-columns: minmax(0, 1fr); }
     .wl-cta .wl-btns { justify-content: flex-start; }
     .wl-prod__stage { position: relative; top: auto; max-width: 640px; }
@@ -722,6 +783,7 @@ a[href^="tel:"] { white-space: nowrap; }
     .wl-range__group { grid-template-columns: minmax(0, 1fr); }
     .wl-photos { --cols: 2; }
     .wl-photos--4 { row-gap: 32px; }
+    .wl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wl-photos--3 > :last-child { display: none; }
     .wl-404__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -729,6 +791,16 @@ a[href^="tel:"] { white-space: nowrap; }
     .wl-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wl-app--wide { grid-column: 1 / -1; }
     .wl-head { flex-direction: column; align-items: flex-start; }
+    .wl-net > .wl-wrap { padding-bottom: 50vw; }
+    .wl-net__car { right: -30%; bottom: 0; width: 128%; }
+    .wl-net__text { max-width: 620px; }
+    .wl-row { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding-block: 0 clamp(56px, 13vw, 88px); }
+    .wl-row--accent { margin-block: 0 clamp(56px, 13vw, 88px); padding-block: 28px 44px; }
+    .wl-say__title { font-size: clamp(24px, 7.6vw, 60px); }
+    .wl-row__media { order: -1; margin-left: var(--gut); aspect-ratio: 1.12; }
+    .wl-row__text { padding: clamp(64px, 17 * var(--cq), 120px) var(--gut) 0; }
+    .wl-row__text > p { max-width: 54ch; }
+    .wl-row__word { bottom: auto; top: 0; margin: .06em 0 0; font-size: clamp(60px, 21 * var(--cq), 150px); }
     .wl-stats:not(.wl-stats--3) { --cols: 2; }
     .wl-stats:not(.wl-stats--3) .wl-stat:nth-child(odd) { padding-left: 0; border-left: 0; }
     .wl-stats:not(.wl-stats--3) .wl-stat:nth-child(n + 3) { margin-top: 8px; }
@@ -779,7 +851,10 @@ a[href^="tel:"] { white-space: nowrap; }
     .wl-pcard__vol { padding-top: 4px; font-size: 13px; }
     .wl-pcard__badge { left: 8px; top: 8px; padding: 5px 7px; font-size: 11.5px; }
     .wl-points, .wl-chs, .wl-kinds { grid-template-columns: minmax(0, 1fr); }
-    .wl-duo { grid-template-columns: minmax(0, 1fr); }
+    /* production cards: one swipeable row */
+    .wl-tiles { display: flex; gap: 12px; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+    .wl-tiles::-webkit-scrollbar { display: none; }
+    .wl-tile { flex: 0 0 74%; scroll-snap-align: start; }
     .wl-areas { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .wl-area { gap: 6px; padding: 22px 20px; }
     .wl-area h3 { font-size: 17.5px; }
@@ -838,6 +913,7 @@ a[href^="tel:"] { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
     html.wx-smooth { scroll-behavior: auto; }
     .js [data-rise] { opacity: 1; transform: none; transition: none; }
+    .js [data-open] .wl-row__media { clip-path: none; transition: none; }
     .wl-map .route, .wl-map .hub-ring, .wl-status[data-state="open"]::before { animation: none; }
     .wl-prod__fig .wl-fig { animation: none; }
     *, *::before, *::after { transition: none !important; }

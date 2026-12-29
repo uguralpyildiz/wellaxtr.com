@@ -409,10 +409,6 @@ const GROUPS = [
     { key: 'sivi', title: 'Sıvı ürünler', short: 'Sıvı', desc: 'Yıkama köpükleri, jant ve motor temizleyiciler, bakım ürünleri', subs: ['yikama', 'jant', 'bakim'] }
 ];
 
-// Ana sayfa vitrini: her grubun ilk üç kartı. Aerosol müşterinin sıralamasını izler (Lastik
-// parlatıcı, Radiant, Susuz motor); listede olmayan ürünler catalogProducts sırasıyla gelir.
-const HOME_SHOWCASE_IDS = [15, 16, 17, 2, 6, 1];
-
 /* ---------------------------------------------------------------------
    Gerçek oranlı ürün boyu: kartlarda ürünler hacimlerine göre farklı
    boyda durur (600 ml kutu, 150 ml klima bombası, 23 L ve 5 L bidon).
@@ -498,7 +494,8 @@ function mailtoOf(contact) {
     return `mailto:${contact.emails.join(',')}`;
 }
 function mailLinksHTML(contact, sep = ', ') {
-    return contact.emails.map((m) => `<a href="mailto:${m}">${m}</a>`).join(sep);
+    // dar kutuda satır @ işaretinden sonra kırılsın, adresin ortasından değil
+    return contact.emails.map((m) => `<a href="mailto:${m}">${m.replace('@', '@<wbr>')}</a>`).join(sep);
 }
 
 /* ---------------------------------------------------------------------

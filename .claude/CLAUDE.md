@@ -18,9 +18,9 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
    revizyonu doğrudan repoda yapıldı; sahibinin yerel kopyasında yok. Yeni arşivde
    `assets/site.css`, `assets/site.js`, `assets/studio.css`, `assets/media/`, `assets/brand/`,
    `aerosol-fason-uretim.html` ya da `sivi-fason-uretim.html` yoksa, sayfalar yeniden
-   `assets/wellax.css` yüklüyorsa, `index.html`'de `data-hero` video herosu ya da
-   `data-hero-products` ürün sahnesi yoksa, aerosol fason sayfasında `data-range` listeleri
-   yoksa, sayfalar
+   `assets/wellax.css` yüklüyorsa, `index.html`'de `data-hero` video herosu,
+   `data-hero-products` ürün sahnesi ya da `.wl-row` satırları (`assets/media/akis/`) yoksa,
+   aerosol fason sayfasında `data-range` listeleri yoksa, sayfalar
    koyu temaya dönmüşse ya da `markani-olustur.html`'de etiket stüdyosu (`#studyo`) yeniden
    görünüyorsa üzerine yazmadan önce sor.
 4. `python3 _seo/build.py` çalıştır: SEO bloklarını (canonical, Open Graph, JSON-LD, ikonlar)
@@ -51,8 +51,8 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - `<figure>` içinde `src`'li ve `poster`'lı `<video>` (ana sayfada tesis filmi `.wl-film` ve
   uygulama videoları `.wl-app`) VideoObject olarak işlenir: ad `.wx-gal__title`'dan, açıklama
   `aria-label`'dan, süre MP4 dosyasından, yayın tarihi dosyanın repoya girdiği günden okunur.
-  Arka plan videoları (hero, `data-inview-video`) ve başvuru sayfasındaki slider videoları
-  (`<li>` içinde, `data-src` ile) bu kalıpta olmadığı için işlenmez. VideoObject olan videoların
+  Arka plan videoları (hero, `data-inview-video`; adres `<source>` içinde) ve başvuru
+  sayfasındaki slider videoları (`<li>` içinde, `data-src` ile) bu kalıpta olmadığı için işlenmez. VideoObject olan videoların
   `src`'sine `?v=` eklenmez (`build.py` süreyi o yoldaki dosyadan okur); bu videolar
   değiştirilince önbelleğin 10 dakikada yenilenmesi beklenir.
 - Statik `<details>`/`<summary>` SSS (FAQPage) olarak okunur; SSS dışında `<details>` kullanılmaz.
@@ -62,7 +62,36 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
 - Açık tema (müşteri revizyonu, Aralık 2026): beyaz zemin, açık gri bölümler (`wl-sec--alt`),
   yazı ve dolu düğmeler koyu gri (`--ink` #2B2F34). Siyah ve kırmızı kullanılmaz; logonun
   kendi siyahı ürün görseli sayılır. `theme-color` ve
-  manifest renkleri `#ffffff`. Değişkenler `assets/site.css` başındaki `:root`'ta.
+  manifest renkleri `#ffffff`. Değişkenler `assets/site.css` başındaki `:root`'ta. Ana sayfada
+  Gyeon referansından gelen üç renk daha var: satırların açık gri zemini `--ground` #EEF0F3,
+  aerosol fason satırının sarı bandı `--accent` #F5D117 ve bayilik bölümünün koyu bandı `--dark`
+  #23272C. Koyu zemin hero ve bu bant dışında kullanılmaz.
+- Ana sayfa yerleşimi (Aralık 2026, sahibi Gyeon'un ana sayfasını örnek gösterdi; sıra bizim):
+  hero, tanıtım cümlesi (`.wl-say`), aerosol satırları (sprey, koku, klima), sıvı satırları
+  (yıkama, jant, bakım), kendi markanızla üretim (sarı bantta aerosol fason, ardından sıvı fason),
+  üretim hattımız (`#tesis`: yürüyen başlık `.wl-run`, dört kart `.wl-tiles`, tesis filmi),
+  uygulama videoları, bayilik (`.wl-net`: harita ve araç silueti), iletişim. Her alt grup bir satırdır
+  (`.wl-row`): solda başlık, kısa metin, düğme ve arkasında çizgi kelime (`.wl-row__word`); sağda
+  sayfa kenarına kadar uzanan görsel (`.wl-row__media`, düğmeyle aynı yere giden ikinci bağlantı,
+  `tabindex="-1" aria-hidden="true"`). Ana sayfada ürün kartı yoktur; ürünler görsellerin içindedir.
+- Çizgi kelimeler ve yürüyen başlık Archivo'nun geniş kesimidir (genişlik 125, kalınlık 600).
+  `index.html`'in `<head>` bölümündeki ikinci yazı tipi bağlantısı yalnız bu kelimelerin harflerini
+  indirir (`text=`, 3 KB); kelime değişirse yeni harfler oraya da eklenir. Kelime görselin altına
+  girmez: uzun kelimede satıra `--fit` ile küçültme verilir (`Aerosol` için .86).
+- Kaydırma hareketi: `[data-drift]` bloğuna `initDrift()` `--p` verir (-1 ekrana girerken, 1
+  çıkarken); çizgi kelime, görsel, yürüyen başlık, çizgi dokusu ve araç silueti bununla kayar.
+  `[data-open]` satırının görseli ekrana gelince kenardan açılır (`initRise()`; kırpma satırda değil
+  `.wl-row__media`'dadır, yoksa gözlemci onu göremez). Hareket azaltmada ikisi de kapalıdır; betik
+  yüklenmezse 3,5 saniye sonra her şey görünür (`wl-noreveal`).
+- `assets/media/akis/`: satır görselleri (`<ad>.webp` 1600x1380 ve `-900`), tanıtımın çizgi dokusu
+  `cizgi.svg`, bayilik bandının silueti `bayi.webp` (saydam zemin üstünde yalnız ışık). Görseller
+  ücretsiz lisanslı stok fotoğrafın üstüne Wellax ürün fotoğraflarının kesiği konarak üretildi.
+  Unsplash dosya numaraları: koku 1590381105924, yikama 1608506375591, jant 1565689876697, bayi
+  1485291571150; Pexels: sprey 34369691, klima 9792967, bakim 14542677. Jant göbeklerindeki araç
+  amblemleri, lastik yazıları, etiketli kova, tablo ve tabela silindi. Yeni görselde de amblem,
+  plaka, yüz ve yabancı marka bırakılmaz. Çerçeve %8 pay ile kırpılıp kaydığı için ürün
+  kenarlardan en az %6 içeride durur. Stok fotoğraf Wellax tesisi gibi gösterilmez: fason
+  satırlarında ve üretim hattında yalnız kendi çekimlerimiz vardır.
 - Müşterinin kuralları: köşe yarıçapı her yerde 0 (`*{border-radius:0 !important}`); büyük harf
   (uppercase) yazı yok, her şey normal yazım; italik yok (`em`, `i` düz yazılır); başlık
   üstünde küçük etiket (eyebrow) yok; kategorilerde A/B/C/D gibi harf ya da numara yok; uzun
@@ -81,7 +110,7 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   Radiant 750, Susuz Motor 600, T-E-X Foam 600, Rapid Wax, Force, WX-40, Fren Balata, Large Area,
   Cherry 500, Biscotto 600, Islambol, Royal Ventura 500 ml; ardından klima bombaları), sorulmadan
   değiştirilmez. Alt grup sırası: bakım spreyleri, ortam kokuları, klima bombaları.
-  `HOME_SHOWCASE_IDS` ana sayfa raylarının başına gelir. Ürün eklerken `group` (`aerosol`/`sivi`), `category`,
+  Ürün eklerken `group` (`aerosol`/`sivi`), `category`,
   sıvıda `sub` (`yikama`/`jant`/`bakim`) ve `volume` doldurulur; görsel `assets/products/`,
   kesik hali ve maskesi `assets/products/cut/` ile `cut/sm/` içinde.
 - Ürün boyu: `SIZE_TRUE_SCALE = true` iken ürün kartlarında (`.wl-pcard`) ürünler hacimlerine
@@ -92,7 +121,7 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   klima bombaları) kartlarda üçlü durur: önde bir kutu, arkada biraz yukarıda iki kutu, her biri
   gerçek boyunda (`isTrio()`, `trioFigHTML()`; tek kutu istenirse `TRIO_BELOW = 0`). Katalog
   ızgarası masaüstü ve tablette 3, telefonda 2 sütun;
-  üç kartlık sıralar (ana sayfa vitrini, benzer ürünler; `cardGridHTML(items, { rail: true })`)
+  üç kartlık sıralar (benzer ürünler; `cardGridHTML(items, { rail: true })`)
   telefonda kaydırılan tek sıra olur. Yan yana ürün dizileri (`[data-props]`, fason sayfaları)
   kutuya sığmak için container query kullanır (`--sumw`, `--n`; `initProps()`).
 - İletişim: `CONTACT` (`assets/wellax.js`). Aerosol ve sıvı gruplarının her birinde iki e-posta
@@ -137,8 +166,8 @@ olarak gönderir ve "hiçbir şeyi bozma" ister.
   dizildi. Fabrika fotoğrafları `assets/media/fabrika/*.webp` (her birinin `-800` küçük sürümü
   var). Başvuru sayfası slider'ının kısa klipleri `assets/media/fason/` (`kapak`, `dolum-hatti`:
   800x600, 5 sn, sessiz, posterli; sahibin ham çekimlerinden HDR'den SDR'ye).
-- "Üretim hattımız" (ana sayfada `#tesis`, aerosol fason sayfasında `#uretim-hatti`): müşterinin
-  istediği dört aşama, bu sırayla Ar-Ge laboratuvarı, teneke basım, dolum hattı, paketleme.
+- "Üretim hattımız" (ana sayfada `#tesis` içinde dört kart, aerosol fason sayfasında
+  `#uretim-hatti`; kartlar oraya gider): müşterinin istediği dört aşama, bu sırayla Ar-Ge laboratuvarı, teneke basım, dolum hattı, paketleme.
   Fotoğraflar ve sessiz kısa klipler `assets/media/uretim/` (`arge`, `teneke`, `dolum`,
   `paketleme`; `-1`/`-2`, fotoğrafların `-480` küçük sürümü var). Ham çekimlerdeki fason marka
   yazıları kare kare silindi; aynı çekimlerden yeni kesit alınırsa yeniden silinmelidir.

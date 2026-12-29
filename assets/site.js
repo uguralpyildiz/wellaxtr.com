@@ -1,7 +1,7 @@
 /* =====================================================================
    WELLAX: sayfa betikleri
-   Ana sayfa (video hero, aerosol ve sıvı vitrinleri, fason üretim, tesis
-   filmi, uygulama videoları, iletişim noktaları), ürün kataloğu, ürün
+   Ana sayfa (video hero, kaydırmayla akan satırlar, tesis filmi,
+   uygulama videoları, iletişim noktaları), ürün kataloğu, ürün
    sayfası, iletişim sayfası ve başvuru sayfasının slider'ı. Ürün verisi, site kabuğu ve yardımcılar
    assets/wellax.js içindedir; bu dosya ondan sonra yüklenir.
    ===================================================================== */
@@ -61,18 +61,6 @@ function wakeWhenNear(el) {
         if (entries.some((e) => e.isIntersecting)) { wakeCuts(el); io.disconnect(); }
     }, { rootMargin: '600px 0px' });
     io.observe(el);
-}
-
-// home page: three large cards per group, <div data-showcase="aerosol"> (HOME_SHOWCASE_IDS)
-function initShowcase(root) {
-    (root || document).querySelectorAll('[data-showcase]').forEach((el) => {
-        const key = el.getAttribute('data-showcase');
-        const test = CATALOG_FILTERS[key] ? CATALOG_FILTERS[key].test : () => false;
-        const picks = HOME_SHOWCASE_IDS.map(getProduct).filter((p) => p && test(p));
-        const items = picks.concat(catalogProducts.filter((p) => test(p) && picks.indexOf(p) === -1)).slice(0, 3);
-        el.innerHTML = cardGridHTML(items, { rail: true });
-        wakeWhenNear(el);
-    });
 }
 
 // products side by side at one height (fason pages): <div data-props="17,31,14">
@@ -590,14 +578,55 @@ function initSliders() {
    sayar. Hareket azaltmada hepsi durağandır.
    --------------------------------------------------------------------- */
 function initRise() {
-    const els = document.querySelectorAll('[data-rise]');
+    // [data-open] rows uncover their picture, once a good part of the row is on screen
+    const els = document.querySelectorAll('[data-rise], [data-open]');
     if (REDUCE_MOTION.matches || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
-    const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    const seen = (entries, io) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+    const rise = new IntersectionObserver(seen, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+    const open = new IntersectionObserver(seen, { threshold: 0.22 });
+    els.forEach((el) => (el.hasAttribute('data-open') ? open : rise).observe(el));
+}
+
+// Drift: [data-drift] blocks get --p, from -1 (coming in at the bottom of the screen) to 1 (leaving at
+// the top); the stylesheet moves outlined words, pictures and the running title with it. The value
+// eases after the scroll, so the wheel's steps do not show. Off with reduced motion.
+function initDrift() {
+    const els = document.querySelectorAll('[data-drift]');
+    if (!els.length || REDUCE_MOTION.matches || !('IntersectionObserver' in window)) return;
+    const live = new Map();
+    let raf = 0;
+    let last = 0;
+    const target = (el) => {
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        return Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / ((vh + r.height) / 2)));
+    };
+    // frame times are compared only with each other: a scroll event's clock can be ahead of its own frame,
+    // and a negative step would push the value away from its target. After a rest: one ordinary frame.
+    const step = (now) => {
+        const dt = last ? Math.max(0, Math.min(0.05, (now - last) / 1000)) : 1 / 60;
+        const k = 1 - Math.pow(0.0016, dt);
+        let moving = false;
+        [...live.keys()].map((el) => [el, target(el)]).forEach(([el, to]) => {
+            const from = live.get(el);
+            const next = from === null || Math.abs(to - from) < 0.0006 ? to : from + (to - from) * k;
+            if (next !== to) moving = true;
+            live.set(el, next);
+            el.style.setProperty('--p', next.toFixed(4));
         });
-    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+        last = moving ? now : 0;
+        raf = moving ? requestAnimationFrame(step) : 0;
+    };
+    const wake = () => { if (!raf && live.size) raf = requestAnimationFrame(step); };
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { if (!live.has(e.target)) live.set(e.target, null); } else live.delete(e.target); });
+        wake();
+    }, { rootMargin: '12% 0px' });
     els.forEach((el) => io.observe(el));
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', wake);
 }
 
 function initCountUp() {
@@ -691,7 +720,6 @@ function initPage() {
     document.documentElement.classList.add('wl-ready');
     initMails();
     initStatus();
-    initShowcase();
     initProps();
     initPoints();
     initInviewVideos();
@@ -700,6 +728,7 @@ function initPage() {
     initApps();
     initSliders();
     initRise();
+    initDrift();
     initCountUp();
 }
 
